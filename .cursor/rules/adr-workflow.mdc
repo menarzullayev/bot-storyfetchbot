@@ -1,0 +1,64 @@
+---
+description: StoryFetch ADR va qarorlar workflow — AskQuestion orqali aniqlashtirish
+alwaysApply: true
+---
+
+# StoryFetch — ADR workflow (xotira)
+
+Kamchiliklar va yangi qarorlar **AskQuestion** orqali yo'l-yo'lakay aniqlashtiriladi.
+
+## ADR format (to'liq)
+
+Har bir qaror hujjatda quyidagi shaklda:
+
+1. **Savol** — nima hal qilinmoqda?
+2. **Variantlar** — A, B, C, D...
+3. **Tanlov** — qaysi variant qabul qilindi
+4. **Sabar** — nima uchun
+5. **Status** — `proposed` | `accepted` | `deprecated`
+6. **Consequences** — tanlovdan keyin nima o'zgaradi (kod, scope, dependency)
+7. **Trade-offs** — nima yutildi, nima yo'qotildi
+
+## Ish tartibi
+
+1. Kod yozishdan oldin blocker ADR lar `accepted` bo'lsin
+2. Qabul qilingan qarorlar `docs/ADR.md` ga qo'shiladi
+3. STORY-1 dan oldin: MVP v1 chegarasi, i18n (UZ/RU/EN), dev stack — **accepted**
+
+## Qabul qilingan qarorlar (2026-06-16)
+
+| ADR | Qaror |
+|-----|-------|
+| ADR-022 | MVP = to'liq PRD v1 + i18n |
+| ADR-023 | i18n = **Fluent (.ftl)**, v1: uz/ru/en |
+| ADR-024 | Python 3.12 + uv + aiogram 3 + Kurigram; dev SQLite, prod PostgreSQL |
+| ADR-025 | Layer structure: domain, contracts, services, workers; **No utils/** |
+| ADR-026 | Configuration Access Rule — faqat `config/` env o'qiydi |
+| ADR-027 | Structured logging only — `EventNames`, JSON, no `print()` |
+| ADR-028 | Async SQLAlchemy; ORM ≠ Domain; faqat `repos/` session ishlatadi |
+| ADR-029 | Migration Policy — faqat Alembic, autogenerate + review |
+| ADR-030 | ORM models = schema source of truth |
+| ADR-031 | Applied migrations immutable; `000N_slug` naming |
+| ADR-032 | User aggregate — Platform User (C); no premium/counters on users |
+| ADR-033 | Raw session strings forbidden — `encrypted_session` only |
+| ADR-034 | Session aggregate has no metrics — scheduler uses session_metrics later |
+| ADR-035 | Target = watchable entity; Target ≠ Watch relationship |
+| ADR-036 | Target aggregate has no metrics |
+| ADR-037 | Watch = User ↔ Target relationship + delivery state |
+| ADR-038 | Target owns polling; Watch owns delivery cursor |
+| ADR-039 | Watch aggregate has no metrics |
+| ADR-040 | Jobs durable in DB — survive worker crashes |
+| ADR-041 | Job payload opaque JSON — workers interpret |
+| ADR-042 | Job stores no execution results |
+| ADR-043 | Payment = money movement only |
+| ADR-044 | Payment completion ≠ premium |
+| ADR-045 | Provider fields in metadata JSON |
+| ADR-046 | Subscription = access period only |
+| ADR-047 | Subscription has no limits |
+| ADR-048 | Subscription ≠ payment |
+| ADR-049 | Entitlement = capability only |
+| ADR-050 | Notification = delivery state only |
+| ADR-051 | Provider registry = metadata only |
+| ADR-052 | UOW owns transactions |
+
+Keyingi qadam: **EPIC-3** Telegram infrastructure (STORY-20+).

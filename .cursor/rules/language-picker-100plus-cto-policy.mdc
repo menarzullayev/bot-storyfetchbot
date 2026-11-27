@@ -1,0 +1,14 @@
+---
+description: 100+ til uchun Language picker CTO policy
+---
+
+CTO tavsiyalar (100+ til):
+1) Locale ro‘yxati: `src/storyfetch/i18n/locales/*/main.ftl` mavjudligidan avtomatik (fs_auto).
+2) UI format: search-like shortlist.
+3) Qidiruv mexanizmi: text input + FSM (user matn yozadi; bot closest matches beradi).
+4) Flag custom icon mapping: `ui_key` = locale code (masalan `ui_key="uz"`), `ui_key` avtomatik tilni bildiradi.
+5) Emoji fallback: bayroq emoji topilmasa default `language` globe icon bilan fallback.
+   - ID yo‘qligi holati `app.log` va probe artifact orqali report qilinadi (logs_only).
+6) Shortlist hajmi: bir sahifada/return’da `10` ta top match.
+7) Telegram mapping: `language_code` prefixini olib, `src/.../locales` ichida locale folder bor-yo‘qligini tekshirib map qilish.
+

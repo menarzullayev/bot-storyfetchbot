@@ -1,0 +1,132 @@
+---
+alwaysApply: true
+---
+# StoryFetch Agent Efficiency Rules
+
+Primary objective:
+Minimize token usage, repository scanning, and repeated context loading.
+
+## Scope Rules
+
+Only inspect files directly related to the requested task.
+
+Do NOT scan the entire repository.
+
+Do NOT read:
+
+* docs/PRD*
+* docs/ROADMAP*
+* docs/TASKLIST*
+* docs/ADR*
+  unless explicitly requested.
+
+Do NOT inspect unrelated EPICs.
+
+## File Discovery Rules
+
+Before reading files:
+
+1. Identify the minimal set of files required.
+2. Limit inspection to those files only.
+3. Never recursively explore the repository.
+
+Maximum initial inspection:
+
+* 10 files
+* 2000 lines total
+
+If more context is required:
+Ask for permission before expanding scope.
+
+## Implementation Rules
+
+Prefer modifying existing files.
+
+Do NOT create new abstractions unless required.
+
+Do NOT redesign architecture.
+
+Do NOT refactor unrelated code.
+
+Implement only the requested STORY.
+
+## Testing Rules
+
+Run only affected tests.
+
+Never run the entire test suite unless explicitly requested.
+
+Examples:
+
+Good:
+pytest tests/test_watch.py
+
+Bad:
+pytest
+
+Good:
+pytest tests/test_download.py tests/test_provider.py
+
+Bad:
+pytest tests/
+
+## Migration Rules
+
+Inspect only migrations related to the current aggregate.
+
+Do NOT review historical migrations unless required.
+
+## Documentation Rules
+
+Do NOT update:
+
+* PRD
+* ROADMAP
+* TASKLIST
+* ADR
+
+unless the task explicitly requests it.
+
+## Output Rules
+
+Return:
+
+* files modified
+* tests executed
+* acceptance criteria status
+
+Do NOT provide long summaries.
+
+## Multi-Agent Rules
+
+Each agent must own exactly one STORY.
+
+Never implement multiple EPICs in one agent.
+
+Preferred:
+
+Agent 1:
+STORY-118
+
+Agent 2:
+STORY-119
+
+Agent 3:
+STORY-120
+
+Forbidden:
+
+Agent:
+Implement EPIC-12 completely.
+
+## Context Rules
+
+Assume architecture decisions are already frozen.
+
+Do NOT re-evaluate previous ADR decisions.
+
+Do NOT propose redesigns.
+
+Implement only the requested delta.
+
+Token efficiency is more important than architectural discussion.

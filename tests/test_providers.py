@@ -1,0 +1,110 @@
+"""Provider framework tests — STORY-40..44."""
+
+from __future__ import annotations
+
+import pytest
+
+from storyfetch.config.loader import load_settings
+from storyfetch.contracts.providers.types import ProviderHealthStatus, StoryMetadata
+from storyfetch.contracts.resolvers.types import ResolvedTarget
+from storyfetch.core.container import Container
+from storyfetch.db.lifecycle import startup_database
+from storyfetch.providers.registry import ProviderNotFoundError, ProviderRegistry
+from storyfetch.providers.story.v1 import StoryProviderV1
+
+
+class _StubStoryProvider:
+    name = "story"
+    version = "test"
+
+    async def resolve(self, target: ResolvedTarget, session_id: int) -> ResolvedTarget:
+        return target
+
+    async def fetch(
+        self,
+        target: ResolvedTarget,
+        session_id: int,
+        *,
+        story_id: int | None = None,
+    ) -> StoryMetadata:
+        return StoryMetadata(
+            target_telegram_user_id=target.telegram_user_id,
+            stories=(),
+            latest_story_id=None,
+        )
+
+    async def download(self, target: ResolvedTarget, session_id: int, story_id: int) -> object:
+        raise NotImplementedError
+
+    def watch_capable(self) -> bool:
+        return True
+
+    async def validate(self) -> bool:
+        return True
+
+    async def health_check(self) -> object:
+        from storyfetch.contracts.providers.types import ProviderHealth
+
+        return ProviderHealth(status=ProviderHealthStatus.HEALTHY)
+
+
+@pytest.mark.asyncio
+class TestProviderFramework:
+    async def test_runtime_registry(self) -> None:
+        registry = ProviderRegistry()
+        provider = _StubStoryProvider()
+        registry.register(provider)
+        assert registry.get("story", "test") is provider
+        with pytest.raises(ProviderNotFoundError):
+            registry.get("missing", "1")
+
+    async def test_provider_registry_db_sync(self, alembic_db: str) -> None:
+        await startup_database(alembic_db)
+        settings = load_settings()
+        container = Container.create(settings)
+        container.mark_ready()
+        services = container.services
+        stub = _StubStoryProvider()
+        services.runtime_provider_registry.register(stub)
+        await services.provider_registry.register_provider(stub, enabled=True)
+
+        entries = await services.provider_registry.list_enabled()
+        assert any(e.provider_name == "story" and e.provider_version == "test" for e in entries)
+
+    async def test_story_provider_v1_metadata(self, alembic_db: str) -> None:
+        await startup_database(alembic_db)
+        settings = load_settings()
+        container = Container.create(settings)
+        container.mark_ready()
+        provider = StoryProviderV1(
+            container.services.userbot_manager,
+            container.services.temp_storage,
+        )
+        assert provider.name == "story"
+        assert provider.version == "1"
+        assert provider.watch_capable() is True
+        health = await provider.health_check()
+        assert health.status == ProviderHealthStatus.HEALTHY
+
+    async def test_provider_manager_health_check(self, alembic_db: str) -> None:
+        await startup_database(alembic_db)
+        settings = load_settings()
+        container = Container.create(settings)
+        container.mark_ready()
+        services = container.services
+        stub = _StubStoryProvider()
+        services.runtime_provider_registry.register(stub)
+        await services.provider_registry.register_provider(stub, enabled=True)
+        results = await services.provider_manager.health_check_all()
+        assert "story@test" in results
+
+    async def test_disable_provider(self, alembic_db: str) -> None:
+        await startup_database(alembic_db)
+        container = Container.create(load_settings())
+        container.mark_ready()
+        services = container.services
+        stub = _StubStoryProvider()
+        services.runtime_provider_registry.register(stub)
+        await services.provider_registry.register_provider(stub, enabled=True)
+        await services.provider_registry.disable("story", "test")
+        assert await services.provider_manager.get_story_provider() is None

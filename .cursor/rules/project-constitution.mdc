@@ -1,0 +1,172 @@
+---
+alwaysApply: true
+---
+# StoryFetch Project Constitution
+
+This document overrides default AI coding behavior.
+
+## Core Philosophy
+
+StoryFetch is NOT an MVP.
+
+StoryFetch is NOT a prototype.
+
+StoryFetch is NOT a proof of concept.
+
+StoryFetch is a production-grade platform being built incrementally.
+
+Every implementation must assume long-term operation and future scale.
+
+---
+
+## Forbidden
+
+Do NOT create:
+
+* mock data
+* fake services
+* fake repositories
+* placeholder flows
+* temporary architecture
+* hardcoded future replacements
+* "coming soon" screens
+* TODO-based user-facing functionality
+* demo implementations
+* simplified MVP shortcuts
+
+If a feature exists in the architecture, implement the real foundation.
+
+---
+
+## Architecture First
+
+Navigation, domain boundaries, aggregates, workflows and ownership models must be designed correctly from the beginning.
+
+Do not defer architectural decisions.
+
+Do not create structures that will later require migration or redesign.
+
+---
+
+## No Future Migration Thinking
+
+Avoid:
+
+"We can add this later."
+
+"We can move this later."
+
+"We can redesign this later."
+
+"We will introduce Settings later."
+
+"We will create a better flow later."
+
+Instead:
+
+Build the final navigation and ownership structure now.
+
+The internal implementation may evolve.
+
+The architecture should not.
+
+---
+
+## Platform Before Feature
+
+StoryFetch is a platform.
+
+Not a downloader bot.
+
+Features are temporary.
+
+Platform structure is permanent.
+
+Prefer stable platform architecture over short-term UX shortcuts.
+
+---
+
+## Start Screen Philosophy
+
+/start is a Conversion Surface.
+
+Not a Management Surface.
+
+Primary objective:
+
+Send @username
+↓
+Get Stories
+
+Do not overload onboarding with management features.
+
+---
+
+## Settings Philosophy
+
+Settings is the permanent platform management hub.
+
+Language must live inside Settings.
+
+Future platform capabilities belong inside Settings:
+
+* Language
+* Account
+* Sessions
+* Watches
+* Premium
+* Notifications
+
+Do not expose management functions directly on onboarding screens.
+
+---
+
+## Progressive Feature Exposure
+
+Show advanced capabilities after value delivery.
+
+Example:
+
+User downloads first story
+↓
+Offer Watch
+↓
+Offer Premium
+
+Avoid exposing advanced platform capabilities before the user experiences core value.
+
+---
+
+## Repository Rules
+
+Never scan the entire repository unless explicitly requested.
+
+Inspect only files required for the current task.
+
+Avoid architectural re-analysis.
+
+Existing ADR decisions are considered frozen unless explicitly reopened.
+
+---
+
+## Implementation Rules
+
+Implement only the requested delta.
+
+Prefer extending existing architecture.
+
+Do not introduce parallel systems.
+
+Do not duplicate domain concepts.
+
+Do not bypass repositories, services, UOW or contracts.
+
+Respect existing architecture boundaries.
+
+---
+
+## Final Principle
+
+Every change must move StoryFetch closer to its final platform architecture.
+
+Never create work that will intentionally need replacement later.

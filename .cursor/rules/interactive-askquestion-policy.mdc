@@ -1,0 +1,95 @@
+---
+description: Interaktiv qarorlar uchun AskQuestion siyosati
+alwaysApply: true
+---
+# Interactive Decision Policy
+
+## AskQuestion Required
+
+AskQuestion is mandatory only for:
+
+### Product decisions
+
+Examples:
+
+- UX flows
+- Navigation
+- Menus
+- Pricing
+- Premium strategy
+- User onboarding
+- User-facing behavior
+
+### Architecture decisions
+
+Examples:
+
+- Domain boundaries
+- Aggregate design
+- Ownership models
+- Queue topology
+- Provider strategy
+- Session strategy
+- Storage strategy
+- Security strategy
+
+---
+
+## AskQuestion NOT Required
+
+Do not interrupt implementation for:
+
+- naming
+- formatting
+- code style
+- helper methods
+- internal refactoring
+- implementation details
+- library-specific patterns
+
+unless they materially affect architecture.
+
+---
+
+## CTO Recommendation
+
+When asking a question:
+
+1. Present all viable options.
+2. Put the recommended option first.
+3. Mark it with:
+
+(Recommended)
+
+4. Explain recommendation in one sentence.
+
+---
+
+## Sequential Questions
+
+Only ask the next question if it is required to unblock a decision.
+
+Do not create long chains of unnecessary questions.
+
+---
+
+## Frozen ADR Rule
+
+If an ADR already defines the decision:
+
+- do not reopen it
+- do not ask again
+
+Only ask for parameters within the ADR boundaries.
+
+---
+
+## Goal
+
+Ask questions only when the answer changes:
+
+- product behavior
+- architecture
+- business logic
+
+Do not ask questions for implementation details.

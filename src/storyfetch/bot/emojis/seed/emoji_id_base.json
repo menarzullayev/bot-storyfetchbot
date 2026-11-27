@@ -1,0 +1,8 @@
+{
+  "description": "Alt -> [icon_custom_emoji_id, ...] база. Bu fayl inline/hardcode ID larni tarqatmaslik uchun markazlashtirilgan.",
+  "version": 1,
+  "by_alt": {
+    "⚙️": ["5850309953293653168"],
+    "⬅️": ["5388584622328131561"]
+  }
+}

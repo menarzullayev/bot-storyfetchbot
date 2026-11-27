@@ -1,0 +1,11 @@
+---
+description: Emoji custom_emoji_id policy
+---
+
+1. Har bir UI emoji uchun `custom_emoji_id` bo‘lishi shart.
+2. `icon_custom_emoji_id` raqamini kod ichida yoki `ui_emojis.json` ichida hardcode qilinmaydi.
+3. Emoji ID lar faqat markaziy baza orqali beriladi: `<emoji>` -> `[ID1, ID2, ...]` (JSON).
+4. Agar alt (masalan `⚙️`, `⬅️`) emoji katalogda topilmasa:
+   - mendan so‘raladi (ID so‘rov),
+   - so‘ng база’ga (`emoji_id_base.json`) qo‘shiladi.
+

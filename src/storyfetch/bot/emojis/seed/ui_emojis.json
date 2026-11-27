@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "description": "StoryFetch UI tugmalari — alt (Unicode fallback) va ixtiyoriy style. icon_custom_emoji_id katalogdan yoki overrides.json dan olinadi.",
+  "ui": {
+    "login": { "alt": "🔐", "style": "primary" },
+    "help": { "alt": "❓" },
+    "settings": {
+      "alt": "⚙️"
+    },
+    "language": { "alt": "🌍" },
+    "account": { "alt": "👤" },
+    "sessions": { "alt": "🔐" },
+    "notifications": { "alt": "🔔" },
+    "back": {
+      "alt": "⬅️"
+    },
+    "check": { "alt": "✅" },
+    "download": { "alt": "📥", "style": "success" },
+    "also_supported": { "alt": "🔗" },
+    "watch": { "alt": "👁" },
+    "updates": { "alt": "📣" },
+    "premium": { "alt": "⭐️" },
+    "uz": { "alt": "🇺🇿" },
+    "ru": { "alt": "🇷🇺" },
+    "en": { "alt": "🇬🇧" },
+    "tg": { "alt": "🇹🇯" },
+    "downloads": { "alt": "📥", "style": "success" },
+    "billing": { "alt": "💳" },
+    "referrals": { "alt": "🎁" },
+    "usage": { "alt": "📊" },
+    "privacy": { "alt": "🛡" },
+    "timezone": { "alt": "🌐" },
+    "service_status": { "alt": "📡" },
+    "plans": { "alt": "🏷" },
+    "activity": { "alt": "📜" },
+    "data": { "alt": "🧹" },
+    "account-username": { "alt": "👤" },
+    "account-status-warning": { "alt": "⚠️" },
+    "account-session-unlocked": { "alt": "🔓" },
+    "account-session-locked": { "alt": "🔒" },
+    "account-member-since": { "alt": "📅" },
+    "account-id": { "alt": "🆔" },
+    "session-remove": { "alt": "🗑" }
+  }
+}

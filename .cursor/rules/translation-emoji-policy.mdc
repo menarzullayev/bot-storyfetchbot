@@ -1,0 +1,10 @@
+---
+description: FTL translation emoji/flag policy
+---
+
+1. Fluent (`main.ftl`) tarjimalarida UI ikonlari (⚙️🔐👤👁🔔⭐️ kabi) va flag Unicode (🇺🇿/🇷🇺/🇬🇧) ni hardcode qilmaymiz.
+2. UI ikonlar faqat kodda qayta qo‘shiladi:
+   - xabar matni uchun: `tg_emoji_html("<ui_key>")`
+   - inline tugmalar uchun: `build_inline_button(..., ui_key="<ui_key>")`
+3. Language picker uchun tugma text’i faqat native til nomi bo‘ladi; emoji/icon esa `ui_key` va custom emoji orqali ko‘rsatiladi.
+

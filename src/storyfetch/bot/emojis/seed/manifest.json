@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "StoryFetch animated custom emoji — RestrictedEmoji katalog + UI mapping + admin overrides",
+  "default_pack": "RestrictedEmoji",
+  "packs": {
+    "RestrictedEmoji": {
+      "file": "RestrictedEmoji.json",
+      "short_name": "RestrictedEmoji",
+      "title": "Animated Emoji",
+      "url": "https://t.me/addemoji/RestrictedEmoji",
+      "count": 997,
+      "unique_alts": 995
+    }
+  },
+  "ui_file": "ui_emojis.json",
+  "overrides_file": "overrides.json"
+}

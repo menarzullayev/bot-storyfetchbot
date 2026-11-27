@@ -1,0 +1,72 @@
+[project]
+name = "storyfetch"
+version = "0.1.0"
+description = "Telegram Media Extraction Platform — stories download, watch, session login"
+requires-python = ">=3.12"
+dependencies = [
+    "aiogram>=3.15",
+    "Kurigram>=2.2.23",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "alembic>=1.14",
+    "aiosqlite>=0.20",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "cryptography>=43",
+    "structlog>=24.4",
+    "fluent.runtime>=0.4.0",
+    "qrcode>=8.2",
+    "tgcrypto>=1.2.5",
+]
+
+[project.optional-dependencies]
+postgres = ["asyncpg>=0.30"]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/storyfetch"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/storyfetch/i18n/locales" = "storyfetch/i18n/locales"
+"src/storyfetch/bot/emojis/seed" = "storyfetch/bot/emojis/seed"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF", "TID", "T20"]
+
+[tool.ruff.lint.flake8-tidy-imports]
+banned-api = { "os.getenv" = { msg = "ADR-026: use storyfetch.config.settings.settings" }, "os.environ.get" = { msg = "ADR-026: use storyfetch.config.settings.settings" } }
+
+[tool.ruff.lint.per-file-ignores]
+"src/storyfetch/config/loader.py" = ["TID251"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+explicit_package_bases = true
+namespace_packages = true
+
+[[tool.mypy.overrides]]
+module = [
+    "kurigram.*",
+    "fluent.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
