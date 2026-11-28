@@ -19,6 +19,8 @@ from storyfetch.storage.lifecycle import STORAGE_CLEANUP_TASK, LifecycleManager
 from storyfetch.storage.retention import RetentionService
 from storyfetch.storage.temp import TempStorageManager
 
+pytestmark = pytest.mark.usefixtures("settings_env")
+
 
 def _touch_old(path, *, age_seconds: int) -> None:
     old_time = time.time() - age_seconds

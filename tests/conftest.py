@@ -35,11 +35,21 @@ def _reset_logging_state() -> Iterator[None]:
 
 
 @pytest.fixture
-def alembic_db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> str:
-    db_path = tmp_path / "repo_test.db"
+def settings_env(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Valid test settings, so load_settings() never depends on a developer's local .env."""
+    env_path = tmp_path_factory.mktemp("settings") / ".env"
+    env_path.write_text(f"{VALID_ENV.strip()}\n", encoding="utf-8")
+    monkeypatch.setenv("STORYFETCH_ENV_FILE", str(env_path))
+
+
+@pytest.fixture
+def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> str:
+    # Not tmp_path: storage tests clean tmp_path, and the database must not look like an orphan file.
+    db_dir = tmp_path_factory.mktemp("db")
+    db_path = db_dir / "repo_test.db"
     database_url = f"sqlite+aiosqlite:///{db_path}"
 
-    env_path = tmp_path / ".env"
+    env_path = db_dir / ".env"
     env_path.write_text(f"{VALID_ENV.strip()}\nDATABASE_URL={database_url}\n", encoding="utf-8")
 
     monkeypatch.chdir(PROJECT_ROOT)

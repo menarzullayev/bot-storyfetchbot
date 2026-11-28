@@ -18,6 +18,8 @@ from storyfetch.services.story_detection import StoryDetectionService
 from storyfetch.watch.activity import compute_activity_score, has_pending_notification
 from storyfetch.watch.scheduling import compute_check_interval, compute_next_check, is_due_for_check
 
+pytestmark = pytest.mark.usefixtures("settings_env")
+
 
 def _target(**overrides: object) -> Target:
     now = datetime.now(UTC)
