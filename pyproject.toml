@@ -2,7 +2,7 @@
 name = "storyfetch"
 version = "0.1.0"
 description = "Telegram Media Extraction Platform — stories download, watch, session login"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "aiogram>=3.34.0,<4",
     "Kurigram>=2.2.28",
@@ -40,7 +40,7 @@ packages = ["src/storyfetch"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -53,7 +53,7 @@ banned-api = { "os.getenv" = { msg = "ADR-026: use storyfetch.config.settings.se
 "src/storyfetch/config/loader.py" = ["TID251"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
