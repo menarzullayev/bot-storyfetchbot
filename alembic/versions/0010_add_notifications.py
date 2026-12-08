@@ -72,9 +72,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_notifications_type", table_name="notifications")
-    op.drop_index("ix_notifications_status", table_name="notifications")
-    op.drop_index("ix_notifications_user_id", table_name="notifications")
+    # Dropping the table drops its indexes too; MySQL refuses to drop the index a foreign key needs.
     op.drop_table("notifications")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)
