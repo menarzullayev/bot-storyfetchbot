@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from aiogram import Bot
 from aiogram.types import BotCommandScopeDefault
 
-from storyfetch.config.loader import load_settings
+from storyfetch.shared.config.loader import load_settings
 
 OUTPUT_DIR = ROOT / "data" / "diagnostics"
 OUTPUT_LATEST = OUTPUT_DIR / "bot-access-audit.json"

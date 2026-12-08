@@ -20,8 +20,8 @@ from pyrogram.errors import (
     SessionPasswordNeeded,
 )
 
-from storyfetch.services.login import LoginFailedResult, LoginService, LoginStep
-from storyfetch.services.login_state import LoginState, LoginStateStore
+from storyfetch.modules.account.application.login import LoginFailedResult, LoginService, LoginStep
+from storyfetch.modules.account.application.login_state import LoginState, LoginStateStore
 
 
 def _uow_factory_no_active_session() -> MagicMock:

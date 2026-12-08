@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import JobQueue
+from storyfetch.modules.jobs.domain.job import JobQueue
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 @pytest.mark.asyncio

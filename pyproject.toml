@@ -52,10 +52,10 @@ select = [
 allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 
 [tool.ruff.lint.flake8-tidy-imports]
-banned-api = { "os.getenv" = { msg = "ADR-026: use storyfetch.config.settings.settings" }, "os.environ.get" = { msg = "ADR-026: use storyfetch.config.settings.settings" } }
+banned-api = { "os.getenv" = { msg = "ADR-026: use storyfetch.shared.config.settings.settings" }, "os.environ.get" = { msg = "ADR-026: use storyfetch.shared.config.settings.settings" } }
 
 [tool.ruff.lint.per-file-ignores]
-"src/storyfetch/config/loader.py" = ["TID251"]
+"src/storyfetch/shared/config/loader.py" = ["TID251"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109"]
 # Operator CLIs in scripts/ (0008.17): sys.path set-up before imports (E402), print() is their
 # terminal output (T201), and they run uv/subprocess commands (S603, S607, ASYNC221). Kept on purpose.

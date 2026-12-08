@@ -12,10 +12,10 @@ from alembic.config import Config
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.entitlement import EntitlementModel
-from storyfetch.db.models.user import UserModel
-from storyfetch.domain.entitlement import Entitlement
+from storyfetch.modules.account.infrastructure.models.user import UserModel
+from storyfetch.modules.billing.domain.entitlement import Entitlement
+from storyfetch.modules.billing.infrastructure.models.entitlement import EntitlementModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

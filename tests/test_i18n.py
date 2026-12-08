@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from storyfetch.i18n.loader import I18n
+from storyfetch.shared.i18n.loader import I18n
 
 
 def test_i18n_resolves_all_locales() -> None:
@@ -14,7 +14,7 @@ def test_i18n_resolves_all_locales() -> None:
 
 
 def test_i18n_interpolation() -> None:
-    from storyfetch.bot.copy.welcome import build_start_welcome
+    from storyfetch.presentation.bot.copy.welcome import build_start_welcome
 
     i18n = I18n(default_locale="en")
     text = build_start_welcome(i18n.t, name="Alice")

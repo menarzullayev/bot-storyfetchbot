@@ -11,15 +11,15 @@ from typing import Any, cast
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.core.logging.events import EventNames
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import JobQueue, JobStatus
-from storyfetch.storage.cleanup import CleanupService
-from storyfetch.storage.lifecycle import STORAGE_CLEANUP_TASK
-from storyfetch.storage.retention import RetentionService
-from storyfetch.storage.temp import TempStorageManager
+from storyfetch.modules.jobs.domain.job import JobQueue, JobStatus
+from storyfetch.modules.storage.application.cleanup import CleanupService
+from storyfetch.modules.storage.application.lifecycle import STORAGE_CLEANUP_TASK
+from storyfetch.modules.storage.application.retention import RetentionService
+from storyfetch.modules.storage.infrastructure.temp import TempStorageManager
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
+from storyfetch.shared.logging.events import EventNames
 
 pytestmark = pytest.mark.usefixtures("settings_env")
 

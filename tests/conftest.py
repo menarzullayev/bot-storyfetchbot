@@ -9,9 +9,9 @@ import pytest
 from alembic import command
 from alembic.config import Config
 
-from storyfetch.core.container import Container
-from storyfetch.core.logging import reset_logging_config
-from storyfetch.db.lifecycle import shutdown_database
+from storyfetch.runtime.container import Container
+from storyfetch.shared.db.lifecycle import shutdown_database
+from storyfetch.shared.logging import reset_logging_config
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

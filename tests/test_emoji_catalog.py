@@ -6,15 +6,15 @@ from typing import Any
 
 import pytest
 
-from storyfetch.bot.emojis.catalog import (
+from storyfetch.presentation.bot.emojis.catalog import (
     build_inline_button,
     clear_catalog_cache,
     emoji_icon_id,
     ui_icon_id,
     ui_style,
 )
-from storyfetch.bot.keyboards.common import start_action_keyboard
-from storyfetch.i18n.telegram_locale import resolve_locale_from_telegram
+from storyfetch.presentation.bot.keyboards.common import start_action_keyboard
+from storyfetch.shared.i18n.telegram_locale import resolve_locale_from_telegram
 
 
 def test_restricted_emoji_catalog_has_login_icon() -> None:
@@ -39,7 +39,7 @@ def test_admin_override_by_ui_key(monkeypatch: pytest.MonkeyPatch) -> None:
     def fake_overrides() -> dict[str, Any]:
         return {"by_alt": {}, "by_ui_key": {"language": "9999999999999999999"}}
 
-    monkeypatch.setattr("storyfetch.bot.emojis.catalog.load_overrides", fake_overrides)
+    monkeypatch.setattr("storyfetch.presentation.bot.emojis.catalog.load_overrides", fake_overrides)
     clear_catalog_cache()
     assert ui_icon_id("language") == "9999999999999999999"
 

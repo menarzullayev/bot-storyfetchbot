@@ -7,21 +7,33 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.contracts.providers.types import DownloadResult, StoryMediaItem, StoryMetadata
-from storyfetch.contracts.resolvers.types import ResolvedTarget, UsernameLookupResult
-from storyfetch.core.bootstrap import bootstrap, shutdown_application
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import Job, JobQueue, JobStatus
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.domain.target import Target, TargetEntityType, TargetStatus
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.services.session_selection import SessionSelectionService
-from storyfetch.services.username_lookup import UsernameLookupService
-from storyfetch.sessions.capabilities import DEFAULT_SESSION_CAPABILITIES
-from storyfetch.sessions.encryption import encrypt_session
-from storyfetch.workers.media import MediaWorker
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.jobs.domain.job import Job, JobQueue, JobStatus
+from storyfetch.modules.session.application.session_selection import SessionSelectionService
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.modules.session.infrastructure.capabilities import DEFAULT_SESSION_CAPABILITIES
+from storyfetch.modules.session.infrastructure.encryption import encrypt_session
+from storyfetch.modules.story.application.contracts.types import (
+    DownloadResult,
+    StoryMediaItem,
+    StoryMetadata,
+)
+from storyfetch.modules.target.application.contracts.types import (
+    ResolvedTarget,
+    UsernameLookupResult,
+)
+from storyfetch.modules.target.application.username_lookup import UsernameLookupService
+from storyfetch.modules.target.domain.target import Target, TargetEntityType, TargetStatus
+from storyfetch.runtime.bootstrap import bootstrap, shutdown_application
+from storyfetch.runtime.container import Container
+from storyfetch.runtime.workers.media import MediaWorker
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 async def _lookup(username: str) -> UsernameLookupResult:
@@ -76,8 +88,8 @@ class TestBootstrapOrchestration:
         stored = await services_pre.session_storage.store(owner_user_id=user.id, raw_session=raw)
         assert stored.id is not None
 
-        from storyfetch.userbot.manager import UserbotManager
-        from storyfetch.userbot.validators import ValidationResult
+        from storyfetch.modules.account.infrastructure.userbot.manager import UserbotManager
+        from storyfetch.modules.account.infrastructure.userbot.validators import ValidationResult
 
         mock_client = MagicMock()
         mock_client.is_connected = False

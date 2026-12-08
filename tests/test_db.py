@@ -8,18 +8,18 @@ from pathlib import Path
 import pytest
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from storyfetch.config.models import AppSettings
-from storyfetch.core.logging import configure_logging, reset_logging_config
-from storyfetch.db.base import Base
-from storyfetch.db.engine import build_engine
-from storyfetch.db.lifecycle import (
+from storyfetch.shared.config.models import AppSettings
+from storyfetch.shared.db.base import Base
+from storyfetch.shared.db.engine import build_engine
+from storyfetch.shared.db.lifecycle import (
     check_connection,
     get_engine,
     get_session_factory,
     shutdown_database,
     startup_database,
 )
-from storyfetch.db.session import build_session_factory
+from storyfetch.shared.db.session import build_session_factory
+from storyfetch.shared.logging import configure_logging, reset_logging_config
 
 
 @pytest.fixture(autouse=True)

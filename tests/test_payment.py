@@ -14,15 +14,15 @@ from alembic.config import Config
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.payment import PaymentModel
-from storyfetch.db.models.user import UserModel
-from storyfetch.domain.payment import (
+from storyfetch.modules.account.infrastructure.models.user import UserModel
+from storyfetch.modules.billing.domain.payment import (
     Payment,
     PaymentProvider,
     PaymentStatus,
     PaymentStatusTransitionError,
 )
+from storyfetch.modules.billing.infrastructure.models.payment import PaymentModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

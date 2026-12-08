@@ -13,9 +13,9 @@ from unittest.mock import AsyncMock
 from aiogram import Router
 from aiogram.types import Message
 
-from storyfetch.bot.channel_gate import ensure_channel_gate_access
-from storyfetch.bot.handlers.logout import create_logout_router
-from storyfetch.domain.channel_gate import ChannelGate
+from storyfetch.modules.channel_gate.domain.channel_gate import ChannelGate
+from storyfetch.presentation.bot.channel_gate import ensure_channel_gate_access
+from storyfetch.presentation.bot.handlers.logout import create_logout_router
 
 
 class _Message:

@@ -7,8 +7,8 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.exceptions import SettingsValidationError
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.exceptions import SettingsValidationError
 
 VALID_ENV = """
 APP_ENV=dev

@@ -11,9 +11,9 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.job import JobModel
-from storyfetch.domain.job import Job, JobQueue, JobStatus, JobStatusTransitionError
+from storyfetch.modules.jobs.domain.job import Job, JobQueue, JobStatus, JobStatusTransitionError
+from storyfetch.modules.jobs.infrastructure.models.job import JobModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

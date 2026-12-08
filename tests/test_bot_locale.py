@@ -9,9 +9,12 @@ from unittest.mock import AsyncMock
 import pytest
 from aiogram.types import Chat, Message, Update, User
 
-from storyfetch.bot.middlewares.container import resolve_user_locale
-from storyfetch.config.models import I18nSettings, LocaleCode
-from storyfetch.i18n.telegram_locale import extract_telegram_identity, resolve_locale_from_telegram
+from storyfetch.presentation.bot.middlewares.container import resolve_user_locale
+from storyfetch.shared.config.models import I18nSettings, LocaleCode
+from storyfetch.shared.i18n.telegram_locale import (
+    extract_telegram_identity,
+    resolve_locale_from_telegram,
+)
 
 
 def _user(*, uid: int = 1, language_code: str | None = "en") -> User:

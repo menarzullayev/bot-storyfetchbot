@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from storyfetch.bot.dispatcher import create_dispatcher
-from storyfetch.bot.routers.root import build_root_router
-from storyfetch.config.loader import load_settings
-from storyfetch.core.bootstrap import bootstrap, shutdown_application
+from storyfetch.presentation.bot.routers.root import build_root_router
+from storyfetch.runtime.bootstrap import bootstrap, shutdown_application
+from storyfetch.runtime.bot.dispatcher import create_dispatcher
+from storyfetch.shared.config.loader import load_settings
 
 
 def test_root_router_includes_command_routers() -> None:

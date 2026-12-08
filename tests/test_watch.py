@@ -14,11 +14,11 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.target import TargetModel
-from storyfetch.db.models.user import UserModel
-from storyfetch.db.models.watch import WatchModel
-from storyfetch.domain.watch import Watch, WatchStatus, WatchStatusTransitionError
+from storyfetch.modules.account.infrastructure.models.user import UserModel
+from storyfetch.modules.target.infrastructure.models.target import TargetModel
+from storyfetch.modules.watch.domain.watch import Watch, WatchStatus, WatchStatusTransitionError
+from storyfetch.modules.watch.infrastructure.models.watch import WatchModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

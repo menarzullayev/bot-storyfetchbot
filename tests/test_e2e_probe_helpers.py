@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from storyfetch.diagnostics.e2e_probe import keyboard_has_callback
+from storyfetch.runtime.diagnostics.e2e_probe import keyboard_has_callback
 
 
 def test_keyboard_has_callback_true() -> None:

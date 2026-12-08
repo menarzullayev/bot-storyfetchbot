@@ -1,0 +1,29 @@
+"""Channel gate repository contract."""
+
+from __future__ import annotations
+
+from typing import Protocol
+
+from storyfetch.modules.channel_gate.domain.channel_gate import ChannelGate
+
+
+class ChannelGateRepository(Protocol):
+    async def get_by_id(self, gate_id: int) -> ChannelGate | None: ...
+
+    async def get_by_username(self, chat_username: str) -> ChannelGate | None: ...
+
+    async def list_all(self) -> list[ChannelGate]: ...
+
+    async def list_enabled(self) -> list[ChannelGate]: ...
+
+    async def add(self, gate: ChannelGate) -> ChannelGate: ...
+
+    async def save(self, gate: ChannelGate) -> ChannelGate: ...
+
+    async def delete(self, gate_id: int) -> None: ...
+
+
+class RuntimeSettingRepository(Protocol):
+    async def get(self, key: str) -> str | None: ...
+
+    async def set(self, key: str, value: str) -> None: ...

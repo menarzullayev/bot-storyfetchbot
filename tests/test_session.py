@@ -13,10 +13,8 @@ from alembic.config import Config
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.session import SessionModel
-from storyfetch.db.models.user import UserModel
-from storyfetch.domain.session import (
+from storyfetch.modules.account.infrastructure.models.user import UserModel
+from storyfetch.modules.session.domain.session import (
     Session,
     SessionOwnerType,
     SessionRiskTier,
@@ -25,6 +23,8 @@ from storyfetch.domain.session import (
     SessionValidationError,
     validate_ownership,
 )
+from storyfetch.modules.session.infrastructure.models.session import SessionModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

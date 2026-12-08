@@ -6,17 +6,24 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.contracts.providers.types import StoryMediaItem, StoryMetadata
-from storyfetch.contracts.resolvers.types import ResolvedTarget
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.target import Target, TargetEntityType, TargetStatus
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.domain.watch import Watch, WatchStatus
-from storyfetch.services.story_detection import StoryDetectionService
-from storyfetch.watch.activity import compute_activity_score, has_pending_notification
-from storyfetch.watch.scheduling import compute_check_interval, compute_next_check, is_due_for_check
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.story.application.contracts.types import StoryMediaItem, StoryMetadata
+from storyfetch.modules.story.application.story_detection import StoryDetectionService
+from storyfetch.modules.target.application.contracts.types import ResolvedTarget
+from storyfetch.modules.target.domain.target import Target, TargetEntityType, TargetStatus
+from storyfetch.modules.watch.application.activity import (
+    compute_activity_score,
+    has_pending_notification,
+)
+from storyfetch.modules.watch.application.scheduling import (
+    compute_check_interval,
+    compute_next_check,
+    is_due_for_check,
+)
+from storyfetch.modules.watch.domain.watch import Watch, WatchStatus
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 pytestmark = pytest.mark.usefixtures("settings_env")
 

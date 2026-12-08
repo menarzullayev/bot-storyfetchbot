@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock
 import pytest
 from aiogram.exceptions import TelegramBadRequest
 
-from storyfetch.bot.handlers.start import create_start_router
+from storyfetch.presentation.bot.handlers.start import create_start_router
 
 
 def _cmd_start_handler() -> Any:

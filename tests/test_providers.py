@@ -6,13 +6,16 @@ from typing import Any, cast
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.contracts.providers.types import ProviderHealthStatus, StoryMetadata
-from storyfetch.contracts.resolvers.types import ResolvedTarget
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.providers.registry import ProviderNotFoundError, ProviderRegistry
-from storyfetch.providers.story.v1 import StoryProviderV1
+from storyfetch.modules.story.application.contracts.types import ProviderHealthStatus, StoryMetadata
+from storyfetch.modules.story.infrastructure.providers.registry import (
+    ProviderNotFoundError,
+    ProviderRegistry,
+)
+from storyfetch.modules.story.infrastructure.providers.story.v1 import StoryProviderV1
+from storyfetch.modules.target.application.contracts.types import ResolvedTarget
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 class _StubStoryProvider:
@@ -45,7 +48,7 @@ class _StubStoryProvider:
         return True
 
     async def health_check(self) -> object:
-        from storyfetch.contracts.providers.types import ProviderHealth
+        from storyfetch.modules.story.application.contracts.types import ProviderHealth
 
         return ProviderHealth(status=ProviderHealthStatus.HEALTHY)
 

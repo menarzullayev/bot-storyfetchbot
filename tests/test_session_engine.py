@@ -6,17 +6,17 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.session import (
+from storyfetch.modules.session.domain.session import (
     Session,
     SessionOwnerType,
     SessionRiskTier,
     SessionStatus,
 )
-from storyfetch.domain.session_metrics import SessionMetrics
-from storyfetch.sessions.capabilities import SessionCapability, has_capability
+from storyfetch.modules.session.domain.session_metrics import SessionMetrics
+from storyfetch.modules.session.infrastructure.capabilities import SessionCapability, has_capability
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 def _session(**overrides: object) -> Session:
@@ -89,7 +89,7 @@ class TestSessionMetrics:
 
 class TestSessionSelector:
     def test_scores_trusted_higher(self) -> None:
-        from storyfetch.services.session_selection import SessionSelector
+        from storyfetch.modules.session.application.session_selection import SessionSelector
 
         selector = SessionSelector()
         trusted = selector.score(
@@ -103,7 +103,7 @@ class TestSessionSelector:
         assert trusted > quarantine
 
     def test_select_best_skips_missing_capability(self) -> None:
-        from storyfetch.services.session_selection import SessionSelector
+        from storyfetch.modules.session.application.session_selection import SessionSelector
 
         selector = SessionSelector()
         result = selector.select_best(

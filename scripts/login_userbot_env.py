@@ -27,8 +27,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pyrogram import Client
 
-from storyfetch.config.env_file import upsert_env_var
-from storyfetch.config.loader import load_settings, resolve_env_file_path
+from storyfetch.shared.config.env_file import upsert_env_var
+from storyfetch.shared.config.loader import load_settings, resolve_env_file_path
 
 PERSONA_ENV_KEYS = {
     "test": "TEST_USERBOT_SESSION_STRING",

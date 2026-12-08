@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
 
-from storyfetch.diagnostics.e2e_probe import (
+from storyfetch.runtime.diagnostics.e2e_probe import (
     count_custom_emoji_entities,
     filter_outgoing_messages_for_chat,
     filter_updates_for_user,

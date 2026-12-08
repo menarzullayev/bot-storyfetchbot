@@ -8,21 +8,26 @@ from decimal import Decimal
 import pytest
 from sqlalchemy.exc import IntegrityError
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.db.uow import UnitOfWork
-from storyfetch.domain.entitlement import Entitlement
-from storyfetch.domain.job import Job, JobQueue, JobStatus
-from storyfetch.domain.notification import Notification, NotificationStatus
-from storyfetch.domain.payment import Payment, PaymentProvider, PaymentStatus
-from storyfetch.domain.provider_registry import ProviderRegistry
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.domain.subscription import Subscription, SubscriptionStatus
-from storyfetch.domain.target import Target, TargetEntityType, TargetStatus
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.domain.watch import Watch, WatchStatus
-from storyfetch.repos.exceptions import EntityNotFoundError
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.billing.domain.entitlement import Entitlement
+from storyfetch.modules.billing.domain.payment import Payment, PaymentProvider, PaymentStatus
+from storyfetch.modules.billing.domain.subscription import Subscription, SubscriptionStatus
+from storyfetch.modules.jobs.domain.job import Job, JobQueue, JobStatus
+from storyfetch.modules.notification.domain.notification import Notification, NotificationStatus
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.modules.story.domain.provider_registry import ProviderRegistry
+from storyfetch.modules.target.domain.target import Target, TargetEntityType, TargetStatus
+from storyfetch.modules.watch.domain.watch import Watch, WatchStatus
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
+from storyfetch.shared.db.uow import UnitOfWork
+from storyfetch.shared.repos.exceptions import EntityNotFoundError
 
 
 @pytest.fixture

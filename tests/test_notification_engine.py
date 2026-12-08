@@ -9,26 +9,31 @@ from pathlib import Path
 import pytest
 from aiogram.types import Chat, InputMediaDocument, InputMediaPhoto, InputMediaVideo, Message
 
-from storyfetch.config.loader import load_settings
-from storyfetch.contracts.notification.types import DeliveryMediaItem
-from storyfetch.contracts.providers.types import (
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.jobs.domain.job import JobQueue, JobStatus
+from storyfetch.modules.notification.application.contracts.types import DeliveryMediaItem
+from storyfetch.modules.notification.application.delivery_tracking import DeliveryTracking
+from storyfetch.modules.notification.domain.notification import NotificationStatus
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.modules.session.infrastructure.capabilities import DEFAULT_SESSION_CAPABILITIES
+from storyfetch.modules.story.application.contracts.types import (
     DownloadResult,
     ProviderHealth,
     ProviderHealthStatus,
     StoryMetadata,
 )
-from storyfetch.contracts.resolvers.types import ResolvedTarget
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import JobQueue, JobStatus
-from storyfetch.domain.notification import NotificationStatus
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.domain.target import Target, TargetEntityType, TargetStatus
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.domain.watch import Watch, WatchStatus
-from storyfetch.services.delivery_tracking import DeliveryTracking
-from storyfetch.services.media_delivery import MediaDeliveryService
-from storyfetch.sessions.capabilities import DEFAULT_SESSION_CAPABILITIES
+from storyfetch.modules.story.application.media_delivery import MediaDeliveryService
+from storyfetch.modules.target.application.contracts.types import ResolvedTarget
+from storyfetch.modules.target.domain.target import Target, TargetEntityType, TargetStatus
+from storyfetch.modules.watch.domain.watch import Watch, WatchStatus
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 @dataclass

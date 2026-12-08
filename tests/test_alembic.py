@@ -11,7 +11,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncEngine
 
-from storyfetch.db.engine import build_engine
+from storyfetch.shared.db.engine import build_engine
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

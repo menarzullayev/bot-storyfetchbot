@@ -14,8 +14,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from aiogram import Bot
 
-from storyfetch.bot.emojis.catalog import clear_catalog_cache
-from storyfetch.config.loader import load_settings
+from storyfetch.presentation.bot.emojis.catalog import clear_catalog_cache
+from storyfetch.shared.config.loader import load_settings
 
 SEED_DIR = ROOT / "src/storyfetch/bot/emojis/seed"
 CATALOG_PATH = SEED_DIR / "RestrictedEmoji.json"

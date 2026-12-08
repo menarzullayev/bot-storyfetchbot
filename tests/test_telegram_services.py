@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.bootstrap import bootstrap, shutdown_application
-from storyfetch.domain.session import SessionOwnerType, SessionStatus
-from storyfetch.sessions.encryption import encrypt_session
+from storyfetch.modules.session.domain.session import SessionOwnerType, SessionStatus
+from storyfetch.modules.session.infrastructure.encryption import encrypt_session
+from storyfetch.runtime.bootstrap import bootstrap, shutdown_application
+from storyfetch.shared.config.loader import load_settings
 
 
 @pytest.mark.asyncio
@@ -19,7 +19,7 @@ async def test_session_storage_store_and_load(alembic_db: str) -> None:
     services = container.services
 
     async with container.unit_of_work() as uow:
-        from storyfetch.domain.user import User, UserStatus
+        from storyfetch.modules.account.domain.user import User, UserStatus
 
         now = datetime.now(UTC)
         user = await uow.users.add(
@@ -58,7 +58,7 @@ async def test_logout_marks_session_deleted(alembic_db: str) -> None:
     services = container.services
 
     async with container.unit_of_work() as uow:
-        from storyfetch.domain.user import User, UserStatus
+        from storyfetch.modules.account.domain.user import User, UserStatus
 
         now = datetime.now(UTC)
         user = await uow.users.add(
@@ -103,7 +103,7 @@ async def test_login_start_detects_existing_active_session(alembic_db: str) -> N
     services = container.services
 
     async with container.unit_of_work() as uow:
-        from storyfetch.domain.user import User, UserStatus
+        from storyfetch.modules.account.domain.user import User, UserStatus
 
         now = datetime.now(UTC)
         user = await uow.users.add(
@@ -142,13 +142,13 @@ async def test_session_validation_marks_invalid_on_bad_blob(alembic_db: str) -> 
     container = await bootstrap(settings)
 
     async with container.unit_of_work() as uow:
-        from storyfetch.domain.session import (
+        from storyfetch.modules.account.domain.user import User, UserStatus
+        from storyfetch.modules.session.domain.session import (
             Session,
             SessionOwnerType,
             SessionRiskTier,
             SessionStatus,
         )
-        from storyfetch.domain.user import User, UserStatus
 
         now = datetime.now(UTC)
         user = await uow.users.add(

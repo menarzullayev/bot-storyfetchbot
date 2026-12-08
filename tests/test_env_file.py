@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from storyfetch.config.env_file import upsert_env_var
+from storyfetch.shared.config.env_file import upsert_env_var
 
 
 def test_upsert_env_var_updates_existing_key(tmp_path: Path) -> None:

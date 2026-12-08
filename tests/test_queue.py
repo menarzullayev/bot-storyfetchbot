@@ -6,12 +6,12 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import JobQueue, JobStatus
-from storyfetch.queue.retry import compute_retry_delay, next_retry_at
-from storyfetch.queue.service import JobQueueService
+from storyfetch.modules.jobs.application.retry import compute_retry_delay, next_retry_at
+from storyfetch.modules.jobs.application.service import JobQueueService
+from storyfetch.modules.jobs.domain.job import JobQueue, JobStatus
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 @pytest.fixture

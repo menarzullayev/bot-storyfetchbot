@@ -37,8 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from pyrogram import Client
 from pyrogram.raw.functions.messages import GetBotCallbackAnswer
 
-from storyfetch.config.loader import load_settings
-from storyfetch.diagnostics.e2e_probe import (
+from storyfetch.runtime.diagnostics.e2e_probe import (
     PROBE_CAPTURE_SCOPE,
     collect_bot_messages,
     filter_outgoing_messages_for_chat,
@@ -46,6 +45,7 @@ from storyfetch.diagnostics.e2e_probe import (
     load_captured_outgoing_messages,
     load_captured_updates,
 )
+from storyfetch.shared.config.loader import load_settings
 
 OUTPUT_DIR = ROOT / "data" / "diagnostics"
 OUTPUT_LATEST = OUTPUT_DIR / "probe-start-e2e.json"

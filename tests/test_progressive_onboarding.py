@@ -7,9 +7,11 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.i18n.loader import I18n
-from storyfetch.services.progressive_onboarding import ProgressiveOnboardingService
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.onboarding.application.progressive_onboarding import (
+    ProgressiveOnboardingService,
+)
+from storyfetch.shared.i18n.loader import I18n
 
 
 def _user(*, first_download_at: datetime | None = None) -> User:

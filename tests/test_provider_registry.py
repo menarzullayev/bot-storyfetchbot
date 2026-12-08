@@ -12,9 +12,9 @@ from alembic.config import Config
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.provider_registry import ProviderRegistryModel
-from storyfetch.domain.provider_registry import ProviderRegistry
+from storyfetch.modules.story.domain.provider_registry import ProviderRegistry
+from storyfetch.modules.story.infrastructure.models.provider_registry import ProviderRegistryModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """

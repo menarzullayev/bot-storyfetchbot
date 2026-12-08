@@ -10,8 +10,8 @@ from unittest.mock import AsyncMock
 import pytest
 from aiogram.enums import ChatMemberStatus
 
-from storyfetch.domain.channel_gate import ChannelGate
-from storyfetch.services.channel_gate import ChannelGateService
+from storyfetch.modules.channel_gate.application.channel_gate import ChannelGateService
+from storyfetch.modules.channel_gate.domain.channel_gate import ChannelGate
 
 
 def _gate(*, gate_id: int = 1, username: str = "news") -> ChannelGate:

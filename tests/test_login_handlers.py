@@ -11,14 +11,19 @@ import pytest
 from aiogram.exceptions import TelegramBadRequest
 from aiogram.types import Message
 
-from storyfetch.bot.handlers.login import begin_login, create_login_router
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.services.login import (
+from storyfetch.modules.account.application.login import (
     LoginCompleteResult,
     LoginFailedResult,
     LoginPhoneResult,
     LoginStep,
 )
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.presentation.bot.handlers.login import begin_login, create_login_router
 
 
 def _t(key: str, **_: object) -> str:

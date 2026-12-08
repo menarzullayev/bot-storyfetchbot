@@ -20,12 +20,12 @@ import sqlalchemy as sa
 from aiogram import Bot
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from storyfetch.config.loader import load_settings
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.emoji_catalog import (
+from storyfetch.modules.emoji.infrastructure.models.emoji_catalog import (
     EmojiAltDefaultIndexModel,
     EmojiAltIdModel,
 )
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 
 async def _fetch_pack_rows(bot: Bot, pack: str) -> list[dict[str, str]]:
