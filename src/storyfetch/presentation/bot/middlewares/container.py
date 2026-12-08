@@ -74,7 +74,7 @@ class LoggingMiddleware(BaseMiddleware):
         event: TelegramObject,
         data: dict[str, Any],
     ) -> Any:
-        logger = get_logger("storyfetch.presentation.bot")
+        logger = get_logger("storyfetch.bot")
         update = data.get("event_update")
         if update is not None:
             logger.debug(

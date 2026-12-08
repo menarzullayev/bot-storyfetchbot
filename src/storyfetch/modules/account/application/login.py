@@ -72,7 +72,7 @@ class LoginService:
         self._session_storage = session_storage
         self._userbot_manager = userbot_manager
         self._login_state = login_state
-        self._logger = logger or get_logger("storyfetch.modules.account.application.login")
+        self._logger = logger or get_logger("storyfetch.services.login")
 
     async def start_login(self, *, user_id: int, telegram_user_id: int) -> LoginStartResult:
         self._logger.info(

@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 from storyfetch.modules.target.domain.target import Target
 from storyfetch.modules.watch.application.contracts.types import PollingSchedule
 from storyfetch.shared.config.models import Settings
+from storyfetch.shared.domain.ids import require_id
 
 
 def compute_check_interval(
@@ -35,7 +36,7 @@ def compute_next_check(
     current = now or datetime.now(UTC)
     interval = compute_check_interval(settings, activity_score=activity_score)
     return PollingSchedule(
-        target_id=target.id,  # type: ignore[arg-type]
+        target_id=require_id(target.id, "target"),
         next_check_at=current + timedelta(seconds=interval),
         interval_seconds=interval,
         activity_score=activity_score,

@@ -47,7 +47,7 @@ class PollingService:
         self._notification_service = notification_service
         self._queue_service = queue_service
         self._session_selection = session_selection
-        self._logger = logger or get_logger("storyfetch.modules.watch.application.polling")
+        self._logger = logger or get_logger("storyfetch.watch.polling")
 
     async def enqueue_due_checks(self, *, limit: int = 50) -> list[int]:
         now = datetime.now(UTC)

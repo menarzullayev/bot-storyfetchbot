@@ -29,7 +29,7 @@ class BaseWorker(ABC):
         self._queue_service = queue_service
         self._poll_interval = poll_interval_seconds
         self._batch_size = batch_size
-        self._logger = logger or get_logger(f"storyfetch.runtime.workers.{queue.value}")
+        self._logger = logger or get_logger(f"storyfetch.workers.{queue.value}")
         self._running = False
         self._task: asyncio.Task[None] | None = None
 

@@ -219,7 +219,8 @@ async def invoke_inline_callback(
     callback_data: str,
 ) -> dict[str, Any]:
     """Pyrogram orqali inline callback bosish."""
-    from pyrogram.raw.functions.messages import GetBotCallbackAnswer  # type: ignore[attr-defined]  # kurigram stub does not re-export it
+    # shortcut: kurigram stub does not re-export GetBotCallbackAnswer, remove when it does
+    from pyrogram.raw.functions.messages import GetBotCallbackAnswer  # type: ignore[attr-defined]
 
     peer = await client.resolve_peer(bot_username)
     try:

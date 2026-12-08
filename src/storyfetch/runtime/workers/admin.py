@@ -23,7 +23,7 @@ class AdminWorker(BaseWorker):
             JobQueue.ADMIN_TASKS,
             queue_service,
             poll_interval_seconds=poll_interval_seconds,
-            logger=logger or get_logger("storyfetch.runtime.workers.admin"),
+            logger=logger or get_logger("storyfetch.workers.admin"),
         )
 
     async def handle(self, job: Job) -> None:

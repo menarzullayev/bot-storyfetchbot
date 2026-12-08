@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from storyfetch.runtime.container import Container
+from storyfetch.runtime.health import READINESS
 from storyfetch.shared.db.lifecycle import check_connection, shutdown_database, startup_database
 from storyfetch.shared.logging import EventNames, configure_logging, get_logger
 
@@ -27,6 +28,7 @@ async def bootstrap(settings: Settings, *, db_echo: bool = False) -> Container:
     container = Container.create(settings)
     await startup_database(settings.database.url, echo=db_echo)
     await check_connection()
+    READINESS.set_db(True)
     container.mark_ready()
 
     # Load runtime emoji overrides into in-memory caches for keyboard/text rendering.

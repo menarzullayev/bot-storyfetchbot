@@ -26,7 +26,7 @@ class NotificationSchedulingService:
         self._uow_factory = uow_factory
         self._queue_service = queue_service
         self._delivery_tracking = delivery_tracking
-        self._logger = logger or get_logger("storyfetch.modules.watch.application.notifications")
+        self._logger = logger or get_logger("storyfetch.watch.notifications")
 
     async def schedule_notifications(
         self,

@@ -19,6 +19,7 @@ from storyfetch.modules.billing.domain.subscription import SubscriptionStatus
 from storyfetch.modules.channel_gate.application.channel_gate import ChannelGateService
 from storyfetch.modules.session.domain.session import SessionOwnerType, SessionStatus
 from storyfetch.shared.db.uow import UnitOfWork
+from storyfetch.shared.domain.ids import require_id
 
 
 class AccountService:
@@ -44,10 +45,12 @@ class AccountService:
                 msg = f"user {telegram_user_id} not found"
                 raise LookupError(msg)
 
-            active_subscription = await uow.subscriptions.get_active_subscription(user.id)  # type: ignore[arg-type]
+            active_subscription = await uow.subscriptions.get_active_subscription(
+                require_id(user.id, "user")
+            )
             plan = AccountPlan.PREMIUM if active_subscription is not None else AccountPlan.FREE
 
-            subscriptions = await uow.subscriptions.list_by_user(user.id)  # type: ignore[arg-type]
+            subscriptions = await uow.subscriptions.list_by_user(require_id(user.id, "user"))
             has_expired_subscription = any(
                 sub.status == SubscriptionStatus.EXPIRED for sub in subscriptions
             )

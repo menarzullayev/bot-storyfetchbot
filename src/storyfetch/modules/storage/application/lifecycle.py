@@ -48,7 +48,7 @@ class LifecycleManager:
         self._retention = retention_service
         self._queue_service = queue_service
         self._uow_factory = uow_factory
-        self._logger = logger or get_logger("storyfetch.modules.storage.application.lifecycle")
+        self._logger = logger or get_logger("storyfetch.storage.lifecycle")
 
     async def run_cycle(self, *, now: datetime | None = None) -> LifecycleResult:
         self._logger.info(event=EventNames.STORAGE_CLEANUP_STARTED)

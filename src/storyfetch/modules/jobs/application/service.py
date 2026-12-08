@@ -25,7 +25,7 @@ class JobQueueService:
     ) -> None:
         self._settings = settings
         self._uow_factory = uow_factory
-        self._logger = logger or get_logger("storyfetch.modules.jobs.application")
+        self._logger = logger or get_logger("storyfetch.queue")
 
     async def enqueue(
         self,

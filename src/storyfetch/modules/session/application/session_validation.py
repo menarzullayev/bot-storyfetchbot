@@ -37,9 +37,7 @@ class SessionValidationService:
         self._uow_factory = uow_factory
         self._session_storage = session_storage
         self._userbot_manager = userbot_manager
-        self._logger = logger or get_logger(
-            "storyfetch.modules.session.application.session_validation"
-        )
+        self._logger = logger or get_logger("storyfetch.services.session_validation")
 
     async def validate_session(self, session_id: int) -> SessionValidationReport:
         self._logger.info(event=EventNames.SESSION_VALIDATION_STARTED, session_id=session_id)

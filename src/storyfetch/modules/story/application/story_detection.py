@@ -26,7 +26,7 @@ class StoryDetectionService:
     """Detects new stories and identifies watchers needing notification."""
 
     def __init__(self, logger: StructuredLogger | None = None) -> None:
-        self._logger = logger or get_logger("storyfetch.modules.watch.application.detection")
+        self._logger = logger or get_logger("storyfetch.watch.detection")
 
     def detect(
         self,

@@ -34,7 +34,7 @@ class SessionStorageManager(SessionStorage):
     ) -> None:
         self._settings = settings
         self._uow_factory = uow_factory
-        self._logger = logger or get_logger("storyfetch.modules.session.infrastructure")
+        self._logger = logger or get_logger("storyfetch.sessions")
 
     async def store(
         self,

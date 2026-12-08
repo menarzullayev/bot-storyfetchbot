@@ -10,6 +10,7 @@ from storyfetch.modules.session.domain.session import Session, SessionStatus
 from storyfetch.modules.session.infrastructure.cooldown import CooldownManager
 from storyfetch.shared.config.models import Settings
 from storyfetch.shared.db.uow import UnitOfWork
+from storyfetch.shared.domain.ids import require_id
 
 
 class SessionSchedulerService:
@@ -34,7 +35,9 @@ class SessionSchedulerService:
         async with self._uow_factory() as uow:
             sessions = await uow.sessions.list_by_status(SessionStatus.COOLDOWN)
             for session in sessions:
-                metrics = await uow.session_metrics.get_by_session_id(session.id)  # type: ignore[arg-type]
+                metrics = await uow.session_metrics.get_by_session_id(
+                    require_id(session.id, "session")
+                )
                 if metrics is None:
                     continue
                 if metrics.cooldown_until is not None and metrics.cooldown_until <= now:

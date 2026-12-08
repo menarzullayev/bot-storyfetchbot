@@ -38,7 +38,7 @@ class CleanupService:
         self._settings = settings
         self._uow_factory = uow_factory
         self._temp_storage = temp_storage
-        self._logger = logger or get_logger("storyfetch.modules.storage.application.cleanup")
+        self._logger = logger or get_logger("storyfetch.storage.cleanup")
 
     async def cleanup_expired(self, *, now: datetime | None = None) -> list[Path]:
         del self._settings

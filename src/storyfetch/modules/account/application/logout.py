@@ -32,7 +32,7 @@ class LogoutService:
         self._uow_factory = uow_factory
         self._session_storage = session_storage
         self._userbot_manager = userbot_manager
-        self._logger = logger or get_logger("storyfetch.modules.account.application.logout")
+        self._logger = logger or get_logger("storyfetch.services.logout")
 
     async def logout_user(self, *, user_id: int) -> LogoutResult:
         self._logger.info(event=EventNames.USER_LOGOUT_STARTED, user_id=user_id)

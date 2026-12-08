@@ -10,11 +10,15 @@ permissions:
 
 jobs:
   ci:
-    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1
+    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.2.1
     with:
-      # Flat root package until PR2 (src/<pkg> L3 move); see HANDOFF Template lessons.
+      # Docs (PR4) not yet in place.
       required-files: false
-      fluent-check: false
       coverage-source: "src"
-      # legacy lines without tests; restored to 80 in PR3 (decision 0008.16)
-      diff-cover-min: 0
+      # 80% on new and changed lines from PR3 (0008.16).
+      diff-cover-min: 80
+      import-linter: true
+      deptry: true
+      license-allowlist: true
+      complexity-report: true
+      alembic-roundtrip: true

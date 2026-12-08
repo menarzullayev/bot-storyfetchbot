@@ -14,7 +14,7 @@ from storyfetch.shared.logging import EventNames, get_logger
 _engine: AsyncEngine | None = None
 _session_factory: async_sessionmaker[AsyncSession] | None = None
 
-_logger = get_logger("storyfetch.shared.db")
+_logger = get_logger("storyfetch.db")
 
 
 def get_engine() -> AsyncEngine:
