@@ -88,7 +88,7 @@ class SessionSelectionService:
         self._uow_factory = uow_factory
         self._registry = registry
         self._selector = selector or SessionSelector()
-        self._logger = logger or get_logger("storyfetch.modules.session.infrastructure.selection")
+        self._logger = logger or get_logger("storyfetch.sessions.selection")
 
     async def select_for_capability(
         self,

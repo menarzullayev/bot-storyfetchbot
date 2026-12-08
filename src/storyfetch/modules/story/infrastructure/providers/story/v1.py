@@ -37,9 +37,7 @@ class StoryProviderV1:
     ) -> None:
         self._userbot_manager = userbot_manager
         self._temp_storage = temp_storage
-        self._logger = logger or get_logger(
-            "storyfetch.modules.story.infrastructure.providers.story"
-        )
+        self._logger = logger or get_logger("storyfetch.providers.story")
 
     @property
     def name(self) -> str:

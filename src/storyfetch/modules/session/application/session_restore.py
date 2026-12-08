@@ -45,9 +45,7 @@ class SessionRestoreService:
         self._uow_factory = uow_factory
         self._session_storage = session_storage
         self._userbot_manager = userbot_manager
-        self._logger = logger or get_logger(
-            "storyfetch.modules.session.application.session_restore"
-        )
+        self._logger = logger or get_logger("storyfetch.services.session_restore")
 
     async def restore_all_active(self, *, limit: int = 100) -> RestoreBatchResult:
         self._logger.info(event=EventNames.SESSION_RESTORE_STARTED)

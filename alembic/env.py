@@ -9,7 +9,8 @@ from alembic import context
 from sqlalchemy.engine import Connection
 
 import storyfetch.shared.db.registry  # noqa: F401 — register ORM models for autogenerate
-from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.config.loader import resolve_env_file_path
+from storyfetch.shared.config.models import DatabaseSettings
 from storyfetch.shared.db.base import Base
 from storyfetch.shared.db.engine import build_engine
 
@@ -24,7 +25,8 @@ def _database_url() -> str:
     x_args = context.get_x_argument(as_dictionary=True)
     if override := x_args.get("dburl"):
         return override
-    return load_settings().database.url
+    # Migrations need only the DB URL (DATABASE_URL or the default), not the bot tokens.
+    return DatabaseSettings.from_env(resolve_env_file_path()).url
 
 
 def _configure(connection: Connection) -> None:

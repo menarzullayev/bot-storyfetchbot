@@ -18,7 +18,7 @@ from storyfetch.shared.logging import EventNames, get_logger
 
 def create_fallback_router() -> Router:
     router = Router(name="fallback")
-    logger = get_logger("storyfetch.presentation.bot")
+    logger = get_logger("storyfetch.bot")
 
     @router.callback_query()
     async def on_unhandled_callback(callback: CallbackQuery, t: Any) -> None:

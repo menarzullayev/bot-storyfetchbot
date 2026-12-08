@@ -134,7 +134,7 @@ class TelegramSettings(BaseSettings):
 
 class DatabaseSettings(BaseSettings):
     url: str = Field(
-        default="sqlite+aiosqlite:///./data/storyfetch.shared.db",
+        default="sqlite+aiosqlite:///./data/storyfetch.db",
         validation_alias="DATABASE_URL",
     )
 

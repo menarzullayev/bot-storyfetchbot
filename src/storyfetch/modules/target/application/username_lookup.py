@@ -22,7 +22,7 @@ class UsernameLookupService:
     ) -> None:
         self._session_selection = session_selection
         self._userbot_manager = userbot_manager
-        self._logger = logger or get_logger("storyfetch.modules.target.application.username_lookup")
+        self._logger = logger or get_logger("storyfetch.services.username_lookup")
 
     async def lookup(self, username: str) -> UsernameLookupResult:
         scored = await self._session_selection.select_for_capability(SessionCapability.PROFILE)

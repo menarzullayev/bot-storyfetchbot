@@ -29,7 +29,7 @@ class StorageCleanupWorker(BaseWorker):
             JobQueue.MAINTENANCE,
             queue_service,
             poll_interval_seconds=poll_interval_seconds,
-            logger=logger or get_logger("storyfetch.runtime.workers.storage_cleanup"),
+            logger=logger or get_logger("storyfetch.workers.storage_cleanup"),
         )
         self._lifecycle = lifecycle_manager
 

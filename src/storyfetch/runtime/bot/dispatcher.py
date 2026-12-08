@@ -37,7 +37,7 @@ def create_dispatcher(container: Container) -> Dispatcher:
 
 async def run_polling(container: Container) -> None:
     """Start long-polling until cancelled."""
-    logger = get_logger("storyfetch.presentation.bot")
+    logger = get_logger("storyfetch.bot")
     bot = create_bot(container.settings)
     capture_path = container.settings.diagnostics.e2e_capture_path
     if capture_path is not None:
