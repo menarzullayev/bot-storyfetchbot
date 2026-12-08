@@ -39,7 +39,7 @@ class UsernameLookupService:
             await self._userbot_manager.connect(session_id)
 
         try:
-            chat = await client.get_chat(username)  # type: ignore[attr-defined]
+            chat = await client.get_chat(username)  # type: ignore[attr-defined]  # shortcut: kurigram ships no type stubs for this, remove when they do
         except Exception as exc:
             self._logger.error(
                 event=EventNames.USERNAME_LOOKUP_FAILED,

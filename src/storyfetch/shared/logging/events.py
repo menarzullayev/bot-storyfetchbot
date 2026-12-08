@@ -45,6 +45,9 @@ class EventNames(StrEnum):
     STORY_FETCH_FAILED = "story_fetch_failed"
 
     STORY_DOWNLOAD_STARTED = "story_download_started"
+    HEARTBEAT_PING_FAILED = "heartbeat_ping_failed"
+    HEALTH_SERVER_STARTED = "health_server_started"
+    SENTRY_ENABLED = "sentry_enabled"
     USERNAME_LOOKUP_FAILED = "username_lookup_failed"
     STORY_DOWNLOAD_SUCCESS = "story_download_success"
     STORY_DOWNLOAD_FAILED = "story_download_failed"

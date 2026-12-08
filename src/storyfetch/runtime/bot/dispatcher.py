@@ -14,9 +14,11 @@ from storyfetch.presentation.bot.middlewares.e2e_capture import (
     E2eCaptureMiddleware,
     register_e2e_outgoing_capture,
 )
+from storyfetch.presentation.bot.middlewares.readiness import TelegramActivityMiddleware
 from storyfetch.presentation.bot.routers.root import build_root_router
 from storyfetch.runtime.bot.factory import create_bot
 from storyfetch.runtime.container import Container
+from storyfetch.runtime.health import READINESS
 from storyfetch.shared.i18n.loader import I18n
 from storyfetch.shared.logging import EventNames, get_logger
 
@@ -26,6 +28,7 @@ def create_dispatcher(container: Container) -> Dispatcher:
     capture_path = container.settings.diagnostics.e2e_capture_path
     if capture_path is not None:
         dp.update.outer_middleware(E2eCaptureMiddleware(capture_path))
+    dp.update.outer_middleware(TelegramActivityMiddleware(READINESS))
     dp.update.outer_middleware(InjectContainerMiddleware(container))
     dp.update.middleware(LoggingMiddleware())
     dp.include_router(build_root_router())

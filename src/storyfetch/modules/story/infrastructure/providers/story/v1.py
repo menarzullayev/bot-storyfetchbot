@@ -122,6 +122,7 @@ class StoryProviderV1:
             extension = self._extension_for_story(story)
             dest = self._temp_storage.allocate_path(story_id=story_id, extension=extension)
             # story.media passed as-is (pre-L3); verify against live kurigram before PR3.
+            # shortcut: kurigram has no stubs for download_media, remove when it does
             path = await client.download_media(story.media, file_name=str(dest))  # type: ignore[call-overload]
             from pathlib import Path
 
@@ -167,6 +168,7 @@ class StoryProviderV1:
             raise RuntimeError(msg)
         if not client.is_connected:
             await self._userbot_manager.connect(session_id)
+        # shortcut: kurigram ships no type stubs for Client, remove when it does
         return client  # type: ignore[return-value]
 
     async def _collect_stories(self, client: Client, chat_id: int) -> list[Story]:

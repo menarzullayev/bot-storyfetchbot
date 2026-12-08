@@ -40,4 +40,4 @@ class UserbotClient(Protocol):
 
 def wrap_client(client: Client) -> UserbotClient:
     """Return the Kurigram client as a UserbotClient protocol instance."""
-    return client  # type: ignore[return-value]
+    return client  # type: ignore[return-value]  # shortcut: kurigram ships no type stubs for this, remove when they do

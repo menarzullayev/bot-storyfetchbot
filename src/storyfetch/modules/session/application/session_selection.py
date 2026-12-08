@@ -12,6 +12,7 @@ from storyfetch.modules.session.domain.session import Session, SessionRiskTier, 
 from storyfetch.modules.session.domain.session_metrics import SessionMetrics
 from storyfetch.modules.session.infrastructure.capabilities import SessionCapability, has_capability
 from storyfetch.shared.db.uow import UnitOfWork
+from storyfetch.shared.domain.ids import require_id
 from storyfetch.shared.logging import StructuredLogger, get_logger
 from storyfetch.shared.logging.events import EventNames
 
@@ -108,9 +109,11 @@ class SessionSelectionService:
                 sessions = await uow.sessions.list_by_status(SessionStatus.ACTIVE)
             candidates: list[tuple[Session, SessionMetrics]] = []
             for session in sessions:
-                metrics = await uow.session_metrics.get_by_session_id(session.id)  # type: ignore[arg-type]
+                metrics = await uow.session_metrics.get_by_session_id(
+                    require_id(session.id, "session")
+                )
                 if metrics is None:
-                    metrics = await self._registry.ensure_metrics(session.id)  # type: ignore[arg-type]
+                    metrics = await self._registry.ensure_metrics(require_id(session.id, "session"))
                 candidates.append((session, metrics))
         result = self._selector.select_best(
             candidates,
