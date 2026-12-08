@@ -41,7 +41,12 @@ def upgrade() -> None:
         ),
         sa.Column("user_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=False),
         sa.Column("type", sa.String(length=128), nullable=False),
-        sa.Column("payload", sa.JSON(), server_default="{}", nullable=False),
+        sa.Column(
+            "payload",
+            sa.JSON(),
+            nullable=False,
+            **({} if op.get_bind().dialect.name == "mysql" else {"server_default": "{}"}),
+        ),
         sa.Column("status", _STATUS, server_default="pending", nullable=False),
         sa.Column("sent_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column(
@@ -67,9 +72,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_notifications_type", table_name="notifications")
-    op.drop_index("ix_notifications_status", table_name="notifications")
-    op.drop_index("ix_notifications_user_id", table_name="notifications")
+    # Dropping the table drops its indexes too; MySQL refuses to drop the index a foreign key needs.
     op.drop_table("notifications")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

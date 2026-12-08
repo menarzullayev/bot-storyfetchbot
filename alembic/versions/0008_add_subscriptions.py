@@ -78,10 +78,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_subscriptions_plan_code", table_name="subscriptions")
-    op.drop_index("ix_subscriptions_expires_at", table_name="subscriptions")
-    op.drop_index("ix_subscriptions_status", table_name="subscriptions")
-    op.drop_index("ix_subscriptions_user_id", table_name="subscriptions")
     op.drop_table("subscriptions")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

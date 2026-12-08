@@ -58,6 +58,5 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_channel_gates_enabled", table_name="channel_gates")
     op.drop_table("channel_gates")
     op.drop_table("runtime_settings")

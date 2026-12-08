@@ -28,6 +28,13 @@ ADMINS_IDS=111
 
 
 @pytest.fixture(autouse=True)
+def _no_inherited_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
+    # An exported DATABASE_URL (the CI matrix sets one per engine) overrides every .env file
+    # the tests write, so each test would hit the wrong database. Each test sets its own.
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+
+
+@pytest.fixture(autouse=True)
 def _reset_logging_state() -> Iterator[None]:
     reset_logging_config()
     yield

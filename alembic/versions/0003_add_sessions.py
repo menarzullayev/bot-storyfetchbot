@@ -48,7 +48,13 @@ def upgrade() -> None:
         sa.Column("owner_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=True),
         sa.Column("encrypted_session", sa.Text(), nullable=False),
         sa.Column("risk_tier", _RISK_TIER, server_default="normal", nullable=False),
-        sa.Column("capabilities", sa.JSON(), server_default="[]", nullable=False),
+        # MySQL rejects a server default on JSON (error 1101): the ORM default fills it there.
+        sa.Column(
+            "capabilities",
+            sa.JSON(),
+            nullable=False,
+            **({} if op.get_bind().dialect.name == "mysql" else {"server_default": "[]"}),
+        ),
         sa.Column("status", _STATUS, server_default="active", nullable=False),
         sa.Column(
             "created_at",
@@ -73,9 +79,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_sessions_risk_tier", table_name="sessions")
-    op.drop_index("ix_sessions_owner_type", table_name="sessions")
-    op.drop_index("ix_sessions_status", table_name="sessions")
     op.drop_table("sessions")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

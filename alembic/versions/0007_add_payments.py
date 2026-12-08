@@ -58,7 +58,12 @@ def upgrade() -> None:
         sa.Column("currency", sa.String(length=16), nullable=False),
         sa.Column("status", _STATUS, server_default="pending", nullable=False),
         sa.Column("external_reference", sa.String(length=255), nullable=True),
-        sa.Column("metadata", sa.JSON(), server_default="{}", nullable=False),
+        sa.Column(
+            "metadata",
+            sa.JSON(),
+            nullable=False,
+            **({} if op.get_bind().dialect.name == "mysql" else {"server_default": "{}"}),
+        ),
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
@@ -85,10 +90,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_payments_external_reference", table_name="payments")
-    op.drop_index("ix_payments_provider", table_name="payments")
-    op.drop_index("ix_payments_status", table_name="payments")
-    op.drop_index("ix_payments_user_id", table_name="payments")
     op.drop_table("payments")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

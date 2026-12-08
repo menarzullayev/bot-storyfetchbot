@@ -34,6 +34,7 @@ class NotificationModel(Base, TimestampMixin):
         "payload",
         JSONPayload,
         nullable=False,
+        default=dict,
         server_default="{}",
     )
     status: Mapped[NotificationStatus] = mapped_column(

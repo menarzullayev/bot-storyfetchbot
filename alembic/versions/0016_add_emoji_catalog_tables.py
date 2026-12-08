@@ -64,12 +64,8 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_emoji_ui_key_alts_alt", table_name="emoji_ui_key_alts")
     op.drop_table("emoji_ui_key_alts")
 
-    op.drop_index("ix_emoji_alt_default_indexes_alt", table_name="emoji_alt_default_indexes")
     op.drop_table("emoji_alt_default_indexes")
 
-    op.drop_index("ix_emoji_alt_ids_idx", table_name="emoji_alt_ids")
-    op.drop_index("ix_emoji_alt_ids_alt", table_name="emoji_alt_ids")
     op.drop_table("emoji_alt_ids")

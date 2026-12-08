@@ -67,9 +67,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_watches_status", table_name="watches")
-    op.drop_index("ix_watches_target_id", table_name="watches")
-    op.drop_index("ix_watches_user_id", table_name="watches")
     op.drop_table("watches")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

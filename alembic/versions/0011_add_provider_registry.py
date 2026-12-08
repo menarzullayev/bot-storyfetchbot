@@ -29,17 +29,17 @@ def upgrade() -> None:
         ),
         sa.Column("provider_name", sa.String(length=128), nullable=False),
         sa.Column("provider_version", sa.String(length=32), nullable=False),
-        sa.Column("enabled", sa.Boolean(), server_default=sa.text("0"), nullable=False),
+        sa.Column("enabled", sa.Boolean(), server_default=sa.false(), nullable=False),
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("(CURRENT_TIMESTAMP)"),
+            server_default=sa.func.current_timestamp(),
             nullable=False,
         ),
         sa.Column(
             "updated_at",
             sa.DateTime(timezone=True),
-            server_default=sa.text("(CURRENT_TIMESTAMP)"),
+            server_default=sa.func.current_timestamp(),
             nullable=False,
         ),
         sa.PrimaryKeyConstraint("id"),
@@ -54,6 +54,4 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_provider_registry_enabled", table_name="provider_registry")
-    op.drop_index("ix_provider_registry_provider_name", table_name="provider_registry")
     op.drop_table("provider_registry")
