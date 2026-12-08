@@ -120,3 +120,8 @@ known_first_party = ["storyfetch"]
 # (aiosqlite, asyncmy, asyncpg), kurigram loads kuricrypt for MTProto crypto.
 [tool.deptry.per_rule_ignores]
 DEP002 = ["aiosqlite", "asyncmy", "asyncpg", "kuricrypt"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
