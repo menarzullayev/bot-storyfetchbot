@@ -21,10 +21,14 @@ from storyfetch.runtime.container import Container
 from storyfetch.runtime.health import READINESS
 from storyfetch.shared.i18n.loader import I18n
 from storyfetch.shared.logging import EventNames, get_logger
+from storyfetch.shared.logging.context_aiogram import HandlerLogContext, UpdateLogContext
 
 
 def create_dispatcher(container: Container) -> Dispatcher:
     dp = Dispatcher(storage=MemoryStorage())
+    dp.update.outer_middleware(UpdateLogContext())
+    dp.message.middleware(HandlerLogContext())
+    dp.callback_query.middleware(HandlerLogContext())
     capture_path = container.settings.diagnostics.e2e_capture_path
     if capture_path is not None:
         dp.update.outer_middleware(E2eCaptureMiddleware(capture_path))

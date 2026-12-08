@@ -8,6 +8,8 @@ from collections.abc import Callable
 from aiohttp import web
 from prometheus_client import CONTENT_TYPE_LATEST, Gauge, generate_latest
 
+from storyfetch.shared.logging.context_aiohttp import aiohttp_log_context
+
 READY_GAUGE = Gauge("storyfetch_ready", "1 when /ready is healthy")
 TELEGRAM_LAST_OK = Gauge(
     "storyfetch_telegram_last_ok_timestamp_seconds",
@@ -62,7 +64,7 @@ def build_app(readiness: Readiness) -> web.Application:
     async def metrics(_: web.Request) -> web.Response:
         return web.Response(body=generate_latest(), headers={"Content-Type": CONTENT_TYPE_LATEST})
 
-    app = web.Application()
+    app = web.Application(middlewares=[aiohttp_log_context])
     app.router.add_get("/health", health)
     app.router.add_get("/ready", ready)
     app.router.add_get("/metrics", metrics)

@@ -19,7 +19,7 @@ from storyfetch.shared.db.lifecycle import (
     startup_database,
 )
 from storyfetch.shared.db.session import build_session_factory
-from storyfetch.shared.logging import configure_logging, reset_logging_config
+from storyfetch.shared.logging import configure_app_logging, reset_logging_config
 
 
 @pytest.fixture(autouse=True)
@@ -67,7 +67,7 @@ async def test_health_check(sqlite_memory_url: str) -> None:
 
 @pytest.mark.asyncio
 async def test_startup_and_shutdown_lifecycle(sqlite_file_url: str) -> None:
-    configure_logging(
+    configure_app_logging(
         AppSettings.model_construct(
             name="Test",
             env="staging",

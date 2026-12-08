@@ -99,6 +99,9 @@ pythonpath = ["src", "tests"]
 source = ["src"]
 branch = true
 
+[tool.tg-standard]
+logging = "storyfetch.shared.logging.setup:configure_logging"
+
 [tool.importlinter]
 root_packages = ["storyfetch"]
 
