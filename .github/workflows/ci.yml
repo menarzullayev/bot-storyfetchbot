@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   ci:
-    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.2.1
+    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.5
     with:
       required-files: true
       coverage-source: "src"
@@ -21,3 +21,5 @@ jobs:
       license-allowlist: true
       complexity-report: true
       alembic-roundtrip: true
+      # 0008.43: PostgreSQL 18, MySQL 8.4 and SQLite on every change
+      db-matrix: true
