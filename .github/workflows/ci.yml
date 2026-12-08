@@ -12,8 +12,7 @@ jobs:
   ci:
     uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.2.1
     with:
-      # Docs (PR4) not yet in place.
-      required-files: false
+      required-files: true
       coverage-source: "src"
       # 80% on new and changed lines from PR3 (0008.16).
       diff-cover-min: 80
