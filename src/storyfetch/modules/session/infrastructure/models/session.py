@@ -44,9 +44,11 @@ class SessionModel(Base, TimestampMixin):
         nullable=False,
         server_default=SessionRiskTier.NORMAL,
     )
+    # Python-side default: MySQL forbids a server default on JSON (see 0003).
     capabilities: Mapped[list[str]] = mapped_column(
         JSONCapabilities,
         nullable=False,
+        default=list,
         server_default="[]",
     )
     status: Mapped[SessionStatus] = mapped_column(
