@@ -198,7 +198,7 @@ def test_serialize_pyrogram_message_plain_text_no_entities() -> None:
 def test_load_and_filter_captured_updates_skips_outgoing(tmp_path) -> None:
     path = tmp_path / "capture.jsonl"
     path.write_text(
-        '\n'.join(
+        "\n".join(
             [
                 '{"update_id":1,"message":{"from_user":{"id":111},"text":"/start"}}',
                 '{"_probe_capture":"outgoing","chat_id":111,"message":{"message_id":99,"chat":{"id":111}}}',
@@ -230,7 +230,7 @@ def test_filter_outgoing_messages_for_chat() -> None:
 def test_load_and_filter_captured_updates(tmp_path) -> None:
     path = tmp_path / "capture.jsonl"
     path.write_text(
-        '\n'.join(
+        "\n".join(
             [
                 '{"update_id":1,"message":{"from_user":{"id":111},"text":"/start"}}',
                 '{"update_id":2,"message":{"from_user":{"id":222},"text":"other"}}',

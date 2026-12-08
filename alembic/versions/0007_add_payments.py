@@ -46,7 +46,12 @@ def upgrade() -> None:
 
     op.create_table(
         "payments",
-        sa.Column("id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), autoincrement=True, nullable=False),
+        sa.Column(
+            "id",
+            sa.BigInteger().with_variant(sa.Integer, "sqlite"),
+            autoincrement=True,
+            nullable=False,
+        ),
         sa.Column("user_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=False),
         sa.Column("provider", _PROVIDER, nullable=False),
         sa.Column("amount", sa.Numeric(18, 4), nullable=False),
@@ -66,13 +71,17 @@ def upgrade() -> None:
             server_default=sa.text("(CURRENT_TIMESTAMP)"),
             nullable=False,
         ),
-        sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_payments_user_id", ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(
+            ["user_id"], ["users.id"], name="fk_payments_user_id", ondelete="CASCADE"
+        ),
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("ix_payments_user_id", "payments", ["user_id"], unique=False)
     op.create_index("ix_payments_status", "payments", ["status"], unique=False)
     op.create_index("ix_payments_provider", "payments", ["provider"], unique=False)
-    op.create_index("ix_payments_external_reference", "payments", ["external_reference"], unique=False)
+    op.create_index(
+        "ix_payments_external_reference", "payments", ["external_reference"], unique=False
+    )
 
 
 def downgrade() -> None:

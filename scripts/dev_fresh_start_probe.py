@@ -21,8 +21,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from storyfetch.config.loader import load_settings  # noqa: E402
-from storyfetch.diagnostics.e2e_probe import count_custom_emoji_entities  # noqa: E402
+from storyfetch.config.loader import load_settings
+from storyfetch.diagnostics.e2e_probe import count_custom_emoji_entities
 
 LOG_PATH = ROOT / "logs" / "app.log"
 PID_PATH = ROOT / "data" / "diagnostics" / "dev-bot.pid"
@@ -181,9 +181,7 @@ def _summarize() -> dict[str, Any]:
     flat_buttons = _iter_keyboard_buttons(keyboard_rows)
     if keyboard_rows and isinstance(keyboard_rows[0], list):
         button_rows = [
-            [b.get("text") for b in row]
-            for row in keyboard_rows
-            if isinstance(row, list)
+            [b.get("text") for b in row] for row in keyboard_rows if isinstance(row, list)
         ]
     else:
         button_rows = [[b.get("text") for b in flat_buttons]]

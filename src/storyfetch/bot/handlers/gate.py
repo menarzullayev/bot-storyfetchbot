@@ -87,9 +87,11 @@ def create_gate_admin_router() -> Router:
             chat_id = None
             if message.bot is not None:
                 try:
-                    chat = await message.bot.get_chat(username if username.startswith("@") else f"@{username}")
+                    chat = await message.bot.get_chat(
+                        username if username.startswith("@") else f"@{username}"
+                    )
                     chat_id = chat.id
-                except Exception:  # noqa: BLE001 — optional resolve
+                except Exception:
                     chat_id = None
             gate = await gate_service.add_gate(
                 chat_username=username,

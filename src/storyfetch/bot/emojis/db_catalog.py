@@ -31,7 +31,9 @@ async def refresh_emoji_db_cache(session: AsyncSession) -> None:
     for alt, default_idx in default_rows.all():
         alt_default_index[str(alt)] = int(default_idx)
 
-    id_rows = await session.execute(select(EmojiAltIdModel.alt, EmojiAltIdModel.idx, EmojiAltIdModel.icon_custom_emoji_id))
+    id_rows = await session.execute(
+        select(EmojiAltIdModel.alt, EmojiAltIdModel.idx, EmojiAltIdModel.icon_custom_emoji_id)
+    )
     for alt, idx, icon_id in id_rows.all():
         alt_s = str(alt)
         idx_i = int(idx)
@@ -42,4 +44,3 @@ async def refresh_emoji_db_cache(session: AsyncSession) -> None:
         alt_default_index=alt_default_index,
         ui_key_to_alt=ui_key_to_alt,
     )
-

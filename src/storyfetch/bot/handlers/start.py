@@ -6,21 +6,25 @@ from typing import Any
 
 from aiogram import F, Router
 from aiogram.exceptions import TelegramBadRequest
-from aiogram.filters import CommandObject, CommandStart
-from aiogram.filters import StateFilter
+from aiogram.filters import CommandObject, CommandStart, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import CallbackQuery, Message
 
+from storyfetch.bot.account import build_account_markup, build_account_text
+from storyfetch.bot.emojis.catalog import tg_emoji_html
+from storyfetch.bot.handlers.language import LanguageSearchStates
 from storyfetch.bot.handlers.login import begin_login
 from storyfetch.bot.keyboards.common import (
     SETTINGS_ACCOUNT,
     SETTINGS_ACTIVITY,
     SETTINGS_BILLING,
     SETTINGS_DATA_MANAGEMENT,
-    SETTINGS_LANGUAGE,
     SETTINGS_DOWNLOADS,
+    SETTINGS_LANGUAGE,
+    SETTINGS_NOTIFICATIONS,
     SETTINGS_PLANS,
+    SETTINGS_PREMIUM,
     SETTINGS_PRIVACY,
     SETTINGS_REFERRALS,
     SETTINGS_SERVICE_STATUS,
@@ -28,8 +32,6 @@ from storyfetch.bot.keyboards.common import (
     SETTINGS_SUPPORT_FAQ,
     SETTINGS_SUPPORT_TELEGRAM,
     SETTINGS_SUPPORT_TICKET,
-    SETTINGS_NOTIFICATIONS,
-    SETTINGS_PREMIUM,
     SETTINGS_TIMEZONE,
     SETTINGS_USAGE,
     SETTINGS_WATCHES,
@@ -39,21 +41,18 @@ from storyfetch.bot.keyboards.common import (
     START_SETTINGS,
     support_menu_keyboard,
 )
-from storyfetch.bot.account import build_account_markup, build_account_text
 from storyfetch.bot.onboarding import (
-    build_settings_markup,
-    build_settings_text,
     build_language_picker_markup,
     build_language_picker_text,
+    build_settings_markup,
+    build_settings_text,
     build_start_keyboard,
     build_welcome_text,
 )
 from storyfetch.bot.telegram_user import telegram_user_snapshot
 from storyfetch.core.container import Container
-from storyfetch.services.user_bootstrap import UserBootstrapService
 from storyfetch.i18n.telegram_locale import resolve_locale_from_telegram
-from storyfetch.bot.emojis.catalog import tg_emoji_html
-from storyfetch.bot.handlers.language import LanguageSearchStates
+from storyfetch.services.user_bootstrap import UserBootstrapService
 
 
 class SupportTicketStates(StatesGroup):
@@ -309,14 +308,15 @@ def create_start_router() -> Router:
         support_ids: list[int] = []
         admin = getattr(container.settings, "admin", None)
         if admin is not None and hasattr(admin, "support_admin_ids"):
-            support_ids = list(getattr(admin, "support_admin_ids") or [])
+            support_ids = list(admin.support_admin_ids or [])
         if not support_ids and admin is not None and hasattr(admin, "admin_ids"):
-            support_ids = list(getattr(admin, "admin_ids") or [])
+            support_ids = list(admin.admin_ids or [])
 
-        admins_html = "\n".join(
-            f'• <a href="tg://user?id={aid}">Admin #{aid}</a>'
-            for aid in support_ids
-        ) if support_ids else t("support-telegram-no-admins")
+        admins_html = (
+            "\n".join(f'• <a href="tg://user?id={aid}">Admin #{aid}</a>' for aid in support_ids)
+            if support_ids
+            else t("support-telegram-no-admins")
+        )
 
         await callback.message.edit_text(
             t("support-telegram-text", admins=admins_html),
@@ -366,13 +366,17 @@ def create_start_router() -> Router:
         support_ids: list[int] = []
         admin = getattr(container.settings, "admin", None)
         if admin is not None and hasattr(admin, "support_admin_ids"):
-            support_ids = list(getattr(admin, "support_admin_ids") or [])
+            support_ids = list(admin.support_admin_ids or [])
         if not support_ids and admin is not None and hasattr(admin, "admin_ids"):
-            support_ids = list(getattr(admin, "admin_ids") or [])
+            support_ids = list(admin.admin_ids or [])
 
         sender_id = message.from_user.id if message.from_user else None
         sender_name = message.from_user.full_name if message.from_user else ""
-        sender_username = f"@{message.from_user.username}" if message.from_user and message.from_user.username else ""
+        sender_username = (
+            f"@{message.from_user.username}"
+            if message.from_user and message.from_user.username
+            else ""
+        )
 
         if support_ids:
             for aid in support_ids:

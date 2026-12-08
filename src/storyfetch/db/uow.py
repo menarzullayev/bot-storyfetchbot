@@ -15,8 +15,8 @@ from storyfetch.contracts.repositories.job import JobRepository
 from storyfetch.contracts.repositories.notification import NotificationRepository
 from storyfetch.contracts.repositories.payment import PaymentRepository
 from storyfetch.contracts.repositories.provider_registry import ProviderRegistryRepository
-from storyfetch.contracts.repositories.session_metrics import SessionMetricsRepository
 from storyfetch.contracts.repositories.session import SessionRepository
+from storyfetch.contracts.repositories.session_metrics import SessionMetricsRepository
 from storyfetch.contracts.repositories.subscription import SubscriptionRepository
 from storyfetch.contracts.repositories.target import TargetRepository
 from storyfetch.contracts.repositories.user import UserRepository
@@ -30,8 +30,8 @@ from storyfetch.repos.sqlalchemy.job import SQLAlchemyJobRepository
 from storyfetch.repos.sqlalchemy.notification import SQLAlchemyNotificationRepository
 from storyfetch.repos.sqlalchemy.payment import SQLAlchemyPaymentRepository
 from storyfetch.repos.sqlalchemy.provider_registry import SQLAlchemyProviderRegistryRepository
-from storyfetch.repos.sqlalchemy.session_metrics import SQLAlchemySessionMetricsRepository
 from storyfetch.repos.sqlalchemy.session import SQLAlchemySessionRepository
+from storyfetch.repos.sqlalchemy.session_metrics import SQLAlchemySessionMetricsRepository
 from storyfetch.repos.sqlalchemy.subscription import SQLAlchemySubscriptionRepository
 from storyfetch.repos.sqlalchemy.target import SQLAlchemyTargetRepository
 from storyfetch.repos.sqlalchemy.user import SQLAlchemyUserRepository

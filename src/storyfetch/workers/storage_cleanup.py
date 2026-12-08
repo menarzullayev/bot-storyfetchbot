@@ -8,8 +8,8 @@ from storyfetch.domain.job import Job, JobQueue
 from storyfetch.queue.service import JobQueueService
 from storyfetch.storage.lifecycle import (
     CLEANUP_TASK_TYPES,
-    LifecycleManager,
     STORAGE_CLEANUP_TASK,
+    LifecycleManager,
 )
 from storyfetch.workers.base import BaseWorker
 

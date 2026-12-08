@@ -46,7 +46,12 @@ def upgrade() -> None:
 
     op.create_table(
         "jobs",
-        sa.Column("id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), autoincrement=True, nullable=False),
+        sa.Column(
+            "id",
+            sa.BigInteger().with_variant(sa.Integer, "sqlite"),
+            autoincrement=True,
+            nullable=False,
+        ),
         sa.Column("queue", _QUEUE, nullable=False),
         sa.Column("type", sa.String(length=128), nullable=False),
         sa.Column("payload", sa.JSON(), server_default="{}", nullable=False),

@@ -4,15 +4,14 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Any
 
 from aiogram import Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.bot.emojis.db_catalog import refresh_emoji_db_cache
 from storyfetch.bot.emojis.catalog import ui_emoji_alt
+from storyfetch.bot.emojis.db_catalog import refresh_emoji_db_cache
 from storyfetch.config.models import Settings
 from storyfetch.core.container import Container
 from storyfetch.db.models.emoji_catalog import (
@@ -23,7 +22,10 @@ from storyfetch.db.models.emoji_catalog import (
 
 
 def _is_admin(settings: Settings, telegram_user_id: int) -> bool:
-    return telegram_user_id in settings.admin.root_admin_ids or telegram_user_id in settings.admin.admin_ids
+    return (
+        telegram_user_id in settings.admin.root_admin_ids
+        or telegram_user_id in settings.admin.admin_ids
+    )
 
 
 def _parse_first_group(pattern: str, text: str) -> str | None:
@@ -134,15 +136,15 @@ def create_emoji_admin_router() -> Router:
         if not args_str:
             await message.answer(
                 "Usage:\n"
-                "/emoji_set alt=💳 ids=[\"123\",\"456\"] defaultIndex=0\n"
+                '/emoji_set alt=💳 ids=["123","456"] defaultIndex=0\n'
                 "or\n"
-                "/emoji_set ui_key=billing alt=💳 ids=[\"123\",\"456\"] defaultIndex=0\n"
+                '/emoji_set ui_key=billing alt=💳 ids=["123","456"] defaultIndex=0\n'
             )
             return
 
         ids, params = _parse_ids_and_params(args_str)
         if not ids:
-            await message.answer("Invalid `ids` format. Expected: ids=[\"123\",\"456\"]")
+            await message.answer('Invalid `ids` format. Expected: ids=["123","456"]')
             return
 
         default_idx_raw = params.get("defaultIndex")
@@ -153,7 +155,7 @@ def create_emoji_admin_router() -> Router:
         default_idx = int(default_idx_raw)
         if default_idx < 0 or default_idx >= len(ids):
             await message.answer(
-                f"`defaultIndex` must be in [0..{len(ids)-1}] for provided ids length."
+                f"`defaultIndex` must be in [0..{len(ids) - 1}] for provided ids length."
             )
             return
 
@@ -192,4 +194,3 @@ def create_emoji_admin_router() -> Router:
         )
 
     return router
-

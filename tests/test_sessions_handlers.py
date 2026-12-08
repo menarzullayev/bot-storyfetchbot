@@ -10,6 +10,7 @@ import pytest
 from aiogram.types import Message
 
 from storyfetch.bot.handlers import sessions as sessions_module
+from storyfetch.bot.handlers.sessions import create_sessions_router
 from storyfetch.bot.keyboards.common import (
     SESSION_ADD,
     SESSION_VIEW_PREFIX,
@@ -20,7 +21,6 @@ from storyfetch.bot.keyboards.common import (
     session_remove_callback,
     session_view_callback,
 )
-from storyfetch.bot.handlers.sessions import create_sessions_router
 from storyfetch.domain.session import SessionRiskTier, SessionStatus
 from storyfetch.services.sessions_screen import SessionDetail
 

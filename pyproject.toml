@@ -2,7 +2,7 @@
 name = "storyfetch"
 version = "0.1.0"
 description = "Telegram Media Extraction Platform — stories download, watch, session login"
-requires-python = ">=3.14"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "aiogram>=3.34.0,<4",
     "Kurigram>=2.2.28",
@@ -20,23 +20,23 @@ dependencies = [
 
 [project.optional-dependencies]
 postgres = ["asyncpg>=0.32.0"]
+
+[dependency-groups]
 dev = [
+    "diff-cover>=12.0.0",
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.17.6",
-    "mypy>=2.4.1",
 ]
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ["uv_build>=0.13.13,<0.14"]
+build-backend = "uv_build"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/storyfetch"]
-
-[tool.hatch.build.targets.wheel.force-include]
-"src/storyfetch/i18n/locales" = "storyfetch/i18n/locales"
-"src/storyfetch/bot/emojis/seed" = "storyfetch/bot/emojis/seed"
+[tool.uv.build-backend]
+module-name = "storyfetch"
 
 [tool.ruff]
 line-length = 100
@@ -44,13 +44,24 @@ target-version = "py314"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "ASYNC", "RUF", "TID", "T20"]
+select = [
+    "E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "S", "ASYNC", "RUF", "PT", "T20",
+    "DTZ", "TID",
+]
+# Uzbek texts use ‘ ’ ʻ ʼ ´ and – (dash); keep them as literal text.
+allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 
 [tool.ruff.lint.flake8-tidy-imports]
 banned-api = { "os.getenv" = { msg = "ADR-026: use storyfetch.config.settings.settings" }, "os.environ.get" = { msg = "ADR-026: use storyfetch.config.settings.settings" } }
 
 [tool.ruff.lint.per-file-ignores]
 "src/storyfetch/config/loader.py" = ["TID251"]
+"tests/**" = ["S101", "S105", "S106", "ASYNC109"]
+# Temporary (0007.5, PR1 only): legacy findings, removed file by file in PR2 (0008.17).
+# shortcut: legacy code predates ruff strict; remove each code when its file is cleaned, before PR2 merge
+"tests/**/*.py" = ["S108", "F841", "B023", "E731", "E501"]
+"src/**" = ["S110", "SIM105", "SIM102", "SIM103", "E731", "E501", "F822", "N818", "S105"]
+"scripts/**" = ["T201", "E402", "S603", "S607", "SIM105", "S110", "ASYNC221", "E501"]
 
 [tool.mypy]
 python_version = "3.14"
@@ -59,6 +70,7 @@ plugins = ["pydantic.mypy"]
 mypy_path = "src"
 explicit_package_bases = true
 namespace_packages = true
+files = ["src", "tests"]
 
 [[tool.mypy.overrides]]
 module = [
@@ -67,6 +79,19 @@ module = [
 ]
 ignore_missing_imports = true
 
+# Temporary (0007.6, PR1 only): legacy type holes; strict flags stay on. PR2 removes these codes module by module.
+# shortcut: legacy code predates typing; remove codes as modules are typed, before PR2 merge
+[[tool.mypy.overrides]]
+module = ["storyfetch.*", "tests.*", "scripts.*"]
+disable_error_code = ["arg-type", "operator", "no-untyped-def", "unused-ignore", "misc", "no-any-return", "return-value", "comparison-overlap", "no-untyped-call", "type-arg", "union-attr", "attr-defined", "method-assign", "call-overload", "assignment"]
+
 [tool.pytest.ini_options]
+addopts = "-ra --import-mode=importlib --strict-markers"
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+
+[tool.coverage.run]
+source = ["src"]
+branch = true

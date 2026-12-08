@@ -97,9 +97,7 @@ def create_login_router() -> Router:
 
     @router.message(Command("login"))
     async def cmd_login(message: Message, services: Any, t: Any, state: FSMContext) -> None:
-        await begin_login(
-            message, from_user=message.from_user, services=services, t=t, state=state
-        )
+        await begin_login(message, from_user=message.from_user, services=services, t=t, state=state)
 
     @router.message(StateFilter(LoginStates.waiting_contact), ContactFilter())
     async def on_contact_shared(message: Message, services: Any, t: Any, state: FSMContext) -> None:

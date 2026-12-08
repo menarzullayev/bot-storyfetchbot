@@ -9,8 +9,8 @@ from aiogram import F, Router
 from aiogram.filters import Command, CommandObject, StateFilter
 from aiogram.types import Message
 
-from storyfetch.bot.handlers.login import LoginStates
 from storyfetch.bot.channel_gate import ensure_channel_gate_access
+from storyfetch.bot.handlers.login import LoginStates
 from storyfetch.bot.telegram_user import telegram_user_snapshot
 from storyfetch.contracts.resolvers.resolver import ResolverError
 from storyfetch.contracts.resolvers.types import ResolverInputType

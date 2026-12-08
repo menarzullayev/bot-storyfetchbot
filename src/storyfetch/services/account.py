@@ -58,9 +58,7 @@ class AccountService:
                 status=SessionStatus.ACTIVE,
             )
             session_status = (
-                AccountSessionStatus.CONNECTED
-                if sessions
-                else AccountSessionStatus.NOT_CONNECTED
+                AccountSessionStatus.CONNECTED if sessions else AccountSessionStatus.NOT_CONNECTED
             )
 
         user_status_keys: list[str] = []

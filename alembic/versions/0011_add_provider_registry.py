@@ -21,7 +21,12 @@ depends_on: str | Sequence[str] | None = None
 def upgrade() -> None:
     op.create_table(
         "provider_registry",
-        sa.Column("id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), autoincrement=True, nullable=False),
+        sa.Column(
+            "id",
+            sa.BigInteger().with_variant(sa.Integer, "sqlite"),
+            autoincrement=True,
+            nullable=False,
+        ),
         sa.Column("provider_name", sa.String(length=128), nullable=False),
         sa.Column("provider_version", sa.String(length=32), nullable=False),
         sa.Column("enabled", sa.Boolean(), server_default=sa.text("0"), nullable=False),
@@ -38,9 +43,13 @@ def upgrade() -> None:
             nullable=False,
         ),
         sa.PrimaryKeyConstraint("id"),
-        sa.UniqueConstraint("provider_name", "provider_version", name="uq_provider_registry_name_version"),
+        sa.UniqueConstraint(
+            "provider_name", "provider_version", name="uq_provider_registry_name_version"
+        ),
     )
-    op.create_index("ix_provider_registry_provider_name", "provider_registry", ["provider_name"], unique=False)
+    op.create_index(
+        "ix_provider_registry_provider_name", "provider_registry", ["provider_name"], unique=False
+    )
     op.create_index("ix_provider_registry_enabled", "provider_registry", ["enabled"], unique=False)
 
 

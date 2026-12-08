@@ -10,8 +10,7 @@ from aiogram.types import (
     ReplyKeyboardRemove,
 )
 
-from storyfetch.bot.emojis.catalog import build_inline_button, build_inline_url_button
-from storyfetch.bot.emojis.catalog import ui_icon_id
+from storyfetch.bot.emojis.catalog import build_inline_button, build_inline_url_button, ui_icon_id
 from storyfetch.config.models import LocaleCode
 from storyfetch.domain.channel_gate import ChannelGate
 
@@ -145,6 +144,7 @@ def settings_keyboard(
     back_label: str,
 ) -> InlineKeyboardMarkup:
     """Settings hub keyboard with stable callback routing."""
+
     def resolve_ui_key(section_ui_key: str) -> str:
         """
         Fallback: if custom icon for a section is missing,
@@ -449,7 +449,7 @@ def language_keyboard_with_back(
 
     # Deterministic order for UX: core (uz/ru/en) first, then others sorted.
     locale_order: list[LocaleCode] = [loc for loc in ("uz", "ru", "en") if loc in labels]
-    locale_order.extend(sorted([loc for loc in labels.keys() if loc not in locale_order]))
+    locale_order.extend(sorted([loc for loc in labels if loc not in locale_order]))
 
     rows = [
         [
@@ -464,9 +464,7 @@ def language_keyboard_with_back(
         for loc in locale_order
     ]
     if back_callback and back_label:
-        rows.append(
-            [build_inline_button(back_label, callback_data=back_callback, ui_key="back")]
-        )
+        rows.append([build_inline_button(back_label, callback_data=back_callback, ui_key="back")])
     return InlineKeyboardMarkup(inline_keyboard=rows)
 
 

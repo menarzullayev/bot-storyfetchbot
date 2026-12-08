@@ -151,9 +151,7 @@ def create_sessions_router() -> Router:
         state: FSMContext,
     ) -> None:
         await callback.answer()
-        await _start_login_flow(
-            callback, services, t, state, prompt_key="session-reconnect-prompt"
-        )
+        await _start_login_flow(callback, services, t, state, prompt_key="session-reconnect-prompt")
 
     @router.callback_query(F.data == SESSION_ADD)
     async def on_add_session(

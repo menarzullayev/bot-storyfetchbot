@@ -21,7 +21,6 @@ from storyfetch.config.models import (
     WatchSettings,
     WorkerSettings,
 )
-from storyfetch.core.bootstrap import log_startup
 from storyfetch.core.logging import EventNames, configure_logging, get_logger, reset_logging_config
 from storyfetch.core.logging.formatters import resolve_stdlib_level
 from storyfetch.core.logging.logger import StructuredLogger

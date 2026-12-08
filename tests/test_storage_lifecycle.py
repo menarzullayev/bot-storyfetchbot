@@ -15,7 +15,7 @@ from storyfetch.core.logging.events import EventNames
 from storyfetch.db.lifecycle import startup_database
 from storyfetch.domain.job import JobQueue, JobStatus
 from storyfetch.storage.cleanup import CleanupService
-from storyfetch.storage.lifecycle import STORAGE_CLEANUP_TASK, LifecycleManager
+from storyfetch.storage.lifecycle import STORAGE_CLEANUP_TASK
 from storyfetch.storage.retention import RetentionService
 from storyfetch.storage.temp import TempStorageManager
 
@@ -60,7 +60,9 @@ class TestCleanupService:
         assert not old_file.exists()
         assert fresh_file.exists()
 
-    async def test_cleanup_orphans_removes_unmanaged_and_empty(self, alembic_db: str, tmp_path) -> None:
+    async def test_cleanup_orphans_removes_unmanaged_and_empty(
+        self, alembic_db: str, tmp_path
+    ) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
         container = Container.create(settings)

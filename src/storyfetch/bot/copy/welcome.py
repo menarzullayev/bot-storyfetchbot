@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
 
 from storyfetch.bot.emojis.catalog import tg_emoji_html
 

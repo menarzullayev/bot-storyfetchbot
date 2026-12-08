@@ -15,9 +15,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pyrogram import Client  # noqa: E402
+from pyrogram import Client
 
-from storyfetch.config.loader import load_settings  # noqa: E402
+from storyfetch.config.loader import load_settings
 from storyfetch.diagnostics.e2e_probe import (
     collect_bot_messages,
     serialize_pyrogram_message,
@@ -56,7 +56,7 @@ async def join_channels(client: Client, channels: list[str]) -> list[dict[str, A
                 }
             )
             print(f"[join ok] @{slug} — {getattr(chat, 'title', slug)}")
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             joined.append(
                 {
                     "input": raw,
@@ -114,9 +114,7 @@ async def main() -> None:
 
     settings = load_settings()
     session_attr = (
-        "test_userbot_session_string"
-        if args.persona == "test"
-        else "root_userbot_session_string"
+        "test_userbot_session_string" if args.persona == "test" else "root_userbot_session_string"
     )
     session_string = getattr(settings.telegram, session_attr)
     if not session_string.strip():

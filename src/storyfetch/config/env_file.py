@@ -9,8 +9,8 @@ from pathlib import Path
 def upsert_env_var(path: Path, key: str, value: str) -> bool:
     """``KEY=value`` qatorini yangilash yoki fayl oxiriga qo'shish.
 
-  Returns:
-      True — mavjud qator yangilandi; False — yangi qator qo'shildi.
+    Returns:
+        True — mavjud qator yangilandi; False — yangi qator qo'shildi.
     """
     lines: list[str] = path.read_text(encoding="utf-8").splitlines() if path.is_file() else []
     assignment = f"{key}={value}"

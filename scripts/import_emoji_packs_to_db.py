@@ -15,15 +15,13 @@ from __future__ import annotations
 
 import argparse
 import asyncio
-from collections import defaultdict
-from collections.abc import Sequence
 
-from aiogram import Bot
 import sqlalchemy as sa
+from aiogram import Bot
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from storyfetch.config.loader import load_settings
-from storyfetch.db.lifecycle import shutdown_database, startup_database, get_session_factory
+from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
 from storyfetch.db.models.emoji_catalog import (
     EmojiAltDefaultIndexModel,
     EmojiAltIdModel,
@@ -124,4 +122,3 @@ async def main() -> None:
 
 if __name__ == "__main__":
     asyncio.run(main())
-

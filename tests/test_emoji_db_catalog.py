@@ -7,7 +7,7 @@ import sqlalchemy as sa
 
 from storyfetch.bot.emojis.catalog import emoji_icon_id, ui_icon_id
 from storyfetch.bot.emojis.db_catalog import refresh_emoji_db_cache
-from storyfetch.db.lifecycle import startup_database, get_session_factory
+from storyfetch.db.lifecycle import get_session_factory, startup_database
 from storyfetch.db.models.emoji_catalog import (
     EmojiAltDefaultIndexModel,
     EmojiAltIdModel,
@@ -45,4 +45,3 @@ async def test_db_default_index_and_fallback_low_to_high(alembic_db: str) -> Non
         await refresh_emoji_db_cache(session)
 
         assert emoji_icon_id("💳") == "111"
-

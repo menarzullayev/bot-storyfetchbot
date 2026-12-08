@@ -39,10 +39,6 @@ class LoginStateStore:
 
     def _purge_expired(self) -> None:
         now = datetime.now(UTC)
-        expired = [
-            key
-            for key, state in self._states.items()
-            if now - state.created_at > self._ttl
-        ]
+        expired = [key for key, state in self._states.items() if now - state.created_at > self._ttl]
         for key in expired:
             del self._states[key]
