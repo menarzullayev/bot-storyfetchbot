@@ -41,7 +41,12 @@ def upgrade() -> None:
         ),
         sa.Column("user_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=False),
         sa.Column("type", sa.String(length=128), nullable=False),
-        sa.Column("payload", sa.JSON(), server_default="{}", nullable=False),
+        sa.Column(
+            "payload",
+            sa.JSON(),
+            nullable=False,
+            **({} if op.get_bind().dialect.name == "mysql" else {"server_default": "{}"}),
+        ),
         sa.Column("status", _STATUS, server_default="pending", nullable=False),
         sa.Column("sent_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column(

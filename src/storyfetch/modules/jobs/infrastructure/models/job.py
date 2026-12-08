@@ -27,6 +27,7 @@ class JobModel(Base, TimestampMixin):
     payload: Mapped[dict[str, Any]] = mapped_column(
         JSONPayload,
         nullable=False,
+        default=dict,
         server_default="{}",
         doc="Opaque JSON — workers interpret; Job aggregate does not (ADR-041).",
     )

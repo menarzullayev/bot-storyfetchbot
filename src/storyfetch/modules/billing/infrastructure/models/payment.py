@@ -43,5 +43,6 @@ class PaymentModel(Base, TimestampMixin):
         "metadata",
         JSONPayload,
         nullable=False,
+        default=dict,
         server_default="{}",
     )
