@@ -3,20 +3,21 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
+from typing import Any, cast
 from unittest.mock import AsyncMock
 
 import pytest
 from aiogram.exceptions import TelegramBadRequest
 
-from storyfetch.bot.handlers.start import create_start_router
+from storyfetch.presentation.bot.handlers.start import create_start_router
 
 
-def _cmd_start_handler():
+def _cmd_start_handler() -> Any:
     router = create_start_router()
     return router.message.handlers[0].callback
 
 
-def _message(*, previous_message_id: int | None, sent_message_id: int = 555):
+def _message(*, previous_message_id: int | None, sent_message_id: int = 555) -> Any:
     bot = SimpleNamespace(edit_message_reply_markup=AsyncMock())
     message = SimpleNamespace(
         from_user=SimpleNamespace(
@@ -108,7 +109,7 @@ async def test_second_start_survives_already_gone_previous_message() -> None:
     message, services, container, state, command, t = _message(previous_message_id=192)
     message.bot.edit_message_reply_markup = AsyncMock(
         side_effect=TelegramBadRequest(
-            method=SimpleNamespace(), message="message to edit not found"
+            method=cast(Any, SimpleNamespace()), message="message to edit not found"
         )
     )
 

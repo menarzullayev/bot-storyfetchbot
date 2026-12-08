@@ -4,16 +4,19 @@ from __future__ import annotations
 
 import pytest
 
-from storyfetch.contracts.resolvers.resolver import ResolverContext, ResolverError
-from storyfetch.contracts.resolvers.types import ResolverInputType, UsernameLookupResult
-from storyfetch.domain.target import TargetEntityType
-from storyfetch.resolvers.contact import ContactResolver
-from storyfetch.resolvers.profile_link import ProfileLinkResolver
-from storyfetch.resolvers.story_link import StoryLinkResolver
-from storyfetch.resolvers.telegram_user_id import TelegramUserIdResolver
-from storyfetch.resolvers.user_share import UserShareResolver
-from storyfetch.resolvers.username import UsernameResolver
-from storyfetch.services.universal_resolver import UniversalResolverService
+from storyfetch.modules.target.application.contracts.resolver import ResolverContext, ResolverError
+from storyfetch.modules.target.application.contracts.types import (
+    ResolverInputType,
+    UsernameLookupResult,
+)
+from storyfetch.modules.target.application.resolvers.contact import ContactResolver
+from storyfetch.modules.target.application.resolvers.profile_link import ProfileLinkResolver
+from storyfetch.modules.target.application.resolvers.story_link import StoryLinkResolver
+from storyfetch.modules.target.application.resolvers.telegram_user_id import TelegramUserIdResolver
+from storyfetch.modules.target.application.resolvers.user_share import UserShareResolver
+from storyfetch.modules.target.application.resolvers.username import UsernameResolver
+from storyfetch.modules.target.application.universal_resolver import UniversalResolverService
+from storyfetch.modules.target.domain.target import TargetEntityType
 
 
 async def _lookup(username: str) -> UsernameLookupResult:

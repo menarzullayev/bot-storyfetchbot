@@ -5,9 +5,9 @@ from __future__ import annotations
 import asyncio
 import contextlib
 
-from storyfetch.bot.dispatcher import run_polling
-from storyfetch.config.loader import load_settings
-from storyfetch.core.bootstrap import bootstrap, shutdown_application
+from storyfetch.runtime.bootstrap import bootstrap, shutdown_application
+from storyfetch.runtime.bot.dispatcher import run_polling
+from storyfetch.shared.config.loader import load_settings
 
 
 async def run() -> None:

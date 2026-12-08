@@ -8,10 +8,10 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy.engine import Connection
 
-import storyfetch.db.registry  # noqa: F401 — register ORM models for autogenerate
-from storyfetch.config.loader import load_settings
-from storyfetch.db.base import Base
-from storyfetch.db.engine import build_engine
+import storyfetch.shared.db.registry  # noqa: F401 — register ORM models for autogenerate
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.base import Base
+from storyfetch.shared.db.engine import build_engine
 
 config = context.config
 if config.config_file_name is not None:

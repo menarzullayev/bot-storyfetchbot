@@ -18,6 +18,7 @@ To'xtatish:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import os
 import signal
 import subprocess
@@ -91,19 +92,15 @@ def _start_bot() -> subprocess.Popen[bytes]:
 def _stop_proc(proc: subprocess.Popen[bytes], grace_seconds: float) -> None:
     if proc.poll() is not None:
         return
-    try:
+    with contextlib.suppress(Exception):
         proc.send_signal(signal.SIGTERM)
-    except Exception:
-        pass
     deadline = time.monotonic() + grace_seconds
     while time.monotonic() < deadline:
         if proc.poll() is not None:
             return
         time.sleep(0.1)
-    try:
+    with contextlib.suppress(Exception):
         proc.kill()
-    except Exception:
-        pass
 
 
 def main() -> None:
@@ -134,8 +131,6 @@ def main() -> None:
     files = _iter_files(watch_roots)
     mtimes = _initial_mtimes(files)
 
-    print(f"[auto-restart] watching {len(files)} files")
-    print("[auto-restart] starting bot...")
     proc = _start_bot()
 
     try:
@@ -143,7 +138,6 @@ def main() -> None:
             time.sleep(watched.interval_seconds)
 
             if _any_change(mtimes, files):
-                print("[auto-restart] change detected — restarting bot...")
                 _stop_proc(proc, watched.restart_grace_seconds)
                 mtimes = _initial_mtimes(files)
                 proc = _start_bot()
@@ -151,12 +145,10 @@ def main() -> None:
                 # Update mtimes without restart.
                 # (Prevents rebuild loops if some files touch mtime frequently.)
                 for p in files:
-                    try:
+                    with contextlib.suppress(FileNotFoundError):
                         mtimes[p] = p.stat().st_mtime
-                    except FileNotFoundError:
-                        pass
     except KeyboardInterrupt:
-        print("\n[auto-restart] stopping...")
+        pass
     finally:
         _stop_proc(proc, watched.restart_grace_seconds)
 

@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from storyfetch.bot.emojis.catalog import emoji_icon_id
-from storyfetch.bot.keyboards.common import (
+from storyfetch.presentation.bot.emojis.catalog import emoji_icon_id
+from storyfetch.presentation.bot.keyboards.common import (
     SETTINGS_ACCOUNT,
     SETTINGS_ACTIVITY,
     SETTINGS_BILLING,

@@ -4,8 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from storyfetch.sessions.encryption import decrypt_session, encrypt_session
-from storyfetch.sessions.exceptions import SessionDecryptionError, SessionEncryptionError
+from storyfetch.modules.session.infrastructure.encryption import decrypt_session, encrypt_session
+from storyfetch.modules.session.infrastructure.exceptions import (
+    SessionDecryptionError,
+    SessionEncryptionError,
+)
 
 
 @pytest.fixture

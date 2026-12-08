@@ -3,10 +3,20 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 import pytest
 
-from storyfetch.bot.keyboards.common import (
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.session.application.sessions_screen import SessionsScreenService
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.modules.session.domain.session_metrics import SessionMetrics
+from storyfetch.presentation.bot.keyboards.common import (
     SESSION_ADD,
     SESSION_DELETE_PREFIX,
     SESSIONS_LIST,
@@ -15,7 +25,7 @@ from storyfetch.bot.keyboards.common import (
     session_remove_callback,
     session_view_callback,
 )
-from storyfetch.bot.sessions_screen import (
+from storyfetch.presentation.bot.sessions_screen import (
     build_session_detail_markup,
     build_session_detail_text,
     build_session_remove_confirm_markup,
@@ -23,15 +33,11 @@ from storyfetch.bot.sessions_screen import (
     build_sessions_list_markup,
     build_sessions_list_text,
 )
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.db.uow import UnitOfWork
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.domain.session_metrics import SessionMetrics
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.i18n.loader import I18n
-from storyfetch.services.sessions_screen import SessionsScreenService
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
+from storyfetch.shared.db.uow import UnitOfWork
+from storyfetch.shared.i18n.loader import I18n
 
 
 @pytest.fixture
@@ -287,8 +293,8 @@ async def test_remove_returns_false_for_missing_session(
 # --- Pure UI builders (no DB) ------------------------------------------------
 
 
-def _item(**overrides: object):
-    from storyfetch.services.sessions_screen import SessionListItem
+def _item(**overrides: object) -> Any:
+    from storyfetch.modules.session.application.sessions_screen import SessionListItem
 
     data: dict[str, object] = {
         "session_id": 1,
@@ -301,8 +307,8 @@ def _item(**overrides: object):
     return SessionListItem(**data)  # type: ignore[arg-type]
 
 
-def _detail(**overrides: object):
-    from storyfetch.services.sessions_screen import SessionDetail
+def _detail(**overrides: object) -> Any:
+    from storyfetch.modules.session.application.sessions_screen import SessionDetail
 
     data: dict[str, object] = {
         "session_id": 1,

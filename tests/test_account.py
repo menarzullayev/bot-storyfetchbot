@@ -7,30 +7,38 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from storyfetch.bot.account import build_account_text
-from storyfetch.bot.keyboards.common import (
-    SETTINGS_PREMIUM,
-    SETTINGS_SESSIONS,
-    START_SETTINGS,
-    account_keyboard,
-)
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.db.uow import UnitOfWork
-from storyfetch.domain.account import (
+from storyfetch.modules.account.application.account import AccountService
+from storyfetch.modules.account.domain.account import (
     ACCOUNT_STATUS_ACTIVE,
     ACCOUNT_STATUS_PREMIUM_EXPIRED,
     AccountPlan,
     AccountSessionStatus,
     format_member_since_date,
 )
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.domain.subscription import Subscription, SubscriptionStatus
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.i18n.loader import I18n
-from storyfetch.services.account import AccountService
-from storyfetch.services.channel_gate import ChannelGateCheckResult, ChannelGateService
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.billing.domain.subscription import Subscription, SubscriptionStatus
+from storyfetch.modules.channel_gate.application.channel_gate import (
+    ChannelGateCheckResult,
+    ChannelGateService,
+)
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.presentation.bot.account import build_account_text
+from storyfetch.presentation.bot.keyboards.common import (
+    SETTINGS_PREMIUM,
+    SETTINGS_SESSIONS,
+    START_SETTINGS,
+    account_keyboard,
+)
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
+from storyfetch.shared.db.uow import UnitOfWork
+from storyfetch.shared.i18n.loader import I18n
 
 
 @pytest.fixture
@@ -196,7 +204,7 @@ def test_format_member_since_date_locale() -> None:
 def test_build_account_text_renders_summary() -> None:
     i18n = I18n(default_locale="en")
     now = datetime(2026, 6, 16, 15, 30, tzinfo=UTC)
-    from storyfetch.domain.account import AccountSummary
+    from storyfetch.modules.account.domain.account import AccountSummary
 
     summary = AccountSummary(
         telegram_user_id=1808327630,
@@ -225,7 +233,10 @@ def test_build_account_text_renders_summary() -> None:
 
 
 def test_build_account_text_flags_non_active_status_and_premium() -> None:
-    from storyfetch.domain.account import ACCOUNT_STATUS_PREMIUM_EXPIRED, AccountSummary
+    from storyfetch.modules.account.domain.account import (
+        ACCOUNT_STATUS_PREMIUM_EXPIRED,
+        AccountSummary,
+    )
 
     i18n = I18n(default_locale="en")
     now = datetime(2026, 6, 16, 15, 30, tzinfo=UTC)

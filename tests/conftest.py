@@ -2,16 +2,16 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
 import pytest
 from alembic import command
 from alembic.config import Config
 
-from storyfetch.core.container import Container
-from storyfetch.core.logging import reset_logging_config
-from storyfetch.db.lifecycle import shutdown_database
+from storyfetch.runtime.container import Container
+from storyfetch.shared.db.lifecycle import shutdown_database
+from storyfetch.shared.logging import reset_logging_config
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """
@@ -44,7 +44,7 @@ def settings_env(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.M
 
 @pytest.fixture
 def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> str:
-    # Not tmp_path: storage tests clean tmp_path, and the database must not look like an orphan file.
+    # Not tmp_path: storage tests clean tmp_path; the DB must not look like an orphan file.
     db_dir = tmp_path_factory.mktemp("db")
     db_path = db_dir / "repo_test.db"
     database_url = f"sqlite+aiosqlite:///{db_path}"
@@ -62,7 +62,7 @@ def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.Mon
 
 
 @pytest.fixture(autouse=True)
-async def reset_container_and_db() -> None:
+async def reset_container_and_db() -> AsyncIterator[None]:
     Container.reset()
     await shutdown_database()
     yield

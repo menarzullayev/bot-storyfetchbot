@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Iterator
 
 import pytest
 
-from storyfetch.config.models import (
+from storyfetch.shared.config.models import (
     AdminSettings,
     AppSettings,
     BotSettings,
@@ -21,13 +22,18 @@ from storyfetch.config.models import (
     WatchSettings,
     WorkerSettings,
 )
-from storyfetch.core.logging import EventNames, configure_logging, get_logger, reset_logging_config
-from storyfetch.core.logging.formatters import resolve_stdlib_level
-from storyfetch.core.logging.logger import StructuredLogger
+from storyfetch.shared.logging import (
+    EventNames,
+    configure_logging,
+    get_logger,
+    reset_logging_config,
+)
+from storyfetch.shared.logging.formatters import resolve_stdlib_level
+from storyfetch.shared.logging.logger import StructuredLogger
 
 
 @pytest.fixture(autouse=True)
-def _reset_logging() -> None:
+def _reset_logging() -> Iterator[None]:
     reset_logging_config()
     yield
     reset_logging_config()

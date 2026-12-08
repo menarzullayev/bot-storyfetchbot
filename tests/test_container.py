@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.db.uow import UnitOfWork
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
+from storyfetch.shared.db.uow import UnitOfWork
 
 
 @pytest.mark.asyncio

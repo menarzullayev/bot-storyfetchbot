@@ -21,8 +21,8 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from storyfetch.config.loader import load_settings
-from storyfetch.diagnostics.e2e_probe import count_custom_emoji_entities
+from storyfetch.runtime.diagnostics.e2e_probe import count_custom_emoji_entities
+from storyfetch.shared.config.loader import load_settings
 
 LOG_PATH = ROOT / "logs" / "app.log"
 PID_PATH = ROOT / "data" / "diagnostics" / "dev-bot.pid"
@@ -45,7 +45,7 @@ def _sqlite_db_paths(database_url: str) -> list[Path]:
 
 
 def _log(msg: str) -> None:
-    print(msg, flush=True)
+    pass
 
 
 def _run(cmd: list[str], *, env: dict[str, str] | None = None) -> None:

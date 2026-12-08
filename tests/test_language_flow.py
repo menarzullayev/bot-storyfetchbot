@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
-from storyfetch.bot.emojis.catalog import emoji_icon_id
-from storyfetch.bot.keyboards.common import language_keyboard
-from storyfetch.bot.onboarding import build_language_picker_markup
+from typing import Any
+
+from storyfetch.presentation.bot.emojis.catalog import emoji_icon_id
+from storyfetch.presentation.bot.keyboards.common import language_keyboard
+from storyfetch.presentation.bot.onboarding import build_language_picker_markup
 
 
 def test_language_keyboard_vertical_layout() -> None:
@@ -17,12 +19,14 @@ def test_language_keyboard_vertical_layout() -> None:
 
 
 def test_language_keyboard_from_settings_has_back() -> None:
-    t = lambda key, **_: {
-        "button-language-uz": "UZ",
-        "button-language-ru": "RU",
-        "button-language-en": "EN",
-        "button-back": "Back",
-    }[key]
+    def t(key: str, **_: Any) -> str:
+        return {
+            "button-language-uz": "UZ",
+            "button-language-ru": "RU",
+            "button-language-en": "EN",
+            "button-back": "Back",
+        }[key]
+
     kb = build_language_picker_markup(t, from_settings=True)
     rows = kb.inline_keyboard
     # locales: uz/ru/en/tg + Back => 5 rows

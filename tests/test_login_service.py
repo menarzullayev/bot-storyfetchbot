@@ -7,6 +7,7 @@ test cares about.
 
 from __future__ import annotations
 
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -19,8 +20,8 @@ from pyrogram.errors import (
     SessionPasswordNeeded,
 )
 
-from storyfetch.services.login import LoginFailedResult, LoginService, LoginStep
-from storyfetch.services.login_state import LoginState, LoginStateStore
+from storyfetch.modules.account.application.login import LoginFailedResult, LoginService, LoginStep
+from storyfetch.modules.account.application.login_state import LoginState, LoginStateStore
 
 
 def _uow_factory_no_active_session() -> MagicMock:
@@ -193,7 +194,8 @@ async def test_start_login_already_active_uses_dedicated_message_key() -> None:
     client = _fake_client()
     service = _service(client=client)
     uow = service._uow_factory()
-    uow.sessions.list_by_owner = AsyncMock(return_value=[MagicMock()])
+    sessions_mock: Any = uow.sessions
+    sessions_mock.list_by_owner = AsyncMock(return_value=[MagicMock()])
 
     result = await service.submit_phone(
         user_id=1, telegram_user_id=100, phone_number="+998881234567"

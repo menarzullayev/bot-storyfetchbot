@@ -20,12 +20,12 @@ import sqlalchemy as sa
 from aiogram import Bot
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
-from storyfetch.config.loader import load_settings
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.emoji_catalog import (
+from storyfetch.modules.emoji.infrastructure.models.emoji_catalog import (
     EmojiAltDefaultIndexModel,
     EmojiAltIdModel,
 )
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 
 async def _fetch_pack_rows(bot: Bot, pack: str) -> list[dict[str, str]]:
@@ -77,7 +77,6 @@ async def main() -> None:
         for pack in args.packs:
             rows = await _fetch_pack_rows(bot, pack)
             all_pack_rows.append(rows)
-            print(f"Fetched pack={pack} rows={len(rows)}")
 
         # alt -> first idx that has icon (low->high)
         alt_first_idx: dict[str, int] = {}
@@ -113,8 +112,6 @@ async def main() -> None:
 
             await session.commit()
 
-        print(f"Seeded emoji_alt_ids={len(bulk_alt_ids)} rows")
-        print(f"Seeded emoji_alt_default_indexes={len(alt_first_idx)} alts")
     finally:
         await bot.session.close()
         await shutdown_database()

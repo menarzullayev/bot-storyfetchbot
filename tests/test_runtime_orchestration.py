@@ -7,21 +7,33 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.contracts.providers.types import DownloadResult, StoryMediaItem, StoryMetadata
-from storyfetch.contracts.resolvers.types import ResolvedTarget, UsernameLookupResult
-from storyfetch.core.bootstrap import bootstrap, shutdown_application
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import Job, JobQueue, JobStatus
-from storyfetch.domain.session import Session, SessionOwnerType, SessionRiskTier, SessionStatus
-from storyfetch.domain.target import Target, TargetEntityType, TargetStatus
-from storyfetch.domain.user import User, UserStatus
-from storyfetch.services.session_selection import SessionSelectionService
-from storyfetch.services.username_lookup import UsernameLookupService
-from storyfetch.sessions.capabilities import DEFAULT_SESSION_CAPABILITIES
-from storyfetch.sessions.encryption import encrypt_session
-from storyfetch.workers.media import MediaWorker
+from storyfetch.modules.account.domain.user import User, UserStatus
+from storyfetch.modules.jobs.domain.job import Job, JobQueue, JobStatus
+from storyfetch.modules.session.application.session_selection import SessionSelectionService
+from storyfetch.modules.session.domain.session import (
+    Session,
+    SessionOwnerType,
+    SessionRiskTier,
+    SessionStatus,
+)
+from storyfetch.modules.session.infrastructure.capabilities import DEFAULT_SESSION_CAPABILITIES
+from storyfetch.modules.session.infrastructure.encryption import encrypt_session
+from storyfetch.modules.story.application.contracts.types import (
+    DownloadResult,
+    StoryMediaItem,
+    StoryMetadata,
+)
+from storyfetch.modules.target.application.contracts.types import (
+    ResolvedTarget,
+    UsernameLookupResult,
+)
+from storyfetch.modules.target.application.username_lookup import UsernameLookupService
+from storyfetch.modules.target.domain.target import Target, TargetEntityType, TargetStatus
+from storyfetch.runtime.bootstrap import bootstrap, shutdown_application
+from storyfetch.runtime.container import Container
+from storyfetch.runtime.workers.media import MediaWorker
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 async def _lookup(username: str) -> UsernameLookupResult:
@@ -45,7 +57,9 @@ class TestBootstrapOrchestration:
         await shutdown_application()
         assert all(not worker.is_running for worker in runner.workers)
 
-    async def test_bootstrap_restores_active_sessions(self, alembic_db: str, monkeypatch) -> None:
+    async def test_bootstrap_restores_active_sessions(
+        self, alembic_db: str, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
         container_pre = Container.create(settings)
@@ -74,8 +88,8 @@ class TestBootstrapOrchestration:
         stored = await services_pre.session_storage.store(owner_user_id=user.id, raw_session=raw)
         assert stored.id is not None
 
-        from storyfetch.userbot.manager import UserbotManager
-        from storyfetch.userbot.validators import ValidationResult
+        from storyfetch.modules.account.infrastructure.userbot.manager import UserbotManager
+        from storyfetch.modules.account.infrastructure.userbot.validators import ValidationResult
 
         mock_client = MagicMock()
         mock_client.is_connected = False
@@ -104,7 +118,7 @@ class TestBootstrapOrchestration:
 
         Container.reset()
         container = await bootstrap(settings)
-        client = container.services.userbot_manager.get_client(stored.id)  # type: ignore[arg-type]
+        client = container.services.userbot_manager.get_client(stored.id)
         assert client is not None
 
         await shutdown_application()
@@ -112,7 +126,9 @@ class TestBootstrapOrchestration:
 
 @pytest.mark.asyncio
 class TestUsernameLookupWiring:
-    async def test_container_resolver_uses_lookup(self, alembic_db: str, monkeypatch) -> None:
+    async def test_container_resolver_uses_lookup(
+        self, alembic_db: str, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         await startup_database(alembic_db)
         container = Container.create(load_settings())
         container.mark_ready()
@@ -133,11 +149,11 @@ class TestUsernameLookupWiring:
                     updated_at=now,
                 )
             )
-            session = await uow.sessions.add(
+            await uow.sessions.add(
                 Session(
                     id=None,
                     owner_type=SessionOwnerType.USER,
-                    owner_id=user.id,  # type: ignore[arg-type]
+                    owner_id=user.id,
                     encrypted_session=encrypt_session(
                         "fake-session",
                         load_settings().security.encryption_key,
@@ -221,7 +237,7 @@ class TestWatchSessionAssignment:
                 Session(
                     id=None,
                     owner_type=SessionOwnerType.USER,
-                    owner_id=user.id,  # type: ignore[arg-type]
+                    owner_id=user.id,
                     encrypted_session=encrypt_session(
                         "fake",
                         load_settings().security.encryption_key,
@@ -302,7 +318,7 @@ class TestUserDownloadFlow:
         story_service.download_story = AsyncMock(  # type: ignore[method-assign]
             return_value=DownloadResult(
                 story_id=99,
-                local_path="/tmp/story.jpg",
+                local_path="/tmp/story.jpg",  # noqa: S108 - label only, never opened
                 media_type="photo",
                 size_bytes=100,
                 expires_at=datetime.now(UTC),

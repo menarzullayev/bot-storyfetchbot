@@ -37,8 +37,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from pyrogram import Client
 from pyrogram.raw.functions.messages import GetBotCallbackAnswer
 
-from storyfetch.config.loader import load_settings
-from storyfetch.diagnostics.e2e_probe import (
+from storyfetch.runtime.diagnostics.e2e_probe import (
     PROBE_CAPTURE_SCOPE,
     collect_bot_messages,
     filter_outgoing_messages_for_chat,
@@ -46,6 +45,7 @@ from storyfetch.diagnostics.e2e_probe import (
     load_captured_outgoing_messages,
     load_captured_updates,
 )
+from storyfetch.shared.config.loader import load_settings
 
 OUTPUT_DIR = ROOT / "data" / "diagnostics"
 OUTPUT_LATEST = OUTPUT_DIR / "probe-start-e2e.json"
@@ -209,15 +209,7 @@ async def main() -> None:
     bot_username = settings.bot.username.lstrip("@")
 
     if not settings.telegram.api_id or not settings.telegram.api_hash:
-        print("MASTER_TELEGRAM_API_ID va MASTER_TELEGRAM_API_HASH kerak", file=sys.stderr)
         sys.exit(1)
-
-    print(
-        "E2E probe: bot capture yoqilgan bo'lishi kerak.\n"
-        f"  STORYFETCH_E2E_CAPTURE_PATH={capture_path}\n"
-        "  uv run python -m storyfetch\n",
-        file=sys.stderr,
-    )
 
     # Truncate capture file so this run only sees fresh bot-side updates
     capture_path.parent.mkdir(parents=True, exist_ok=True)
@@ -263,10 +255,6 @@ async def main() -> None:
     payload = json.dumps(report, indent=2, ensure_ascii=False)
     OUTPUT_LATEST.write_text(payload, encoding="utf-8")
     stamped.write_text(payload, encoding="utf-8")
-
-    print(payload)
-    print(f"\n📄 {OUTPUT_LATEST}")
-    print(f"📄 {stamped}")
 
 
 if __name__ == "__main__":

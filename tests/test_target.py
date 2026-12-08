@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 from alembic import command
@@ -11,14 +13,14 @@ from alembic.config import Config
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.target import TargetModel
-from storyfetch.domain.target import (
+from storyfetch.modules.target.domain.target import (
     Target,
     TargetEntityType,
     TargetStatus,
     TargetStatusTransitionError,
 )
+from storyfetch.modules.target.infrastructure.models.target import TargetModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """
@@ -52,7 +54,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()
@@ -86,7 +88,7 @@ class TestTargetDomain:
         target.disable()
         assert target.status == TargetStatus.DISABLED
         target.activate()
-        assert target.status == TargetStatus.ACTIVE
+        assert cast(Any, target.status) == TargetStatus.ACTIVE
 
     def test_delete_target(self) -> None:
         target = _domain_target()

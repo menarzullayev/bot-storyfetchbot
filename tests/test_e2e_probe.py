@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from types import SimpleNamespace
+from typing import Any
 
-from storyfetch.diagnostics.e2e_probe import (
+from storyfetch.runtime.diagnostics.e2e_probe import (
     count_custom_emoji_entities,
     filter_outgoing_messages_for_chat,
     filter_updates_for_user,
@@ -195,7 +197,7 @@ def test_serialize_pyrogram_message_plain_text_no_entities() -> None:
     assert "text_custom_emoji_count" not in data
 
 
-def test_load_and_filter_captured_updates_skips_outgoing(tmp_path) -> None:
+def test_load_and_filter_captured_updates_skips_outgoing(tmp_path: Path) -> None:
     path = tmp_path / "capture.jsonl"
     path.write_text(
         "\n".join(
@@ -218,7 +220,7 @@ def test_load_and_filter_captured_updates_skips_outgoing(tmp_path) -> None:
 
 
 def test_filter_outgoing_messages_for_chat() -> None:
-    rows = [
+    rows: list[dict[str, Any]] = [
         {"chat_id": 111, "message": {"chat": {"id": 111}}},
         {"chat_id": 222, "message": {"chat": {"id": 222}}},
         {"message": {"chat": {"id": 111}}},
@@ -227,7 +229,7 @@ def test_filter_outgoing_messages_for_chat() -> None:
     assert len(matched) == 2
 
 
-def test_load_and_filter_captured_updates(tmp_path) -> None:
+def test_load_and_filter_captured_updates(tmp_path: Path) -> None:
     path = tmp_path / "capture.jsonl"
     path.write_text(
         "\n".join(

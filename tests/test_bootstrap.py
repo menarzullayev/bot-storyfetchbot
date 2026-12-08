@@ -2,17 +2,19 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.bootstrap import bootstrap, shutdown_application
-from storyfetch.core.container import Container
-from storyfetch.core.logging import EventNames, reset_logging_config
-from storyfetch.db.lifecycle import get_engine
+from storyfetch.runtime.bootstrap import bootstrap, shutdown_application
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import get_engine
+from storyfetch.shared.logging import EventNames, reset_logging_config
 
 
 @pytest.fixture(autouse=True)
-def _reset_logging() -> None:
+def _reset_logging() -> Iterator[None]:
     reset_logging_config()
     yield
     reset_logging_config()

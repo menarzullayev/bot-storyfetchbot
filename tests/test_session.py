@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 from alembic import command
@@ -11,10 +13,8 @@ from alembic.config import Config
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.session import SessionModel
-from storyfetch.db.models.user import UserModel
-from storyfetch.domain.session import (
+from storyfetch.modules.account.infrastructure.models.user import UserModel
+from storyfetch.modules.session.domain.session import (
     Session,
     SessionOwnerType,
     SessionRiskTier,
@@ -23,6 +23,8 @@ from storyfetch.domain.session import (
     SessionValidationError,
     validate_ownership,
 )
+from storyfetch.modules.session.infrastructure.models.session import SessionModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """
@@ -58,7 +60,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()
@@ -98,7 +100,7 @@ class TestSessionDomain:
         session.enter_cooldown()
         assert session.status == SessionStatus.COOLDOWN
         session.activate()
-        assert session.status == SessionStatus.ACTIVE
+        assert cast(Any, session.status) == SessionStatus.ACTIVE
 
     def test_invalidate_session(self) -> None:
         session = _domain_session()

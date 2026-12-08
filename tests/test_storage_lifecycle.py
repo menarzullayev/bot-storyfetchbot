@@ -6,29 +6,31 @@ import os
 import time
 import uuid
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
+from typing import Any, cast
 
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.core.logging.events import EventNames
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.job import JobQueue, JobStatus
-from storyfetch.storage.cleanup import CleanupService
-from storyfetch.storage.lifecycle import STORAGE_CLEANUP_TASK
-from storyfetch.storage.retention import RetentionService
-from storyfetch.storage.temp import TempStorageManager
+from storyfetch.modules.jobs.domain.job import JobQueue, JobStatus
+from storyfetch.modules.storage.application.cleanup import CleanupService
+from storyfetch.modules.storage.application.lifecycle import STORAGE_CLEANUP_TASK
+from storyfetch.modules.storage.application.retention import RetentionService
+from storyfetch.modules.storage.infrastructure.temp import TempStorageManager
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
+from storyfetch.shared.logging.events import EventNames
 
 pytestmark = pytest.mark.usefixtures("settings_env")
 
 
-def _touch_old(path, *, age_seconds: int) -> None:
+def _touch_old(path: Path, *, age_seconds: int) -> None:
     old_time = time.time() - age_seconds
     os.utime(path, (old_time, old_time))
 
 
 class TestTempStorageManager:
-    def test_is_managed_file(self, tmp_path) -> None:
+    def test_is_managed_file(self, tmp_path: Path) -> None:
         settings = load_settings()
         manager = TempStorageManager(settings)
         manager._root = tmp_path
@@ -44,7 +46,7 @@ class TestTempStorageManager:
 
 @pytest.mark.asyncio
 class TestCleanupService:
-    async def test_cleanup_expired_removes_old_files(self, tmp_path) -> None:
+    async def test_cleanup_expired_removes_old_files(self, tmp_path: Path) -> None:
         settings = load_settings()
         manager = TempStorageManager(settings)
         manager._root = tmp_path
@@ -54,14 +56,14 @@ class TestCleanupService:
         fresh_file.write_bytes(b"fresh")
         _touch_old(old_file, age_seconds=90000)
 
-        cleanup = CleanupService(settings, lambda: None, manager)  # type: ignore[arg-type]
+        cleanup = CleanupService(settings, cast(Any, lambda: None), manager)
         removed = await cleanup.cleanup_expired()
         assert old_file in removed
         assert not old_file.exists()
         assert fresh_file.exists()
 
     async def test_cleanup_orphans_removes_unmanaged_and_empty(
-        self, alembic_db: str, tmp_path
+        self, alembic_db: str, tmp_path: Path
     ) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
@@ -88,7 +90,7 @@ class TestCleanupService:
 
 @pytest.mark.asyncio
 class TestRetentionService:
-    async def test_enforce_removes_files_past_ttl(self, tmp_path) -> None:
+    async def test_enforce_removes_files_past_ttl(self, tmp_path: Path) -> None:
         settings = load_settings()
         manager = TempStorageManager(settings)
         manager._root = tmp_path
@@ -109,7 +111,9 @@ class TestRetentionService:
 
 @pytest.mark.asyncio
 class TestLifecycleManager:
-    async def test_run_cycle_emits_events(self, alembic_db: str, tmp_path, capsys) -> None:
+    async def test_run_cycle_emits_events(
+        self, alembic_db: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
         container = Container.create(settings)
@@ -147,7 +151,7 @@ class TestLifecycleManager:
 
 @pytest.mark.asyncio
 class TestStorageCleanupWorker:
-    async def test_worker_processes_storage_cleanup(self, alembic_db: str, tmp_path) -> None:
+    async def test_worker_processes_storage_cleanup(self, alembic_db: str, tmp_path: Path) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
         container = Container.create(settings)
@@ -171,7 +175,9 @@ class TestStorageCleanupWorker:
         assert not old_file.exists()
         del job
 
-    async def test_legacy_temp_cleanup_task_still_works(self, alembic_db: str, tmp_path) -> None:
+    async def test_legacy_temp_cleanup_task_still_works(
+        self, alembic_db: str, tmp_path: Path
+    ) -> None:
         await startup_database(alembic_db)
         container = Container.create(load_settings())
         container.mark_ready()
@@ -192,7 +198,7 @@ class TestStorageCleanupWorker:
         await worker.handle(claimed[0])
         assert not old_file.exists()
 
-    async def test_storage_bounded_after_cycle(self, alembic_db: str, tmp_path) -> None:
+    async def test_storage_bounded_after_cycle(self, alembic_db: str, tmp_path: Path) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
         container = Container.create(settings)

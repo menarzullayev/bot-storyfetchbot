@@ -27,8 +27,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pyrogram import Client
 
-from storyfetch.config.env_file import upsert_env_var
-from storyfetch.config.loader import load_settings, resolve_env_file_path
+from storyfetch.shared.config.env_file import upsert_env_var
+from storyfetch.shared.config.loader import load_settings, resolve_env_file_path
 
 PERSONA_ENV_KEYS = {
     "test": "TEST_USERBOT_SESSION_STRING",
@@ -38,7 +38,6 @@ PERSONA_ENV_KEYS = {
 
 async def _login_interactive(*, api_id: int, api_hash: str, name: str) -> tuple[Any, str]:
     client = Client(name, api_id=api_id, api_hash=api_hash, in_memory=True)
-    print("📲 Telegram login — telefon, kod va (kerak bo'lsa) 2FA so'raladi...")
     await client.start()
     me = await client.get_me()
     session_string = await client.export_session_string()
@@ -64,10 +63,6 @@ async def _login_qr(
     if password:
         client.password = password
 
-    print(
-        "📷 QR login — telefoningizda:\n"
-        "   Settings → Privacy and Security → Active Sessions → Scan QR Code\n",
-    )
     await client.connect()
     try:
         me = await client.authorize_qr(except_ids=except_ids or [])
@@ -83,9 +78,6 @@ async def run_login(args: argparse.Namespace) -> int:
     env_key = PERSONA_ENV_KEYS[args.persona]
 
     if not settings.telegram.api_id or not settings.telegram.api_hash:
-        print(
-            "❌ MASTER_TELEGRAM_API_ID va MASTER_TELEGRAM_API_HASH .env'da kerak.", file=sys.stderr
-        )
         return 1
 
     client_name = f"storyfetch_login_{args.persona}"
@@ -104,32 +96,20 @@ async def run_login(args: argparse.Namespace) -> int:
                 api_hash=settings.telegram.api_hash,
                 name=client_name,
             )
-    except Exception as exc:
-        print(f"❌ Login xato: {exc}", file=sys.stderr)
+    except Exception:
         return 1
 
-    replaced = upsert_env_var(env_path, env_key, session_string)
-    action = "yangilandi" if replaced else "qo'shildi"
-
-    print(f"✅ Kirildi: {me.first_name} (id={me.id}, @{me.username or '—'})")
-    print(f"✅ {env_path}: {env_key} {action}")
+    upsert_env_var(env_path, env_key, session_string)
 
     if args.persona == "root":
         root_ids = settings.admin.root_admin_ids
         if me.id not in root_ids:
-            print(
-                f"⚠️  id={me.id} ROOT_ADMINS_IDS ichida emas ({root_ids}). "
-                "E2E root_admin probe kutilganidek ishlamasligi mumkin.",
-                file=sys.stderr,
-            )
+            pass
         else:
-            print(f"✅ ROOT admin tasdiqlandi (id={me.id})")
+            pass
 
     if args.persona == "test" and me.id in settings.admin.root_admin_ids:
-        print(
-            "⚠️  Bu akkaunt ROOT admin — test user uchun alohida (prod bo'lmagan) akkaunt tavsiya etiladi.",
-            file=sys.stderr,
-        )
+        pass
 
     return 0
 

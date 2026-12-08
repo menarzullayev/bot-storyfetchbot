@@ -16,8 +16,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pyrogram import Client
 
-from storyfetch.config.loader import load_settings
-from storyfetch.diagnostics.e2e_probe import (
+from storyfetch.runtime.diagnostics.e2e_probe import (
     PROBE_CAPTURE_SCOPE,
     collect_bot_messages_after,
     filter_outgoing_messages_for_chat,
@@ -30,6 +29,7 @@ from storyfetch.diagnostics.e2e_probe import (
     load_captured_updates,
     serialize_pyrogram_message,
 )
+from storyfetch.shared.config.loader import load_settings
 
 OUTPUT_DIR = ROOT / "data" / "diagnostics"
 DEFAULT_CAPTURE = OUTPUT_DIR / "probe-start-e2e-bot.jsonl"
@@ -240,7 +240,6 @@ async def main() -> None:
     bot_username = settings.bot.username.lstrip("@")
 
     if not session_string.strip():
-        print(f"❌ {session_attr} .env'da yo'q", file=sys.stderr)
         raise SystemExit(1)
 
     capture_path.parent.mkdir(parents=True, exist_ok=True)
@@ -279,10 +278,6 @@ async def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     latest.write_text(payload, encoding="utf-8")
     stamped.write_text(payload, encoding="utf-8")
-
-    print(payload)
-    print(f"\n📄 {latest}")
-    print(f"📄 {stamped}")
 
     if not result.get("ok"):
         raise SystemExit(1)

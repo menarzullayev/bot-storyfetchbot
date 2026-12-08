@@ -2,15 +2,20 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 import pytest
 
-from storyfetch.config.loader import load_settings
-from storyfetch.contracts.providers.types import ProviderHealthStatus, StoryMetadata
-from storyfetch.contracts.resolvers.types import ResolvedTarget
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.providers.registry import ProviderNotFoundError, ProviderRegistry
-from storyfetch.providers.story.v1 import StoryProviderV1
+from storyfetch.modules.story.application.contracts.types import ProviderHealthStatus, StoryMetadata
+from storyfetch.modules.story.infrastructure.providers.registry import (
+    ProviderNotFoundError,
+    ProviderRegistry,
+)
+from storyfetch.modules.story.infrastructure.providers.story.v1 import StoryProviderV1
+from storyfetch.modules.target.application.contracts.types import ResolvedTarget
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 class _StubStoryProvider:
@@ -43,7 +48,7 @@ class _StubStoryProvider:
         return True
 
     async def health_check(self) -> object:
-        from storyfetch.contracts.providers.types import ProviderHealth
+        from storyfetch.modules.story.application.contracts.types import ProviderHealth
 
         return ProviderHealth(status=ProviderHealthStatus.HEALTHY)
 
@@ -53,8 +58,8 @@ class TestProviderFramework:
     async def test_runtime_registry(self) -> None:
         registry = ProviderRegistry()
         provider = _StubStoryProvider()
-        registry.register(provider)
-        assert registry.get("story", "test") is provider
+        registry.register(cast(Any, provider))
+        assert registry.get("story", "test") is cast(Any, provider)
         with pytest.raises(ProviderNotFoundError):
             registry.get("missing", "1")
 
@@ -65,8 +70,8 @@ class TestProviderFramework:
         container.mark_ready()
         services = container.services
         stub = _StubStoryProvider()
-        services.runtime_provider_registry.register(stub)
-        await services.provider_registry.register_provider(stub, enabled=True)
+        services.runtime_provider_registry.register(cast(Any, stub))
+        await services.provider_registry.register_provider(cast(Any, stub), enabled=True)
 
         entries = await services.provider_registry.list_enabled()
         assert any(e.provider_name == "story" and e.provider_version == "test" for e in entries)
@@ -93,8 +98,8 @@ class TestProviderFramework:
         container.mark_ready()
         services = container.services
         stub = _StubStoryProvider()
-        services.runtime_provider_registry.register(stub)
-        await services.provider_registry.register_provider(stub, enabled=True)
+        services.runtime_provider_registry.register(cast(Any, stub))
+        await services.provider_registry.register_provider(cast(Any, stub), enabled=True)
         results = await services.provider_manager.health_check_all()
         assert "story@test" in results
 
@@ -104,7 +109,7 @@ class TestProviderFramework:
         container.mark_ready()
         services = container.services
         stub = _StubStoryProvider()
-        services.runtime_provider_registry.register(stub)
-        await services.provider_registry.register_provider(stub, enabled=True)
+        services.runtime_provider_registry.register(cast(Any, stub))
+        await services.provider_registry.register_provider(cast(Any, stub), enabled=True)
         await services.provider_registry.disable("story", "test")
         assert await services.provider_manager.get_story_provider() is None

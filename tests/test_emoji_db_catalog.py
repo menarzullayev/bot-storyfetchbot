@@ -5,14 +5,14 @@ from __future__ import annotations
 import pytest
 import sqlalchemy as sa
 
-from storyfetch.bot.emojis.catalog import emoji_icon_id, ui_icon_id
-from storyfetch.bot.emojis.db_catalog import refresh_emoji_db_cache
-from storyfetch.db.lifecycle import get_session_factory, startup_database
-from storyfetch.db.models.emoji_catalog import (
+from storyfetch.modules.emoji.infrastructure.models.emoji_catalog import (
     EmojiAltDefaultIndexModel,
     EmojiAltIdModel,
     EmojiUiKeyAltModel,
 )
+from storyfetch.presentation.bot.emojis.catalog import emoji_icon_id, ui_icon_id
+from storyfetch.presentation.bot.emojis.db_catalog import refresh_emoji_db_cache
+from storyfetch.shared.db.lifecycle import get_session_factory, startup_database
 
 
 @pytest.mark.asyncio

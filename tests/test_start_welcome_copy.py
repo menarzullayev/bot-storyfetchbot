@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from storyfetch.bot.copy.welcome import build_start_welcome
-from storyfetch.i18n.loader import I18n
+from storyfetch.presentation.bot.copy.welcome import build_start_welcome
+from storyfetch.shared.i18n.loader import I18n
 
 
 def test_build_start_welcome_includes_section_tg_emoji() -> None:
@@ -23,7 +23,7 @@ def test_start_welcome_fragments_all_locales() -> None:
     i18n = I18n(default_locale="en")
     for locale in ("uz", "ru", "en"):
         text = build_start_welcome(
-            lambda key, **kw: i18n.t(key, locale=locale, **kw),
+            lambda key, **kw: i18n.t(key, locale=locale, **kw),  # noqa: B023 - used immediately
             name="Test",
             is_returning=False,
         )

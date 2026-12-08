@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -12,16 +13,16 @@ from alembic.config import Config
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from storyfetch.db.lifecycle import get_session_factory, shutdown_database, startup_database
-from storyfetch.db.models.payment import PaymentModel
-from storyfetch.db.models.subscription import SubscriptionModel
-from storyfetch.db.models.user import UserModel
-from storyfetch.domain.payment import PaymentProvider
-from storyfetch.domain.subscription import (
+from storyfetch.modules.account.infrastructure.models.user import UserModel
+from storyfetch.modules.billing.domain.payment import PaymentProvider
+from storyfetch.modules.billing.domain.subscription import (
     Subscription,
     SubscriptionStatus,
     SubscriptionStatusTransitionError,
 )
+from storyfetch.modules.billing.infrastructure.models.payment import PaymentModel
+from storyfetch.modules.billing.infrastructure.models.subscription import SubscriptionModel
+from storyfetch.shared.db.lifecycle import get_session_factory, shutdown_database, startup_database
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 VALID_ENV = """
@@ -55,7 +56,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()

@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import pytest
 
-from storyfetch.bot.telegram_user import normalize_start_payload, telegram_user_snapshot
-from storyfetch.config.loader import load_settings
-from storyfetch.core.container import Container
-from storyfetch.db.lifecycle import startup_database
-from storyfetch.domain.user_snapshot import TelegramUserSnapshot
-from storyfetch.services.user_bootstrap import UserBootstrapService
+from storyfetch.modules.account.application.user_bootstrap import UserBootstrapService
+from storyfetch.modules.account.domain.user_snapshot import TelegramUserSnapshot
+from storyfetch.presentation.bot.telegram_user import (
+    normalize_start_payload,
+    telegram_user_snapshot,
+)
+from storyfetch.runtime.container import Container
+from storyfetch.shared.config.loader import load_settings
+from storyfetch.shared.db.lifecycle import startup_database
 
 
 class _FakeTelegramUser:

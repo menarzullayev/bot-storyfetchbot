@@ -6,7 +6,7 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from storyfetch.bot.handlers.fallback import create_fallback_router
+from storyfetch.presentation.bot.handlers.fallback import create_fallback_router
 
 
 @pytest.mark.asyncio

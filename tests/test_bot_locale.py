@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
+from typing import Any, cast
 from unittest.mock import AsyncMock
 
 import pytest
 from aiogram.types import Chat, Message, Update, User
 
-from storyfetch.bot.middlewares.container import resolve_user_locale
-from storyfetch.config.models import I18nSettings, LocaleCode
-from storyfetch.i18n.telegram_locale import extract_telegram_identity, resolve_locale_from_telegram
+from storyfetch.presentation.bot.middlewares.container import resolve_user_locale
+from storyfetch.shared.config.models import I18nSettings, LocaleCode
+from storyfetch.shared.i18n.telegram_locale import (
+    extract_telegram_identity,
+    resolve_locale_from_telegram,
+)
 
 
 def _user(*, uid: int = 1, language_code: str | None = "en") -> User:
@@ -30,7 +34,7 @@ def test_extract_telegram_identity_from_update_message() -> None:
     tg_user = _user(uid=42, language_code="en-US")
     update = Update(
         update_id=1,
-        message=Message(message_id=1, date=0, chat=_chat(42), from_user=tg_user),
+        message=Message(message_id=1, date=cast(Any, 0), chat=_chat(42), from_user=tg_user),
     )
     uid, code = extract_telegram_identity(update, {})
     assert uid == 42
@@ -50,7 +54,7 @@ async def test_resolve_user_locale_new_user_uses_telegram_language_not_default()
     tg_user = _user(uid=2013802500, language_code="en")
     update = Update(
         update_id=1,
-        message=Message(message_id=1, date=0, chat=_chat(2013802500), from_user=tg_user),
+        message=Message(message_id=1, date=cast(Any, 0), chat=_chat(2013802500), from_user=tg_user),
     )
     container = SimpleNamespace(
         settings=SimpleNamespace(i18n=I18nSettings.model_construct(default_locale="uz")),

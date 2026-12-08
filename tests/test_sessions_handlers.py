@@ -4,14 +4,17 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from types import SimpleNamespace
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from aiogram.types import Message
 
-from storyfetch.bot.handlers import sessions as sessions_module
-from storyfetch.bot.handlers.sessions import create_sessions_router
-from storyfetch.bot.keyboards.common import (
+from storyfetch.modules.session.application.sessions_screen import SessionDetail
+from storyfetch.modules.session.domain.session import SessionRiskTier, SessionStatus
+from storyfetch.presentation.bot.handlers import sessions as sessions_module
+from storyfetch.presentation.bot.handlers.sessions import create_sessions_router
+from storyfetch.presentation.bot.keyboards.common import (
     SESSION_ADD,
     SESSION_VIEW_PREFIX,
     SESSIONS_LIST,
@@ -21,15 +24,13 @@ from storyfetch.bot.keyboards.common import (
     session_remove_callback,
     session_view_callback,
 )
-from storyfetch.domain.session import SessionRiskTier, SessionStatus
-from storyfetch.services.sessions_screen import SessionDetail
 
 
 def _t(key: str, **_: object) -> str:
     return key
 
 
-def _handlers() -> dict[str, object]:
+def _handlers() -> dict[str, Any]:
     router = create_sessions_router()
     return {h.callback.__name__: h.callback for h in router.callback_query.handlers}
 
