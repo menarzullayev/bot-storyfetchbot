@@ -102,11 +102,11 @@ async def _upsert_emoji_alt_settings(
     # Upsert alt->idx->icon_custom_emoji_id for provided indices only (partial fill).
     for idx, icon_id in enumerate(ids):
         pk = (alt, idx)
-        row = await session.get(EmojiAltIdModel, pk)
-        if row is None:
+        alt_id_row = await session.get(EmojiAltIdModel, pk)
+        if alt_id_row is None:
             session.add(EmojiAltIdModel(alt=alt, idx=idx, icon_custom_emoji_id=icon_id))
         else:
-            row.icon_custom_emoji_id = icon_id
+            alt_id_row.icon_custom_emoji_id = icon_id
 
     # Upsert default index for this alt.
     default_row = await session.get(EmojiAltDefaultIndexModel, alt)

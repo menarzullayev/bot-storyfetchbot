@@ -4,7 +4,18 @@ from __future__ import annotations
 
 from typing import Protocol
 
-from aiogram.types import InputMediaDocument, InputMediaPhoto, InputMediaVideo, Message
+from aiogram.types import (
+    ForceReply,
+    InlineKeyboardMarkup,
+    InputMediaDocument,
+    InputMediaPhoto,
+    InputMediaVideo,
+    Message,
+    ReplyKeyboardMarkup,
+    ReplyKeyboardRemove,
+)
+
+ReplyMarkup = InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply
 
 
 class TelegramNotifierProtocol(Protocol):
@@ -14,7 +25,7 @@ class TelegramNotifierProtocol(Protocol):
         text: str,
         *,
         disable_notification: bool = False,
-        reply_markup: object | None = None,
+        reply_markup: ReplyMarkup | None = None,
     ) -> Message: ...
 
     async def send_photo(

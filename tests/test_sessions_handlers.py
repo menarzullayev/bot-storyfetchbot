@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from types import SimpleNamespace
+from typing import Any
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -29,7 +30,7 @@ def _t(key: str, **_: object) -> str:
     return key
 
 
-def _handlers() -> dict[str, object]:
+def _handlers() -> dict[str, Any]:
     router = create_sessions_router()
     return {h.callback.__name__: h.callback for h in router.callback_query.handlers}
 

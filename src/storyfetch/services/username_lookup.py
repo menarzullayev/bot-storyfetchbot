@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from storyfetch.contracts.resolvers.resolver import ResolverError
 from storyfetch.contracts.resolvers.types import UsernameLookupResult
-from storyfetch.core.logging import StructuredLogger, get_logger
+from storyfetch.core.logging import EventNames, StructuredLogger, get_logger
 from storyfetch.domain.target import TargetEntityType
 from storyfetch.services.session_selection import SessionSelectionService
 from storyfetch.sessions.capabilities import SessionCapability
@@ -42,7 +42,7 @@ class UsernameLookupService:
             chat = await client.get_chat(username)  # type: ignore[attr-defined]
         except Exception as exc:
             self._logger.error(
-                event="username_lookup_failed",
+                event=EventNames.USERNAME_LOOKUP_FAILED,
                 username=username,
                 session_id=session_id,
                 reason=str(exc),

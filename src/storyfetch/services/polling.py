@@ -109,7 +109,7 @@ class PollingService:
             if result.is_new and result.latest_story_id is not None:
                 watch_ids = [w.id for w in result.watches_to_notify if w.id is not None]
                 await self._notification_service.schedule_notifications(
-                    watch_ids,  # type: ignore[arg-type]
+                    watch_ids,
                     result.latest_story_id,
                 )
             self._logger.info(

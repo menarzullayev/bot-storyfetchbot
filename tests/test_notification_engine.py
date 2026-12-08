@@ -239,7 +239,7 @@ async def _seed_watch_fixture(container: Container) -> tuple[Watch, int]:
             Session(
                 id=None,
                 owner_type=SessionOwnerType.USER,
-                owner_id=user.id,  # type: ignore[arg-type]
+                owner_id=user.id,
                 encrypted_session="enc:v1:test",
                 risk_tier=SessionRiskTier.NORMAL,
                 capabilities=list(DEFAULT_SESSION_CAPABILITIES),

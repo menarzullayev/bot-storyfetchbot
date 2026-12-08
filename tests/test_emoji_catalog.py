@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 import pytest
 
 from storyfetch.bot.emojis.catalog import (
@@ -34,7 +36,7 @@ def test_ui_updates_has_icon() -> None:
 
 
 def test_admin_override_by_ui_key(monkeypatch: pytest.MonkeyPatch) -> None:
-    def fake_overrides() -> dict:
+    def fake_overrides() -> dict[str, Any]:
         return {"by_alt": {}, "by_ui_key": {"language": "9999999999999999999"}}
 
     monkeypatch.setattr("storyfetch.bot.emojis.catalog.load_overrides", fake_overrides)

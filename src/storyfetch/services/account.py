@@ -54,7 +54,7 @@ class AccountService:
 
             sessions = await uow.sessions.list_by_owner(
                 SessionOwnerType.USER,
-                user.id,  # type: ignore[arg-type]
+                user.id,
                 status=SessionStatus.ACTIVE,
             )
             session_status = (

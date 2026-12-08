@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 from alembic import command
@@ -58,7 +60,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()
@@ -98,7 +100,7 @@ class TestSessionDomain:
         session.enter_cooldown()
         assert session.status == SessionStatus.COOLDOWN
         session.activate()
-        assert session.status == SessionStatus.ACTIVE
+        assert cast(Any, session.status) == SessionStatus.ACTIVE
 
     def test_invalidate_session(self) -> None:
         session = _domain_session()

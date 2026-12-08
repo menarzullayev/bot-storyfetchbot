@@ -83,7 +83,7 @@ class NotificationDispatcher:
         notification_id: int,
         payload: dict[str, object],
     ) -> None:
-        parsed = parse_watch_story_payload(payload)  # type: ignore[arg-type]
+        parsed = parse_watch_story_payload(payload)
         async with self._uow_factory() as uow:
             watch = await uow.watches.get_by_id(parsed.watch_id)
             if watch is None:

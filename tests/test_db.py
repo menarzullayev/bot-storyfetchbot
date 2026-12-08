@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
 import pytest
@@ -22,14 +23,14 @@ from storyfetch.db.session import build_session_factory
 
 
 @pytest.fixture(autouse=True)
-def _reset_logging() -> None:
+def _reset_logging() -> Iterator[None]:
     reset_logging_config()
     yield
     reset_logging_config()
 
 
 @pytest.fixture(autouse=True)
-async def _clean_db_state() -> None:
+async def _clean_db_state() -> AsyncIterator[None]:
     await shutdown_database()
     yield
     await shutdown_database()

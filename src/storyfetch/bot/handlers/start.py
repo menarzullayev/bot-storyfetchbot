@@ -254,9 +254,9 @@ def create_start_router() -> Router:
         await callback.answer()
         await callback.message.edit_text(
             f"{tg_emoji_html(icon_key_map[callback.data])} "
-            f"{t(key_map.get(callback.data, 'settings-title'))}"
+            f"{t(key_map.get(callback.data or '', 'settings-title'))}"
             if callback.data in icon_key_map
-            else t(key_map.get(callback.data, "settings-title")),
+            else t(key_map.get(callback.data or "", "settings-title")),
             reply_markup=build_settings_markup(t),
         )
 
@@ -347,7 +347,7 @@ def create_start_router() -> Router:
     async def on_ticket_subject(message: Message, t: Any, state: FSMContext) -> None:
         if not message.from_user:
             return
-        await state.update_data(subject=message.text.strip())
+        await state.update_data(subject=(message.text or "").strip())
         await state.set_state(SupportTicketStates.waiting_details)
         await message.answer(t("support-ticket-details-prompt"))
 
@@ -379,6 +379,9 @@ def create_start_router() -> Router:
         )
 
         if support_ids:
+            if message.bot is None:
+                msg = "incoming message without bot"
+                raise RuntimeError(msg)
             for aid in support_ids:
                 await message.bot.send_message(
                     aid,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
+from typing import Any, cast
 from unittest.mock import AsyncMock
 
 import pytest
@@ -30,7 +31,7 @@ def test_extract_telegram_identity_from_update_message() -> None:
     tg_user = _user(uid=42, language_code="en-US")
     update = Update(
         update_id=1,
-        message=Message(message_id=1, date=0, chat=_chat(42), from_user=tg_user),
+        message=Message(message_id=1, date=cast(Any, 0), chat=_chat(42), from_user=tg_user),
     )
     uid, code = extract_telegram_identity(update, {})
     assert uid == 42
@@ -50,7 +51,7 @@ async def test_resolve_user_locale_new_user_uses_telegram_language_not_default()
     tg_user = _user(uid=2013802500, language_code="en")
     update = Update(
         update_id=1,
-        message=Message(message_id=1, date=0, chat=_chat(2013802500), from_user=tg_user),
+        message=Message(message_id=1, date=cast(Any, 0), chat=_chat(2013802500), from_user=tg_user),
     )
     container = SimpleNamespace(
         settings=SimpleNamespace(i18n=I18nSettings.model_construct(default_locale="uz")),

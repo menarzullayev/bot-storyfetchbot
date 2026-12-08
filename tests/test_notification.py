@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -51,7 +52,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()

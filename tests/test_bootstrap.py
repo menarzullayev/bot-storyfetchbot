@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
+
 import pytest
 
 from storyfetch.config.loader import load_settings
@@ -12,7 +14,7 @@ from storyfetch.db.lifecycle import get_engine
 
 
 @pytest.fixture(autouse=True)
-def _reset_logging() -> None:
+def _reset_logging() -> Iterator[None]:
     reset_logging_config()
     yield
     reset_logging_config()

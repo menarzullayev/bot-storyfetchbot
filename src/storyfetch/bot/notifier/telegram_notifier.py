@@ -10,6 +10,9 @@ from aiogram.types import (
     InputMediaVideo,
     Message,
 )
+from aiogram.types.media_union import MediaUnion
+
+from storyfetch.contracts.notification.notifier import ReplyMarkup
 
 
 class TelegramNotifier:
@@ -24,7 +27,7 @@ class TelegramNotifier:
         text: str,
         *,
         disable_notification: bool = False,
-        reply_markup: object | None = None,
+        reply_markup: ReplyMarkup | None = None,
     ) -> Message:
         return await self._bot.send_message(
             chat_id,
@@ -85,8 +88,9 @@ class TelegramNotifier:
         *,
         disable_notification: bool = False,
     ) -> list[Message]:
+        wide: list[MediaUnion] = list(media)
         return await self._bot.send_media_group(
             chat_id,
-            media,
+            wide,
             disable_notification=disable_notification,
         )

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any, cast
+
 import pytest
 
 from storyfetch.config.loader import load_settings
@@ -53,8 +55,8 @@ class TestProviderFramework:
     async def test_runtime_registry(self) -> None:
         registry = ProviderRegistry()
         provider = _StubStoryProvider()
-        registry.register(provider)
-        assert registry.get("story", "test") is provider
+        registry.register(cast(Any, provider))
+        assert registry.get("story", "test") is cast(Any, provider)
         with pytest.raises(ProviderNotFoundError):
             registry.get("missing", "1")
 
@@ -65,8 +67,8 @@ class TestProviderFramework:
         container.mark_ready()
         services = container.services
         stub = _StubStoryProvider()
-        services.runtime_provider_registry.register(stub)
-        await services.provider_registry.register_provider(stub, enabled=True)
+        services.runtime_provider_registry.register(cast(Any, stub))
+        await services.provider_registry.register_provider(cast(Any, stub), enabled=True)
 
         entries = await services.provider_registry.list_enabled()
         assert any(e.provider_name == "story" and e.provider_version == "test" for e in entries)
@@ -93,8 +95,8 @@ class TestProviderFramework:
         container.mark_ready()
         services = container.services
         stub = _StubStoryProvider()
-        services.runtime_provider_registry.register(stub)
-        await services.provider_registry.register_provider(stub, enabled=True)
+        services.runtime_provider_registry.register(cast(Any, stub))
+        await services.provider_registry.register_provider(cast(Any, stub), enabled=True)
         results = await services.provider_manager.health_check_all()
         assert "story@test" in results
 
@@ -104,7 +106,7 @@ class TestProviderFramework:
         container.mark_ready()
         services = container.services
         stub = _StubStoryProvider()
-        services.runtime_provider_registry.register(stub)
-        await services.provider_registry.register_provider(stub, enabled=True)
+        services.runtime_provider_registry.register(cast(Any, stub))
+        await services.provider_registry.register_provider(cast(Any, stub), enabled=True)
         await services.provider_registry.disable("story", "test")
         assert await services.provider_manager.get_story_provider() is None

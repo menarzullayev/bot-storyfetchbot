@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from types import SimpleNamespace
+from typing import Any, cast
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -24,7 +25,7 @@ def _t(key: str, **_: object) -> str:
     return key
 
 
-def _handlers() -> dict[str, object]:
+def _handlers() -> dict[str, Any]:
     router = create_login_router()
     return {h.callback.__name__: h.callback for h in router.message.handlers}
 
@@ -50,7 +51,7 @@ def _message(*, text: str | None = None, contact: object | None = None) -> Simpl
     return msg
 
 
-def _state(*, data: dict | None = None) -> SimpleNamespace:
+def _state(*, data: dict[str, Any] | None = None) -> Any:
     return SimpleNamespace(
         set_state=AsyncMock(),
         clear=AsyncMock(),
@@ -83,7 +84,13 @@ async def test_begin_login_sends_contact_request_with_keyboard() -> None:
         start_login=AsyncMock(return_value=SimpleNamespace(message_key="login-start"))
     )
 
-    await begin_login(message, from_user=message.from_user, services=services, t=_t, state=state)
+    await begin_login(
+        cast(Any, message),
+        from_user=message.from_user,
+        services=services,
+        t=_t,
+        state=cast(Any, state),
+    )
 
     state.clear.assert_awaited_once()
     state.set_state.assert_awaited_once()
@@ -123,7 +130,13 @@ async def test_begin_login_uses_explicit_from_user_not_message_from_user() -> No
         start_login=AsyncMock(return_value=SimpleNamespace(message_key="login-start"))
     )
 
-    await begin_login(message, from_user=real_clicking_user, services=services, t=_t, state=state)
+    await begin_login(
+        cast(Any, message),
+        from_user=cast(Any, real_clicking_user),
+        services=services,
+        t=_t,
+        state=cast(Any, state),
+    )
 
     services.user_bootstrap.ensure_user.assert_awaited_once()
     snapshot = services.user_bootstrap.ensure_user.call_args[0][0]
@@ -138,7 +151,13 @@ async def test_begin_login_already_active_sends_plain_message_no_state_change() 
         start_login=AsyncMock(return_value=SimpleNamespace(message_key="login-already-active"))
     )
 
-    await begin_login(message, from_user=message.from_user, services=services, t=_t, state=state)
+    await begin_login(
+        cast(Any, message),
+        from_user=message.from_user,
+        services=services,
+        t=_t,
+        state=cast(Any, state),
+    )
 
     state.set_state.assert_not_awaited()
     message.answer.assert_awaited_once_with("login-already-active")
@@ -316,7 +335,7 @@ async def test_edit_wizard_message_falls_back_to_new_message_when_stale() -> Non
     message = _message(text="00000")
     state = _state(data={"wizard_message_id": 555})
     message.bot.edit_message_text.side_effect = TelegramBadRequest(
-        method=SimpleNamespace(), message="message to edit not found"
+        method=cast(Any, SimpleNamespace()), message="message to edit not found"
     )
     services = _services(
         submit_code=AsyncMock(

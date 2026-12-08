@@ -63,28 +63,33 @@ def set_db_emoji_cache(
 
 @lru_cache(maxsize=1)
 def load_manifest() -> dict[str, Any]:
-    return json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
 def load_emoji_catalog() -> dict[str, Any]:
-    return json.loads(_CATALOG_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_CATALOG_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
 def load_ui_emojis() -> dict[str, Any]:
-    return json.loads(_UI_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_UI_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
 def load_overrides() -> dict[str, Any]:
-    return json.loads(_OVERRIDES_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_OVERRIDES_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
 def load_emoji_id_base() -> dict[str, Any]:
     """Centralized alt -> [icon_custom_emoji_id, ...] mapping."""
-    return json.loads(_EMOJI_ID_BASE_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_EMOJI_ID_BASE_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
@@ -152,8 +157,12 @@ def ui_emoji_alt(key: str) -> str:
 def ui_style(key: str) -> ButtonStyle | None:
     """UI kaliti uchun Bot API 9.4 button style."""
     raw = _ui_entry(key).get("style")
-    if raw in ("primary", "success", "danger"):
-        return raw  # type: ignore[return-value]
+    if raw == "primary":
+        return "primary"
+    if raw == "success":
+        return "success"
+    if raw == "danger":
+        return "danger"
     return None
 
 

@@ -20,7 +20,7 @@ def resolve_locale_from_telegram(language_code: str | None) -> LocaleCode:
     code = language_code.split("-", maxsplit=1)[0].lower()
     available = available_locales()
     if code in available:
-        return code  # type: ignore[return-value]
+        return code
     return _DEFAULT_LOCALE
 
 

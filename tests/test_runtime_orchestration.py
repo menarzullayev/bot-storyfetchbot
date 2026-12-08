@@ -45,7 +45,9 @@ class TestBootstrapOrchestration:
         await shutdown_application()
         assert all(not worker.is_running for worker in runner.workers)
 
-    async def test_bootstrap_restores_active_sessions(self, alembic_db: str, monkeypatch) -> None:
+    async def test_bootstrap_restores_active_sessions(
+        self, alembic_db: str, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         await startup_database(alembic_db)
         settings = load_settings()
         container_pre = Container.create(settings)
@@ -104,7 +106,7 @@ class TestBootstrapOrchestration:
 
         Container.reset()
         container = await bootstrap(settings)
-        client = container.services.userbot_manager.get_client(stored.id)  # type: ignore[arg-type]
+        client = container.services.userbot_manager.get_client(stored.id)
         assert client is not None
 
         await shutdown_application()
@@ -112,7 +114,9 @@ class TestBootstrapOrchestration:
 
 @pytest.mark.asyncio
 class TestUsernameLookupWiring:
-    async def test_container_resolver_uses_lookup(self, alembic_db: str, monkeypatch) -> None:
+    async def test_container_resolver_uses_lookup(
+        self, alembic_db: str, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
         await startup_database(alembic_db)
         container = Container.create(load_settings())
         container.mark_ready()
@@ -137,7 +141,7 @@ class TestUsernameLookupWiring:
                 Session(
                     id=None,
                     owner_type=SessionOwnerType.USER,
-                    owner_id=user.id,  # type: ignore[arg-type]
+                    owner_id=user.id,
                     encrypted_session=encrypt_session(
                         "fake-session",
                         load_settings().security.encryption_key,
@@ -221,7 +225,7 @@ class TestWatchSessionAssignment:
                 Session(
                     id=None,
                     owner_type=SessionOwnerType.USER,
-                    owner_id=user.id,  # type: ignore[arg-type]
+                    owner_id=user.id,
                     encrypted_session=encrypt_session(
                         "fake",
                         load_settings().security.encryption_key,

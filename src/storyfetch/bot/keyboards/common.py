@@ -10,7 +10,12 @@ from aiogram.types import (
     ReplyKeyboardRemove,
 )
 
-from storyfetch.bot.emojis.catalog import build_inline_button, build_inline_url_button, ui_icon_id
+from storyfetch.bot.emojis.catalog import (
+    ButtonStyle,
+    build_inline_button,
+    build_inline_url_button,
+    ui_icon_id,
+)
 from storyfetch.config.models import LocaleCode
 from storyfetch.domain.channel_gate import ChannelGate
 
@@ -88,7 +93,7 @@ def start_action_keyboard(
     updates_url: str | None = None,
 ) -> InlineKeyboardMarkup:
     """Onboarding — private stories; help+settings; updates."""
-    rows: list[list] = [
+    rows: list[list[InlineKeyboardButton]] = [
         [
             build_inline_button(
                 private_stories_label,
@@ -441,7 +446,7 @@ def language_keyboard_with_back(
     back_callback: str | None,
     back_label: str | None,
 ) -> InlineKeyboardMarkup:
-    def language_button_style(locale: LocaleCode) -> str | None:
+    def language_button_style(locale: LocaleCode) -> ButtonStyle | None:
         # Selected => highlight using button style (no extra custom icon).
         if current_locale is not None and current_locale == locale:
             return "primary"

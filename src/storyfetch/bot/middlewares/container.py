@@ -27,7 +27,7 @@ async def resolve_user_locale(
 
     user = await container.services.user_bootstrap.get_by_telegram_user_id(telegram_user_id)
     if user is not None:
-        return user.language  # type: ignore[return-value]
+        return user.language
     return resolve_locale_from_telegram(language_code)
 
 

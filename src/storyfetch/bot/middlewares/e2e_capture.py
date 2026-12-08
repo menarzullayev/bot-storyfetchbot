@@ -45,7 +45,12 @@ class E2eOutgoingCaptureMiddleware(BaseRequestMiddleware):
         self._path = path
         self._path.parent.mkdir(parents=True, exist_ok=True)
 
-    async def __call__(self, make_request, bot: Bot, method: Any) -> Any:
+    async def __call__(
+        self,
+        make_request: Callable[..., Awaitable[Any]],
+        bot: Bot,
+        method: Any,
+    ) -> Any:
         result = await make_request(bot, method)
         if not isinstance(method, _OUTGOING_METHODS):
             return result

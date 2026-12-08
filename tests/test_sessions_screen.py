@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from typing import Any
 
 import pytest
 
@@ -287,7 +288,7 @@ async def test_remove_returns_false_for_missing_session(
 # --- Pure UI builders (no DB) ------------------------------------------------
 
 
-def _item(**overrides: object):
+def _item(**overrides: object) -> Any:
     from storyfetch.services.sessions_screen import SessionListItem
 
     data: dict[str, object] = {
@@ -301,7 +302,7 @@ def _item(**overrides: object):
     return SessionListItem(**data)  # type: ignore[arg-type]
 
 
-def _detail(**overrides: object):
+def _detail(**overrides: object) -> Any:
     from storyfetch.services.sessions_screen import SessionDetail
 
     data: dict[str, object] = {

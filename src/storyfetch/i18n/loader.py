@@ -39,7 +39,7 @@ def _load_localization(locale: LocaleCode) -> FluentLocalization:
     fallback = "en" if "en" in available_locales() else None
     chain: list[LocaleCode] = [locale]
     if fallback and fallback != locale:
-        chain.append(fallback)  # type: ignore[arg-type]
+        chain.append(fallback)
     locales = chain
     return FluentLocalization(locales, _RESOURCE_IDS, _resource_loader())
 
@@ -60,7 +60,7 @@ class I18n:
 
     def _resolve_locale(self, locale: LocaleCode | str | None) -> LocaleCode:
         if locale is not None and str(locale) in available_locales():
-            return locale  # type: ignore[return-value]
+            return locale
         return self._default_locale
 
 

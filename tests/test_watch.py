@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 from alembic import command
@@ -50,7 +52,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()
@@ -96,7 +98,7 @@ class TestWatchDomain:
         watch.pause()
         assert watch.status == WatchStatus.PAUSED
         watch.activate()
-        assert watch.status == WatchStatus.ACTIVE
+        assert cast(Any, watch.status) == WatchStatus.ACTIVE
 
     def test_update_delivery(self) -> None:
         watch = _domain_watch(last_notified_story_id=490)
@@ -119,7 +121,7 @@ class TestWatchTable:
         await db_session.commit()
 
         assert watch.id is not None
-        assert watch.status == WatchStatus.ACTIVE
+        assert cast(Any, watch.status) == WatchStatus.ACTIVE
         assert watch.last_notified_story_id is None
 
     async def test_duplicate_watch_forbidden(self, db_session: AsyncSession) -> None:

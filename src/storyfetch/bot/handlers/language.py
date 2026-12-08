@@ -89,7 +89,7 @@ def create_language_router() -> Router:
             await callback.answer()
             return
 
-        locale: LocaleCode = callback.data.split(":", maxsplit=1)[1]  # type: ignore[assignment]
+        locale: LocaleCode = callback.data.split(":", maxsplit=1)[1]
         if locale not in available_locales():
             await callback.answer()
             return
@@ -99,7 +99,7 @@ def create_language_router() -> Router:
             language=locale,
         )
 
-        def t(key, **kwargs):
+        def t(key: str, **kwargs: Any) -> str:
             return i18n.t(key, locale=locale, **kwargs)
 
         await callback.answer(t("language-set-toast"))

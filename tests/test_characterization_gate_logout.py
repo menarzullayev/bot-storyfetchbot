@@ -7,10 +7,11 @@ Telegram objects are replaced by fakes; no network is used.
 from __future__ import annotations
 
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 from unittest.mock import AsyncMock
 
 from aiogram import Router
+from aiogram.types import Message
 
 from storyfetch.bot.channel_gate import ensure_channel_gate_access
 from storyfetch.bot.handlers.logout import create_logout_router
@@ -51,8 +52,14 @@ async def test_gate_returns_false_without_user_or_bot() -> None:
     no_user = _Message(from_user=None, bot=object())
     no_bot = _Message(from_user=SimpleNamespace(id=1), bot=None)
 
-    assert await ensure_channel_gate_access(no_user, services=services, t=_echo_t) is False
-    assert await ensure_channel_gate_access(no_bot, services=services, t=_echo_t) is False
+    assert (
+        await ensure_channel_gate_access(cast(Message, no_user), services=services, t=_echo_t)
+        is False
+    )
+    assert (
+        await ensure_channel_gate_access(cast(Message, no_bot), services=services, t=_echo_t)
+        is False
+    )
     services.channel_gate.check_user_access.assert_not_called()
     no_user.answer.assert_not_called()
     no_bot.answer.assert_not_called()
@@ -64,7 +71,10 @@ async def test_gate_allows_subscribed_user_without_answer() -> None:
     services = SimpleNamespace(channel_gate=SimpleNamespace(check_user_access=check))
     message = _Message(from_user=SimpleNamespace(id=42), bot=bot)
 
-    assert await ensure_channel_gate_access(message, services=services, t=_echo_t) is True
+    assert (
+        await ensure_channel_gate_access(cast(Message, message), services=services, t=_echo_t)
+        is True
+    )
     check.assert_awaited_once_with(bot, 42)
     message.answer.assert_not_called()
 
@@ -75,7 +85,10 @@ async def test_gate_blocks_and_answers_with_join_keyboard() -> None:
     services = SimpleNamespace(channel_gate=SimpleNamespace(check_user_access=check))
     message = _Message(from_user=SimpleNamespace(id=5), bot=object())
 
-    assert await ensure_channel_gate_access(message, services=services, t=_echo_t) is False
+    assert (
+        await ensure_channel_gate_access(cast(Message, message), services=services, t=_echo_t)
+        is False
+    )
 
     message.answer.assert_awaited_once()
     args, kwargs = message.answer.call_args

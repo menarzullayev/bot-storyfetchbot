@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
+from typing import Any, cast
 
 import pytest
 from alembic import command
@@ -54,7 +56,7 @@ def alembic_setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Conf
 
 
 @pytest.fixture
-async def db_session(alembic_setup: tuple[Config, str]) -> AsyncSession:
+async def db_session(alembic_setup: tuple[Config, str]) -> AsyncIterator[AsyncSession]:
     _, database_url = alembic_setup
     await startup_database(database_url)
     factory = get_session_factory()
@@ -95,12 +97,12 @@ class TestPaymentDomain:
         payment.verify()
         assert payment.status == PaymentStatus.VERIFIED
         payment.complete()
-        assert payment.status == PaymentStatus.COMPLETED
+        assert cast(Any, payment.status) == PaymentStatus.COMPLETED
 
     def test_stars_pending_to_complete(self) -> None:
         payment = _domain_payment(provider=PaymentProvider.TELEGRAM_STARS)
         payment.complete()
-        assert payment.status == PaymentStatus.COMPLETED
+        assert cast(Any, payment.status) == PaymentStatus.COMPLETED
 
     def test_fail_from_pending(self) -> None:
         payment = _domain_payment()

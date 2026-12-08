@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
 import pytest
@@ -62,7 +62,7 @@ def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.Mon
 
 
 @pytest.fixture(autouse=True)
-async def reset_container_and_db() -> None:
+async def reset_container_and_db() -> AsyncIterator[None]:
     Container.reset()
     await shutdown_database()
     yield

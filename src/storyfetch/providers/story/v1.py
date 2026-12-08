@@ -119,7 +119,8 @@ class StoryProviderV1:
                 raise LookupError(msg)
             extension = self._extension_for_story(story)
             dest = self._temp_storage.allocate_path(story_id=story_id, extension=extension)
-            path = await client.download_media(story.media, file_name=str(dest))
+            # story.media passed as-is (pre-L3); verify against live kurigram before PR3.
+            path = await client.download_media(story.media, file_name=str(dest))  # type: ignore[call-overload]
             from pathlib import Path
 
             stored = self._temp_storage.register(
@@ -171,7 +172,7 @@ class StoryProviderV1:
             msg = "Kurigram client does not support get_chat_stories"
             raise RuntimeError(msg)
         stories: list[Story] = []
-        async for story in client.get_chat_stories(chat_id):  # type: ignore[attr-defined]
+        async for story in client.get_chat_stories(chat_id):
             stories.append(story)
         return stories
 

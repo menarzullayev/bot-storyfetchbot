@@ -101,6 +101,6 @@ class AccountSummary:
 def format_member_since_date(value: datetime, locale: LocaleCode | str) -> str:
     """Format ``users.created_at`` as a locale-aware human date (e.g. ``16 Jun 2026``)."""
     moment = value.astimezone(UTC)
-    locale_key: LocaleCode = locale if locale in _MONTH_NAMES else "en"  # type: ignore[assignment]
+    locale_key: LocaleCode = locale if locale in _MONTH_NAMES else "en"
     month = _MONTH_NAMES[locale_key][moment.month - 1]
     return f"{moment.day} {month} {moment.year}"

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from types import SimpleNamespace
+from typing import Any, cast
 from unittest.mock import AsyncMock
 
 import pytest
@@ -66,7 +67,7 @@ class _FakeUow:
 
 
 def _service(gates: list[ChannelGate]) -> ChannelGateService:
-    return ChannelGateService(lambda: _FakeUow(gates))
+    return ChannelGateService(cast(Any, lambda: _FakeUow(gates)))
 
 
 @pytest.mark.asyncio
@@ -85,7 +86,7 @@ async def test_enforcement_inactive_when_no_gates() -> None:
 @pytest.mark.asyncio
 async def test_check_user_access_allows_subscribed_member() -> None:
     uow = _FakeUow([_gate()])
-    service = ChannelGateService(lambda: uow)
+    service = ChannelGateService(cast(Any, lambda: uow))
     await service.set_master_enabled(True)
 
     bot = AsyncMock()
@@ -101,7 +102,7 @@ async def test_check_user_access_allows_subscribed_member() -> None:
 @pytest.mark.asyncio
 async def test_check_user_access_blocks_missing_membership() -> None:
     uow = _FakeUow([_gate()])
-    service = ChannelGateService(lambda: uow)
+    service = ChannelGateService(cast(Any, lambda: uow))
     await service.set_master_enabled(True)
 
     bot = AsyncMock()
@@ -117,7 +118,7 @@ async def test_check_user_access_blocks_missing_membership() -> None:
 @pytest.mark.asyncio
 async def test_set_master_enabled_persists_flag() -> None:
     uow = _FakeUow([])
-    service = ChannelGateService(lambda: uow)
+    service = ChannelGateService(cast(Any, lambda: uow))
     await service.set_master_enabled(True)
     assert await service.is_master_enabled() is True
     await service.set_master_enabled(False)
