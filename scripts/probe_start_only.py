@@ -100,7 +100,6 @@ async def main() -> None:
     bot_username = settings.bot.username.lstrip("@")
 
     if not session_string.strip():
-        print(f"❌ {session_attr} .env'da yo'q", file=sys.stderr)
         raise SystemExit(1)
 
     capture_path.parent.mkdir(parents=True, exist_ok=True)
@@ -134,10 +133,6 @@ async def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     latest.write_text(payload, encoding="utf-8")
     stamped.write_text(payload, encoding="utf-8")
-
-    print(payload)
-    print(f"\n📄 {latest}")
-    print(f"📄 {stamped}")
 
 
 if __name__ == "__main__":

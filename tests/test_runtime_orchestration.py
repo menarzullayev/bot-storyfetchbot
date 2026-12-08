@@ -133,7 +133,7 @@ class TestUsernameLookupWiring:
                     updated_at=now,
                 )
             )
-            session = await uow.sessions.add(
+            await uow.sessions.add(
                 Session(
                     id=None,
                     owner_type=SessionOwnerType.USER,
@@ -302,7 +302,7 @@ class TestUserDownloadFlow:
         story_service.download_story = AsyncMock(  # type: ignore[method-assign]
             return_value=DownloadResult(
                 story_id=99,
-                local_path="/tmp/story.jpg",
+                local_path="/tmp/story.jpg",  # noqa: S108 - label only, never opened
                 media_type="photo",
                 size_bytes=100,
                 expires_at=datetime.now(UTC),

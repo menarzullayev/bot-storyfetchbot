@@ -324,9 +324,10 @@ class TestNotificationEngine:
     async def test_media_delivery_routes_by_type(self) -> None:
         recorder = RecordingTelegramNotifier()
         service = MediaDeliveryService(recorder)  # type: ignore[arg-type]
-        photo = DeliveryMediaItem(local_path="/tmp/a.jpg", media_type="photo")
-        video = DeliveryMediaItem(local_path="/tmp/a.mp4", media_type="video")
-        doc = DeliveryMediaItem(local_path="/tmp/a.bin", media_type="document")
+        # Paths are labels for the recorder, never opened: no real file is touched.
+        photo = DeliveryMediaItem(local_path="/tmp/a.jpg", media_type="photo")  # noqa: S108
+        video = DeliveryMediaItem(local_path="/tmp/a.mp4", media_type="video")  # noqa: S108
+        doc = DeliveryMediaItem(local_path="/tmp/a.bin", media_type="document")  # noqa: S108
 
         await service.deliver(1, photo)
         await service.deliver(1, video)

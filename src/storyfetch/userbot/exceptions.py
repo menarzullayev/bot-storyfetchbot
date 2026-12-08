@@ -19,7 +19,7 @@ class UserbotLoginError(UserbotError):
     """Raised during login flow failures."""
 
 
-class UserbotTwoFactorRequired(UserbotLoginError):
+class UserbotTwoFactorRequired(UserbotLoginError):  # noqa: N818 - public name, kept (API)
     """Raised when 2FA password is required to complete login."""
 
 

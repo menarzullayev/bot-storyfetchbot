@@ -35,8 +35,7 @@ async def bootstrap(settings: Settings, *, db_echo: bool = False) -> Container:
 
         async with container.session_factory() as session:
             await refresh_emoji_db_cache(session)
-    except Exception:
-        # Emoji override cache is non-critical; keep bot running with JSON seed fallback.
+    except Exception:  # noqa: S110 - emoji override cache is non-critical; JSON seed fallback
         pass
 
     services = container.services

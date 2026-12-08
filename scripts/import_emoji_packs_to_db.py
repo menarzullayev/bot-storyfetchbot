@@ -77,7 +77,6 @@ async def main() -> None:
         for pack in args.packs:
             rows = await _fetch_pack_rows(bot, pack)
             all_pack_rows.append(rows)
-            print(f"Fetched pack={pack} rows={len(rows)}")
 
         # alt -> first idx that has icon (low->high)
         alt_first_idx: dict[str, int] = {}
@@ -113,8 +112,6 @@ async def main() -> None:
 
             await session.commit()
 
-        print(f"Seeded emoji_alt_ids={len(bulk_alt_ids)} rows")
-        print(f"Seeded emoji_alt_default_indexes={len(alt_first_idx)} alts")
     finally:
         await bot.session.close()
         await shutdown_database()

@@ -89,7 +89,6 @@ async def main() -> None:
     )
     session_string = getattr(settings.telegram, session_attr)
     if not session_string.strip():
-        print(f"❌ {session_attr} .env'da yo'q", file=sys.stderr)
         raise SystemExit(1)
 
     client = Client(
@@ -130,12 +129,9 @@ async def main() -> None:
                 encoding="utf-8",
             )
             saved.append(out_path)
-            status = "ok" if result["ok"] else "fail"
-            print(f"[{status}] @{result['bot_username']} → {out_path}")
+            "ok" if result["ok"] else "fail"
     finally:
         await client.stop()
-
-    print(f"\n📁 {len(saved)} ta fayl: {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

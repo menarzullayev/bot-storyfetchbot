@@ -55,7 +55,6 @@ async def join_channels(client: Client, channels: list[str]) -> list[dict[str, A
                     "error": None,
                 }
             )
-            print(f"[join ok] @{slug} — {getattr(chat, 'title', slug)}")
         except Exception as exc:
             joined.append(
                 {
@@ -67,7 +66,6 @@ async def join_channels(client: Client, channels: list[str]) -> list[dict[str, A
                     "error": f"{type(exc).__name__}: {exc}",
                 }
             )
-            print(f"[join fail] @{slug} — {exc}")
         await asyncio.sleep(1)
     return joined
 
@@ -118,7 +116,6 @@ async def main() -> None:
     )
     session_string = getattr(settings.telegram, session_attr)
     if not session_string.strip():
-        print(f"❌ {session_attr} .env'da yo'q", file=sys.stderr)
         raise SystemExit(1)
 
     client = Client(
@@ -167,9 +164,7 @@ async def main() -> None:
                 )
             text = (result.get("start_response") or {}).get("text") or ""
             caption = (result.get("start_response") or {}).get("caption") or ""
-            preview = (text or caption).replace("\n", " ")[:120]
-            print(f"[probe] @{result['bot_username']} → {out_path}")
-            print(f"        {preview!r}")
+            (text or caption).replace("\n", " ")[:120]
     finally:
         await client.stop()
 

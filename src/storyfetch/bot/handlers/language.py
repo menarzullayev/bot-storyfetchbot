@@ -36,7 +36,7 @@ def create_language_router() -> Router:
     def _resolve_label(t: Any, locale: LocaleCode) -> str:
         try:
             return str(t("language-native-name", locale=locale))
-        except Exception:
+        except Exception:  # noqa: S110 - fall through to the next label key
             pass
         try:
             return str(t(f"button-language-{locale}", locale=locale))
@@ -98,7 +98,10 @@ def create_language_router() -> Router:
             telegram_user_id=callback.from_user.id,
             language=locale,
         )
-        t = lambda key, **kwargs: i18n.t(key, locale=locale, **kwargs)
+
+        def t(key, **kwargs):
+            return i18n.t(key, locale=locale, **kwargs)
+
         await callback.answer(t("language-set-toast"))
 
         name = callback.from_user.first_name or callback.from_user.username or "User"
