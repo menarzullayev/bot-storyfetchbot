@@ -45,7 +45,7 @@ def _sqlite_db_paths(database_url: str) -> list[Path]:
 
 
 def _log(msg: str) -> None:
-    print(msg, flush=True)
+    pass
 
 
 def _run(cmd: list[str], *, env: dict[str, str] | None = None) -> None:

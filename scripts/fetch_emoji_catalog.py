@@ -100,7 +100,6 @@ async def main() -> None:
     )
     refresh_manifest(catalog)
     clear_catalog_cache()
-    print(f"Wrote {CATALOG_PATH.name}: {catalog['count']} stickers")
 
 
 if __name__ == "__main__":

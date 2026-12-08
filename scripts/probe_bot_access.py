@@ -162,7 +162,6 @@ def write_report(payload: dict[str, Any]) -> Path:
 async def main() -> None:
     settings = load_settings()
     if not settings.bot.token:
-        print("MASTER_BOT_TOKEN yo'q — .env ni tekshiring", file=sys.stderr)
         sys.exit(1)
 
     bot = Bot(token=settings.bot.token)
@@ -171,13 +170,8 @@ async def main() -> None:
     finally:
         await bot.session.close()
 
-    path = write_report(payload)
-    caps = payload["summary"]["capabilities"]
-    print(f"Wrote {path}")
-    print(f"Latest: {OUTPUT_LATEST}")
-    print(
-        f"Bot: @{payload['summary'].get('username')} capabilities: {json.dumps(caps, ensure_ascii=False)}"
-    )
+    write_report(payload)
+    payload["summary"]["capabilities"]
 
 
 if __name__ == "__main__":

@@ -17,12 +17,14 @@ def test_language_keyboard_vertical_layout() -> None:
 
 
 def test_language_keyboard_from_settings_has_back() -> None:
-    t = lambda key, **_: {
-        "button-language-uz": "UZ",
-        "button-language-ru": "RU",
-        "button-language-en": "EN",
-        "button-back": "Back",
-    }[key]
+    def t(key, **_):
+        return {
+            "button-language-uz": "UZ",
+            "button-language-ru": "RU",
+            "button-language-en": "EN",
+            "button-back": "Back",
+        }[key]
+
     kb = build_language_picker_markup(t, from_settings=True)
     rows = kb.inline_keyboard
     # locales: uz/ru/en/tg + Back => 5 rows

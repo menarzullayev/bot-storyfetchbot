@@ -29,7 +29,6 @@ __all__ = [
     "ProviderRegistryModel",
     "RuntimeSettingModel",
     "SessionMetricsModel",
-    "SessionModel",
     "SubscriptionModel",
     "TargetModel",
     "UserModel",

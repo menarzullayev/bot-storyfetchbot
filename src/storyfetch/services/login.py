@@ -27,7 +27,7 @@ from storyfetch.userbot.manager import UserbotManager
 class LoginStep(StrEnum):
     NEED_PHONE = "need_phone"
     NEED_CODE = "need_code"
-    NEED_PASSWORD = "need_password"
+    NEED_PASSWORD = "need_password"  # noqa: S105 - login step name, not a secret
     COMPLETED = "completed"
 
 

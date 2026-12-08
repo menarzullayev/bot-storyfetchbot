@@ -44,7 +44,7 @@ def settings_env(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.M
 
 @pytest.fixture
 def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> str:
-    # Not tmp_path: storage tests clean tmp_path, and the database must not look like an orphan file.
+    # Not tmp_path: storage tests clean tmp_path; the DB must not look like an orphan file.
     db_dir = tmp_path_factory.mktemp("db")
     db_path = db_dir / "repo_test.db"
     database_url = f"sqlite+aiosqlite:///{db_path}"

@@ -57,11 +57,9 @@ banned-api = { "os.getenv" = { msg = "ADR-026: use storyfetch.config.settings.se
 [tool.ruff.lint.per-file-ignores]
 "src/storyfetch/config/loader.py" = ["TID251"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109"]
-# Temporary (0007.5, PR1 only): legacy findings, removed file by file in PR2 (0008.17).
-# shortcut: legacy code predates ruff strict; remove each code when its file is cleaned, before PR2 merge
-"tests/**/*.py" = ["S108", "F841", "B023", "E731", "E501"]
-"src/**" = ["S110", "SIM105", "SIM102", "SIM103", "E731", "E501", "F822", "N818", "S105"]
-"scripts/**" = ["T201", "E402", "S603", "S607", "SIM105", "S110", "ASYNC221", "E501"]
+# Operator CLIs in scripts/ (0008.17): sys.path set-up before imports (E402), print() is their
+# terminal output (T201), and they run uv/subprocess commands (S603, S607, ASYNC221). Kept on purpose.
+"scripts/**" = ["T201", "E402", "S603", "S607", "ASYNC221", "E501"]
 
 [tool.mypy]
 python_version = "3.14"
@@ -79,11 +77,6 @@ module = [
 ]
 ignore_missing_imports = true
 
-# Temporary (0007.6, PR1 only): legacy type holes; strict flags stay on. PR2 removes these codes module by module.
-# shortcut: legacy code predates typing; remove codes as modules are typed, before PR2 merge
-[[tool.mypy.overrides]]
-module = ["storyfetch.*", "tests.*", "scripts.*"]
-disable_error_code = ["arg-type", "operator", "no-untyped-def", "unused-ignore", "misc", "no-any-return", "return-value", "comparison-overlap", "no-untyped-call", "type-arg", "union-attr", "attr-defined", "method-assign", "call-overload", "assignment"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib --strict-markers"

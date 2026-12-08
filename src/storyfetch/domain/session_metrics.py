@@ -49,9 +49,7 @@ class SessionMetrics:
         current = now or datetime.now(UTC)
         if self.cooldown_until is not None and self.cooldown_until > current:
             return False
-        if self.flood_wait_until is not None and self.flood_wait_until > current:
-            return False
-        return True
+        return not (self.flood_wait_until is not None and self.flood_wait_until > current)
 
     def _touch(self) -> None:
         self.updated_at = datetime.now(UTC)

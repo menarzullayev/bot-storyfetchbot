@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from typing import Any
 
 from aiogram import F, Router
@@ -89,15 +90,13 @@ def create_start_router() -> Router:
         previous_data = await state.get_data()
         previous_message_id = previous_data.get("onboarding_message_id")
         if previous_message_id is not None and message.bot is not None:
-            try:
+            # Already edited/deleted, or too old to edit — safe to ignore.
+            with contextlib.suppress(TelegramBadRequest):
                 await message.bot.edit_message_reply_markup(
                     chat_id=message.chat.id,
                     message_id=previous_message_id,
                     reply_markup=None,
                 )
-            except TelegramBadRequest:
-                # Already edited/deleted, or too old to edit — safe to ignore.
-                pass
 
         name = message.from_user.first_name or message.from_user.username or "User"
         is_returning = existing is not None
@@ -254,7 +253,8 @@ def create_start_router() -> Router:
         }
         await callback.answer()
         await callback.message.edit_text(
-            f"{tg_emoji_html(icon_key_map[callback.data])} {t(key_map.get(callback.data, 'settings-title'))}"
+            f"{tg_emoji_html(icon_key_map[callback.data])} "
+            f"{t(key_map.get(callback.data, 'settings-title'))}"
             if callback.data in icon_key_map
             else t(key_map.get(callback.data, "settings-title")),
             reply_markup=build_settings_markup(t),

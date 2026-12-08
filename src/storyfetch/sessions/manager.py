@@ -73,10 +73,11 @@ class SessionStorageManager(SessionStorage):
             if session is None:
                 msg = f"session {session_id} not found"
                 raise SessionNotFoundError(msg)
-            if owner_user_id is not None:
-                if session.owner_type != SessionOwnerType.USER or session.owner_id != owner_user_id:
-                    msg = "session does not belong to user"
-                    raise SessionAccessDeniedError(msg)
+            if owner_user_id is not None and (
+                session.owner_type != SessionOwnerType.USER or session.owner_id != owner_user_id
+            ):
+                msg = "session does not belong to user"
+                raise SessionAccessDeniedError(msg)
             session.delete()
             saved = await uow.sessions.save(session)
             await uow.commit()

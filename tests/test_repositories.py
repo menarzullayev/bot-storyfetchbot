@@ -59,7 +59,7 @@ def _user(**overrides: object) -> User:
 class TestUserRepository:
     async def test_create_query_update_commit(self, uow: UnitOfWork) -> None:
         async with uow:
-            created = await uow.users.add(_user())
+            await uow.users.add(_user())
             await uow.commit()
 
         async with uow:
@@ -370,7 +370,7 @@ class TestProviderRegistryRepository:
                 created_at=now,
                 updated_at=now,
             )
-            created = await uow.provider_registry.add(entry)
+            await uow.provider_registry.add(entry)
             await uow.commit()
 
         async with uow:

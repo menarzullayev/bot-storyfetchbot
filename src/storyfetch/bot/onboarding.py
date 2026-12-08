@@ -53,7 +53,7 @@ def build_language_picker_markup(
         # fallback to old `button-language-<locale>` keys.
         try:
             return str(t("language-native-name", locale=locale))
-        except Exception:
+        except Exception:  # noqa: S110 - fall through to the next label key
             pass
         try:
             return str(t(f"button-language-{locale}", locale=locale))
