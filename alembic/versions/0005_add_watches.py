@@ -26,10 +26,19 @@ def upgrade() -> None:
 
     op.create_table(
         "watches",
-        sa.Column("id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), autoincrement=True, nullable=False),
+        sa.Column(
+            "id",
+            sa.BigInteger().with_variant(sa.Integer, "sqlite"),
+            autoincrement=True,
+            nullable=False,
+        ),
         sa.Column("user_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=False),
         sa.Column("target_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=False),
-        sa.Column("last_notified_story_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=True),
+        sa.Column(
+            "last_notified_story_id",
+            sa.BigInteger().with_variant(sa.Integer, "sqlite"),
+            nullable=True,
+        ),
         sa.Column("status", _STATUS, server_default="active", nullable=False),
         sa.Column(
             "created_at",
@@ -43,8 +52,12 @@ def upgrade() -> None:
             server_default=sa.text("(CURRENT_TIMESTAMP)"),
             nullable=False,
         ),
-        sa.ForeignKeyConstraint(["user_id"], ["users.id"], name="fk_watches_user_id", ondelete="CASCADE"),
-        sa.ForeignKeyConstraint(["target_id"], ["targets.id"], name="fk_watches_target_id", ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(
+            ["user_id"], ["users.id"], name="fk_watches_user_id", ondelete="CASCADE"
+        ),
+        sa.ForeignKeyConstraint(
+            ["target_id"], ["targets.id"], name="fk_watches_target_id", ondelete="CASCADE"
+        ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("user_id", "target_id", name="uq_watches_user_id_target_id"),
     )

@@ -53,9 +53,7 @@ class SQLAlchemyJobRepository:
         limit: int = 100,
     ) -> list[Job]:
         result = await self._session.execute(
-            select(JobModel)
-            .where(JobModel.queue == queue, JobModel.status == status)
-            .limit(limit)
+            select(JobModel).where(JobModel.queue == queue, JobModel.status == status).limit(limit)
         )
         return [job_to_domain(row) for row in result.scalars()]
 

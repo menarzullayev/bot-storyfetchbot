@@ -74,10 +74,7 @@ class SessionStorageManager(SessionStorage):
                 msg = f"session {session_id} not found"
                 raise SessionNotFoundError(msg)
             if owner_user_id is not None:
-                if (
-                    session.owner_type != SessionOwnerType.USER
-                    or session.owner_id != owner_user_id
-                ):
+                if session.owner_type != SessionOwnerType.USER or session.owner_id != owner_user_id:
                     msg = "session does not belong to user"
                     raise SessionAccessDeniedError(msg)
             session.delete()

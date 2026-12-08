@@ -49,4 +49,3 @@ class EmojiUiKeyAltModel(Base, TimestampMixin):
 
     ui_key: Mapped[str] = mapped_column(sa.String(64), nullable=False)
     alt: Mapped[str] = mapped_column(sa.String(64), nullable=False)
-

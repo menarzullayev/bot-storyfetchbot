@@ -34,11 +34,11 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pyrogram import Client  # noqa: E402
-from pyrogram.raw.functions.messages import GetBotCallbackAnswer  # noqa: E402
+from pyrogram import Client
+from pyrogram.raw.functions.messages import GetBotCallbackAnswer
 
-from storyfetch.config.loader import load_settings  # noqa: E402
-from storyfetch.diagnostics.e2e_probe import (  # noqa: E402
+from storyfetch.config.loader import load_settings
+from storyfetch.diagnostics.e2e_probe import (
     PROBE_CAPTURE_SCOPE,
     collect_bot_messages,
     filter_outgoing_messages_for_chat,
@@ -53,7 +53,9 @@ DEFAULT_CAPTURE = OUTPUT_DIR / "probe-start-e2e-bot.jsonl"
 WAIT_SECONDS = 5
 
 
-async def _invoke_callback(client: Client, bot_username: str, msg: Any, data: str) -> dict[str, Any]:
+async def _invoke_callback(
+    client: Client, bot_username: str, msg: Any, data: str
+) -> dict[str, Any]:
     peer = await client.resolve_peer(bot_username)
     try:
         answer = await client.invoke(
@@ -73,7 +75,7 @@ async def _invoke_callback(client: Client, bot_username: str, msg: Any, data: st
                 "url": getattr(answer, "url", None),
             },
         }
-    except Exception as exc:  # noqa: BLE001 — probe collects failures
+    except Exception as exc:
         return {
             "ok": False,
             "callback_data": data,

@@ -5,9 +5,9 @@ from __future__ import annotations
 from aiogram import Router
 
 from storyfetch.bot.handlers import (
+    create_emoji_admin_router,
     create_fallback_router,
     create_gate_admin_router,
-    create_emoji_admin_router,
     create_help_router,
     create_language_router,
     create_login_router,

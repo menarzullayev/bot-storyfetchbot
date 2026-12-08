@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-
-from collections.abc import Callable
 
 from storyfetch.config.models import Settings
 from storyfetch.core.logging import StructuredLogger, get_logger
@@ -29,10 +28,7 @@ class LifecycleResult:
 
     @property
     def total_removed(self) -> int:
-        return (
-            self.cleanup.total_removed
-            + len(self.retention.removed)
-        )
+        return self.cleanup.total_removed + len(self.retention.removed)
 
 
 class LifecycleManager:

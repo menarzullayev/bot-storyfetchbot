@@ -34,12 +34,19 @@ def upgrade() -> None:
 
     op.create_table(
         "targets",
-        sa.Column("id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), autoincrement=True, nullable=False),
+        sa.Column(
+            "id",
+            sa.BigInteger().with_variant(sa.Integer, "sqlite"),
+            autoincrement=True,
+            nullable=False,
+        ),
         sa.Column("entity_type", _ENTITY_TYPE, server_default="telegram_user", nullable=False),
         sa.Column("telegram_user_id", sa.BigInteger(), nullable=False),
         sa.Column("username", sa.String(length=255), nullable=True),
         sa.Column("title", sa.String(length=512), nullable=True),
-        sa.Column("last_story_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=True),
+        sa.Column(
+            "last_story_id", sa.BigInteger().with_variant(sa.Integer, "sqlite"), nullable=True
+        ),
         sa.Column("last_story_date", sa.DateTime(timezone=True), nullable=True),
         sa.Column("last_check_at", sa.DateTime(timezone=True), nullable=True),
         sa.Column("status", _STATUS, server_default="active", nullable=False),

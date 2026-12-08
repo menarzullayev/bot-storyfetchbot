@@ -39,7 +39,7 @@ async def _safe(name: str, coro: Any) -> dict[str, Any]:
     try:
         result = await coro
         return {"ok": True, "result": _jsonable(result)}
-    except Exception as exc:  # noqa: BLE001 — audit script collects all API outcomes
+    except Exception as exc:
         return {"ok": False, "error": type(exc).__name__, "message": str(exc)}
 
 
@@ -175,7 +175,9 @@ async def main() -> None:
     caps = payload["summary"]["capabilities"]
     print(f"Wrote {path}")
     print(f"Latest: {OUTPUT_LATEST}")
-    print(f"Bot: @{payload['summary'].get('username')} capabilities: {json.dumps(caps, ensure_ascii=False)}")
+    print(
+        f"Bot: @{payload['summary'].get('username')} capabilities: {json.dumps(caps, ensure_ascii=False)}"
+    )
 
 
 if __name__ == "__main__":

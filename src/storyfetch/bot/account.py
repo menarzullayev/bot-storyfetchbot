@@ -25,9 +25,7 @@ def build_account_text(
     locale: LocaleCode | str,
 ) -> str:
     username_display = (
-        f"@{summary.username.lstrip('@')}"
-        if summary.username
-        else t("account-username-missing")
+        f"@{summary.username.lstrip('@')}" if summary.username else t("account-username-missing")
     )
     is_premium = summary.plan == AccountPlan.PREMIUM
     plan_label = t("account-plan-premium") if is_premium else t("account-plan-free")

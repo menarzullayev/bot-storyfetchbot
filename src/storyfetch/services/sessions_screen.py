@@ -112,6 +112,6 @@ class SessionsScreenService:
             return False
         try:
             await self._session_storage.delete(session_id, owner_user_id=user.id)
-        except (SessionNotFoundError, SessionAccessDeniedError):
+        except SessionNotFoundError, SessionAccessDeniedError:
             return False
         return True

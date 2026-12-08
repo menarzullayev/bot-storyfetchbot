@@ -96,7 +96,10 @@ def count_custom_emoji_entities(entities: list[dict[str, Any]] | None) -> int:
         if entity.get("custom_emoji_id"):
             count += 1
             continue
-        if entity.get("type") == "custom_emoji" or "custom_emoji" in str(entity.get("type", "")).lower():
+        if (
+            entity.get("type") == "custom_emoji"
+            or "custom_emoji" in str(entity.get("type", "")).lower()
+        ):
             count += 1
     return count
 
@@ -141,15 +144,16 @@ def serialize_pyrogram_message(msg: Any) -> dict[str, Any]:
     markup = getattr(msg, "reply_markup", None)
     if markup and getattr(markup, "inline_keyboard", None):
         rows = [
-            [_serialize_inline_button(button) for button in row]
-            for row in markup.inline_keyboard
+            [_serialize_inline_button(button) for button in row] for row in markup.inline_keyboard
         ]
         data["inline_keyboard"] = rows
         data["inline_keyboard_row_count"] = len(rows)
     return data
 
 
-async def collect_bot_messages(client: Any, bot_username: str, *, limit: int = 8) -> list[dict[str, Any]]:
+async def collect_bot_messages(
+    client: Any, bot_username: str, *, limit: int = 8
+) -> list[dict[str, Any]]:
     """Oxirgi bot xabarlarini client tomondan yig'ish."""
     rows: list[dict[str, Any]] = []
     async for message in client.get_chat_history(bot_username, limit=limit):
@@ -236,7 +240,7 @@ async def invoke_inline_callback(
                 "url": getattr(answer, "url", None),
             },
         }
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         return {
             "ok": False,
             "callback_data": callback_data,
@@ -304,7 +308,9 @@ def filter_outgoing_messages_for_chat(
     return matched
 
 
-def filter_updates_for_user(updates: list[dict[str, Any]], telegram_id: int) -> list[dict[str, Any]]:
+def filter_updates_for_user(
+    updates: list[dict[str, Any]], telegram_id: int
+) -> list[dict[str, Any]]:
     """Faqat berilgan user bilan bog'liq Update lar."""
     matched: list[dict[str, Any]] = []
     for update in updates:

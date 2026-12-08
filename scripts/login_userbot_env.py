@@ -25,10 +25,10 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pyrogram import Client  # noqa: E402
+from pyrogram import Client
 
-from storyfetch.config.env_file import upsert_env_var  # noqa: E402
-from storyfetch.config.loader import load_settings, resolve_env_file_path  # noqa: E402
+from storyfetch.config.env_file import upsert_env_var
+from storyfetch.config.loader import load_settings, resolve_env_file_path
 
 PERSONA_ENV_KEYS = {
     "test": "TEST_USERBOT_SESSION_STRING",
@@ -83,7 +83,9 @@ async def run_login(args: argparse.Namespace) -> int:
     env_key = PERSONA_ENV_KEYS[args.persona]
 
     if not settings.telegram.api_id or not settings.telegram.api_hash:
-        print("❌ MASTER_TELEGRAM_API_ID va MASTER_TELEGRAM_API_HASH .env'da kerak.", file=sys.stderr)
+        print(
+            "❌ MASTER_TELEGRAM_API_ID va MASTER_TELEGRAM_API_HASH .env'da kerak.", file=sys.stderr
+        )
         return 1
 
     client_name = f"storyfetch_login_{args.persona}"
@@ -102,7 +104,7 @@ async def run_login(args: argparse.Namespace) -> int:
                 api_hash=settings.telegram.api_hash,
                 name=client_name,
             )
-    except Exception as exc:  # noqa: BLE001 — CLI reports login failure
+    except Exception as exc:
         print(f"❌ Login xato: {exc}", file=sys.stderr)
         return 1
 
@@ -145,7 +147,9 @@ def build_parser() -> argparse.ArgumentParser:
         default=None,
         help="`.env` yo'li (default: STORYFETCH_ENV_FILE yoki ./.env)",
     )
-    parser.add_argument("--qr", action="store_true", help="QR kod bilan login (qrcode paketi kerak)")
+    parser.add_argument(
+        "--qr", action="store_true", help="QR kod bilan login (qrcode paketi kerak)"
+    )
     parser.add_argument("--password", default=None, help="2FA parol (QR yoki headless)")
     parser.add_argument(
         "--except-id",

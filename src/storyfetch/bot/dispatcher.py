@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
-from aiogram import Bot, Dispatcher
+from aiogram import Dispatcher
 from aiogram.fsm.storage.memory import MemoryStorage
 
 from storyfetch.bot.commands import register_bot_commands
 from storyfetch.bot.factory import create_bot
 from storyfetch.bot.middlewares.container import InjectContainerMiddleware, LoggingMiddleware
-from storyfetch.bot.middlewares.e2e_capture import E2eCaptureMiddleware, register_e2e_outgoing_capture
+from storyfetch.bot.middlewares.e2e_capture import (
+    E2eCaptureMiddleware,
+    register_e2e_outgoing_capture,
+)
 from storyfetch.bot.routers.root import build_root_router
 from storyfetch.core.container import Container
 from storyfetch.core.logging import EventNames, get_logger

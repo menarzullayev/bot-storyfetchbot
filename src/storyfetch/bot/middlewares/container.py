@@ -49,11 +49,14 @@ class InjectContainerMiddleware(BaseMiddleware):
         data["i18n"] = i18n
         locale = await resolve_user_locale(event, self._container, data)
         data["locale"] = locale
+
         # If caller passes `locale=...` in kwargs, it should override middleware locale.
         # (Important for multi-language widgets like Language picker.)
         def _t(key: str, **kwargs: Any) -> str:
             override_locale = kwargs.pop("locale", None)
-            return i18n.t(key, locale=override_locale if override_locale is not None else locale, **kwargs)
+            return i18n.t(
+                key, locale=override_locale if override_locale is not None else locale, **kwargs
+            )
 
         data["t"] = _t
         return await handler(event, data)

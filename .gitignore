@@ -37,3 +37,6 @@ session.txt
 .venv-win/
 node_modules/
 .next/
+
+.ruff_cache/
+dist/

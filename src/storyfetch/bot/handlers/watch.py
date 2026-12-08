@@ -17,7 +17,6 @@ from storyfetch.bot.keyboards.common import (
 from storyfetch.bot.telegram_user import telegram_user_snapshot
 from storyfetch.contracts.resolvers.resolver import ResolverError
 from storyfetch.contracts.resolvers.types import ResolverInputType
-from storyfetch.domain.watch import WatchStatus
 
 
 def _format_target_label(username: str | None, telegram_user_id: int | None) -> str:
@@ -95,7 +94,9 @@ def create_watch_router() -> Router:
         if not command.args or not command.args.strip():
             await message.answer(t("watch-usage"))
             return
-        await _start_watch_for_user(message, services=services, t=t, raw_target=command.args.strip())
+        await _start_watch_for_user(
+            message, services=services, t=t, raw_target=command.args.strip()
+        )
 
     @router.message(Command("watched"))
     async def cmd_watched(message: Message, services: Any, t: Any) -> None:

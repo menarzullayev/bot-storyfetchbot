@@ -2,28 +2,25 @@
 
 from __future__ import annotations
 
+from difflib import SequenceMatcher
 from typing import Any
 
-from difflib import SequenceMatcher
-
 from aiogram import F, Router
-from aiogram.filters import Command
-from aiogram.filters import StateFilter
-from aiogram.types import CallbackQuery, Message
+from aiogram.filters import Command, StateFilter
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
+from aiogram.types import CallbackQuery, Message
 
+from storyfetch.bot.keyboards.common import START_SETTINGS, language_keyboard_with_back
 from storyfetch.bot.onboarding import (
     build_language_picker_markup,
     build_language_picker_text,
     build_start_keyboard,
     build_welcome_text,
 )
-from storyfetch.bot.keyboards.common import START_SETTINGS, language_keyboard_with_back
 from storyfetch.config.models import LocaleCode
 from storyfetch.core.container import Container
-from storyfetch.i18n.loader import I18n
-from storyfetch.i18n.loader import available_locales
+from storyfetch.i18n.loader import I18n, available_locales
 
 
 class LanguageSearchStates(StatesGroup):
@@ -39,11 +36,11 @@ def create_language_router() -> Router:
     def _resolve_label(t: Any, locale: LocaleCode) -> str:
         try:
             return str(t("language-native-name", locale=locale))
-        except Exception:  # noqa: BLE001 — test lambdas
+        except Exception:
             pass
         try:
             return str(t(f"button-language-{locale}", locale=locale))
-        except Exception:  # noqa: BLE001
+        except Exception:
             return str(locale)
 
     def _score(query: str, text: str) -> float:
@@ -67,10 +64,7 @@ def create_language_router() -> Router:
         if not _normalize(query) and current_locale in labels:
             locales_sorted = [current_locale] + [loc for loc in locales if loc != current_locale]
             return locales_sorted[:limit]
-        scored = [
-            (loc, _score(query, labels[loc]))
-            for loc in locales
-        ]
+        scored = [(loc, _score(query, labels[loc])) for loc in locales]
         scored.sort(key=lambda x: x[1], reverse=True)
         return [loc for loc, _ in scored[:limit]]
 

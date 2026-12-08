@@ -83,9 +83,7 @@ async def test_begin_login_sends_contact_request_with_keyboard() -> None:
         start_login=AsyncMock(return_value=SimpleNamespace(message_key="login-start"))
     )
 
-    await begin_login(
-        message, from_user=message.from_user, services=services, t=_t, state=state
-    )
+    await begin_login(message, from_user=message.from_user, services=services, t=_t, state=state)
 
     state.clear.assert_awaited_once()
     state.set_state.assert_awaited_once()
@@ -125,9 +123,7 @@ async def test_begin_login_uses_explicit_from_user_not_message_from_user() -> No
         start_login=AsyncMock(return_value=SimpleNamespace(message_key="login-start"))
     )
 
-    await begin_login(
-        message, from_user=real_clicking_user, services=services, t=_t, state=state
-    )
+    await begin_login(message, from_user=real_clicking_user, services=services, t=_t, state=state)
 
     services.user_bootstrap.ensure_user.assert_awaited_once()
     snapshot = services.user_bootstrap.ensure_user.call_args[0][0]
@@ -142,9 +138,7 @@ async def test_begin_login_already_active_sends_plain_message_no_state_change() 
         start_login=AsyncMock(return_value=SimpleNamespace(message_key="login-already-active"))
     )
 
-    await begin_login(
-        message, from_user=message.from_user, services=services, t=_t, state=state
-    )
+    await begin_login(message, from_user=message.from_user, services=services, t=_t, state=state)
 
     state.set_state.assert_not_awaited()
     message.answer.assert_awaited_once_with("login-already-active")
@@ -156,9 +150,7 @@ async def test_contact_shared_success_stores_wizard_message_id() -> None:
     message = _message(contact=SimpleNamespace(phone_number="998881234567"))
     state = _state()
     services = _services(
-        submit_phone=AsyncMock(
-            return_value=LoginPhoneResult(step=LoginStep.NEED_CODE)
-        )
+        submit_phone=AsyncMock(return_value=LoginPhoneResult(step=LoginStep.NEED_CODE))
     )
 
     await handler(message, services, _t, state)

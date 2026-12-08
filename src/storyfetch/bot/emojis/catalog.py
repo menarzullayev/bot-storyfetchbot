@@ -37,12 +37,12 @@ def _resolve_db_default_alt_icon_id(alt: str) -> str | None:
         return None
 
     default_idx = _DB_ALT_DEFAULT_INDEX.get(alt, 0)
-    if default_idx in alt_ids and alt_ids[default_idx]:
+    if alt_ids.get(default_idx):
         return alt_ids[default_idx]
 
     max_idx = max(alt_ids.keys(), default=-1)
     for i in range(0, max_idx + 1):
-        if i in alt_ids and alt_ids[i]:
+        if alt_ids.get(i):
             return alt_ids[i]
     return None
 
@@ -248,7 +248,7 @@ def emoji_icon_ids(alt: str) -> list[str]:
                 ids.append(str(cid))
     # overrides by_alt are single id (if present)
     override_map = load_overrides().get("by_alt", {})
-    if alt in override_map and override_map[alt]:
+    if override_map.get(alt):
         ids.insert(0, str(override_map[alt]))
     # de-dup preserving order
     seen: set[str] = set()

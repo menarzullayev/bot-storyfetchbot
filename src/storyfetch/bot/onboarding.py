@@ -7,10 +7,9 @@ from typing import Any
 from storyfetch.bot.copy.welcome import resolve_start_message
 from storyfetch.bot.emojis.catalog import tg_emoji_html
 from storyfetch.bot.keyboards.common import (
-    language_keyboard,
+    START_SETTINGS,
     language_keyboard_with_back,
     settings_keyboard,
-    START_SETTINGS,
     start_action_keyboard,
 )
 from storyfetch.config.models import LocaleCode
@@ -54,11 +53,11 @@ def build_language_picker_markup(
         # fallback to old `button-language-<locale>` keys.
         try:
             return str(t("language-native-name", locale=locale))
-        except Exception:  # noqa: BLE001 — supports test lambdas (KeyError)
+        except Exception:
             pass
         try:
             return str(t(f"button-language-{locale}", locale=locale))
-        except Exception:  # noqa: BLE001 — supports test lambdas (KeyError)
+        except Exception:
             # Ultimate fallback: show locale code.
             return str(locale)
 
@@ -82,11 +81,9 @@ def build_language_picker_text(t: Any, *, current_locale: LocaleCode | None = No
     if current_locale is not None:
         try:
             current_label = t("language-native-name", locale=current_locale)
-        except Exception:  # noqa: BLE001
+        except Exception:
             current_label = t(f"button-language-{current_locale}")
-        return (
-            f"{tg_emoji_html('language')} {t('language-current-prefix')} {current_label}"
-        )
+        return f"{tg_emoji_html('language')} {t('language-current-prefix')} {current_label}"
     return f"{tg_emoji_html('language')} {t('language-prompt')}"
 
 

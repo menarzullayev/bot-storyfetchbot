@@ -227,10 +227,7 @@ class WatchSettings(BaseSettings):
     @model_validator(mode="after")
     def _check_interval_order(self) -> Self:
         if self.min_check_interval_seconds > self.max_check_interval_seconds:
-            msg = (
-                "WATCH_MIN_CHECK_INTERVAL_SECONDS must be "
-                "<= WATCH_MAX_CHECK_INTERVAL_SECONDS"
-            )
+            msg = "WATCH_MIN_CHECK_INTERVAL_SECONDS must be <= WATCH_MAX_CHECK_INTERVAL_SECONDS"
             raise ValueError(msg)
         return self
 

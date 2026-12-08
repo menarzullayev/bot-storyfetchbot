@@ -14,9 +14,9 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pyrogram import Client  # noqa: E402
+from pyrogram import Client
 
-from storyfetch.config.loader import load_settings  # noqa: E402
+from storyfetch.config.loader import load_settings
 from storyfetch.diagnostics.e2e_probe import (
     PROBE_CAPTURE_SCOPE,
     collect_bot_messages_after,

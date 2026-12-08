@@ -57,9 +57,7 @@ class UsernameLookupService:
 
         resolved_username = getattr(chat, "username", None) or username
         title = (
-            getattr(chat, "title", None)
-            or getattr(chat, "first_name", None)
-            or resolved_username
+            getattr(chat, "title", None) or getattr(chat, "first_name", None) or resolved_username
         )
         return UsernameLookupResult(
             telegram_user_id=int(chat_id),
