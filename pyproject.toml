@@ -32,9 +32,12 @@ dev = [
     "import-linter>=2.17",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
-    "pytest-asyncio>=1.5.0",
-    "pytest-cov>=7.1.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
     "ruff>=0.17.6",
+    "pytest-timeout==2.4.0",
+    "pytest-randomly==5.1.0",
+    "pytest-xdist==3.8.0",
 ]
 
 [build-system]
@@ -85,6 +88,7 @@ ignore_missing_imports = true
 
 
 [tool.pytest.ini_options]
+timeout = 60
 addopts = "-ra --import-mode=importlib --strict-markers"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
@@ -116,3 +120,8 @@ known_first_party = ["storyfetch"]
 # (aiosqlite, asyncmy, asyncpg), kurigram loads kuricrypt for MTProto crypto.
 [tool.deptry.per_rule_ignores]
 DEP002 = ["aiosqlite", "asyncmy", "asyncpg", "kuricrypt"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
