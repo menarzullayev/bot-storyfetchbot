@@ -86,9 +86,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_jobs_scheduled_at", table_name="jobs")
-    op.drop_index("ix_jobs_status", table_name="jobs")
-    op.drop_index("ix_jobs_queue", table_name="jobs")
     op.drop_table("jobs")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

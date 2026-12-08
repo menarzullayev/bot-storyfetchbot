@@ -79,9 +79,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_sessions_risk_tier", table_name="sessions")
-    op.drop_index("ix_sessions_owner_type", table_name="sessions")
-    op.drop_index("ix_sessions_status", table_name="sessions")
     op.drop_table("sessions")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

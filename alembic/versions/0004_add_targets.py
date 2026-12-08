@@ -75,9 +75,6 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_targets_last_check_at", table_name="targets")
-    op.drop_index("ix_targets_status", table_name="targets")
-    op.drop_index("ix_targets_entity_type", table_name="targets")
     op.drop_table("targets")
     bind = op.get_bind()
     _STATUS.drop(bind, checkfirst=True)

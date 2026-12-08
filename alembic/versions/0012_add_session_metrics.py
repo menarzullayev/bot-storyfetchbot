@@ -58,5 +58,4 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_session_metrics_session_id", table_name="session_metrics")
     op.drop_table("session_metrics")

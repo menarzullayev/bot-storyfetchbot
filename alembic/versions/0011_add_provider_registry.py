@@ -54,6 +54,4 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_provider_registry_enabled", table_name="provider_registry")
-    op.drop_index("ix_provider_registry_provider_name", table_name="provider_registry")
     op.drop_table("provider_registry")

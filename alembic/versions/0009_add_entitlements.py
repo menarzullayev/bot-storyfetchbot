@@ -52,5 +52,4 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_entitlements_user_id_key", table_name="entitlements")
     op.drop_table("entitlements")

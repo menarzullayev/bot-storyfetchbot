@@ -68,7 +68,5 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    op.drop_index("ix_users_status", table_name="users")
-    op.drop_index("ix_users_telegram_user_id", table_name="users")
     op.drop_table("users")
     _USER_STATUS.drop(op.get_bind(), checkfirst=True)
