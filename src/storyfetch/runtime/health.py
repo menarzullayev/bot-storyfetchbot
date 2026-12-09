@@ -13,14 +13,17 @@ from storyfetch.shared.logging.context_aiohttp import aiohttp_log_context
 READY_GAUGE = Gauge("storyfetch_ready", "1 when /ready is healthy")
 TELEGRAM_LAST_OK = Gauge(
     "storyfetch_telegram_last_ok_timestamp_seconds",
-    "Unix time of the last incoming Telegram update",
+    "Unix time of the last successful Telegram call (the minute getMe pulse)",
 )
 
 MAX_TELEGRAM_SILENCE_S = 300.0
 
 
 class Readiness:
-    """Readiness without calling Telegram: the bot records each update it receives."""
+    """Readiness from the minute loop: the database check (SELECT 1) and the Telegram pulse (getMe).
+
+    Both are live: a failure later on turns /ready to 503 and the heartbeat's ping to /fail.
+    """
 
     def __init__(
         self,

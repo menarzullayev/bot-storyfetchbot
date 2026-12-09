@@ -5,10 +5,12 @@ from __future__ import annotations
 from functools import lru_cache
 from pathlib import Path
 
-from fluent.runtime import FluentLocalization, FluentResourceLoader
+from fluent.runtime import FluentLocalization, FluentResourceLoader, resolver
 
 from storyfetch.shared.config.models import LocaleCode
 
+# fluent.runtime 0.4.0 caps an argument at 2500 characters; longer ones render as {???}.
+resolver.MAX_PART_LENGTH = 1_000_000
 _LOCALES_DIR = Path(__file__).resolve().parent / "locales"
 _RESOURCE_IDS = ["{locale}/main.ftl"]
 
