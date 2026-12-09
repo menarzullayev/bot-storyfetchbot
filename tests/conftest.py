@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
-import os
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
 import pytest
 from alembic import command
 from alembic.config import Config
+from hypothesis import HealthCheck
+from hypothesis import settings as hypothesis_settings
 
 from storyfetch.runtime.container import Container
 from storyfetch.shared.db.lifecycle import shutdown_database
@@ -78,9 +79,6 @@ async def reset_container_and_db() -> AsyncIterator[None]:
     await shutdown_database()
 
 
-from hypothesis import HealthCheck
-from hypothesis import settings as hypothesis_settings
-
 hypothesis_settings.register_profile(
     "ci",
     max_examples=50,
@@ -88,4 +86,4 @@ hypothesis_settings.register_profile(
     derandomize=True,
     suppress_health_check=[HealthCheck.too_slow],
 )
-hypothesis_settings.load_profile(os.environ.get("HYPOTHESIS_PROFILE", "ci"))
+hypothesis_settings.load_profile("ci")
