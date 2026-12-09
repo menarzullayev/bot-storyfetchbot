@@ -24,11 +24,11 @@ from storyfetch.shared.config.models import (
 )
 from storyfetch.shared.logging import (
     EventNames,
-    configure_logging,
+    configure_app_logging,
     get_logger,
     reset_logging_config,
 )
-from storyfetch.shared.logging.formatters import resolve_stdlib_level
+from storyfetch.shared.logging.app_logging import resolve_stdlib_level
 from storyfetch.shared.logging.logger import StructuredLogger
 
 
@@ -75,7 +75,7 @@ def test_resolve_stdlib_level_raw_maps_to_debug() -> None:
 
 
 def test_json_structured_log(capsys: pytest.CaptureFixture[str], app_settings: AppSettings) -> None:
-    configure_logging(app_settings)
+    configure_app_logging(app_settings)
     logger = get_logger("watch.scheduler")
     logger.info(
         event=EventNames.WATCH_CHECK_FINISHED,
@@ -95,7 +95,7 @@ def test_json_structured_log(capsys: pytest.CaptureFixture[str], app_settings: A
 
 
 def test_log_level_from_settings(capsys: pytest.CaptureFixture[str]) -> None:
-    configure_logging(
+    configure_app_logging(
         AppSettings.model_construct(
             name="Test",
             env="staging",
@@ -131,7 +131,7 @@ def test_log_startup_configures_structured_logging(
     minimal_settings: Settings,
 ) -> None:
     """APP_STARTED uses the same structured logging contract as other catalogued events."""
-    configure_logging(minimal_settings.app)
+    configure_app_logging(minimal_settings.app)
     logger = get_logger("storyfetch.test_startup")
     logger.info(
         event=EventNames.APP_STARTED,

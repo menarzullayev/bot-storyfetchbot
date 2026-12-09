@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 from storyfetch.runtime.container import Container
 from storyfetch.runtime.health import READINESS
 from storyfetch.shared.db.lifecycle import check_connection, shutdown_database, startup_database
-from storyfetch.shared.logging import EventNames, configure_logging, get_logger
+from storyfetch.shared.logging import EventNames, configure_app_logging, get_logger
 
 if TYPE_CHECKING:
     from storyfetch.shared.config.models import Settings
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 async def bootstrap(settings: Settings, *, db_echo: bool = False) -> Container:
     """Full application startup: settings → logging → DB → container ready."""
-    configure_logging(settings.app)
+    configure_app_logging(settings.app)
     logger = get_logger("storyfetch.app")
     logger.info(
         event=EventNames.APP_STARTED,
@@ -74,7 +74,7 @@ async def shutdown_application() -> None:
 
 def log_startup(settings: Settings) -> None:
     """Configure logging and emit APP_STARTED — legacy helper."""
-    configure_logging(settings.app)
+    configure_app_logging(settings.app)
     logger = get_logger("storyfetch.app")
     logger.info(
         event=EventNames.APP_STARTED,

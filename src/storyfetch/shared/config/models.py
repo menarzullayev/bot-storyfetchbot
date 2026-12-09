@@ -45,6 +45,8 @@ class AppSettings(BaseSettings):
     env: EnvName = Field(default="dev", validation_alias="APP_ENV")
     version: str = Field(default=__version__, validation_alias="APP_VERSION")
     log_level: LogLevel = Field(default="INFO", validation_alias="APP_LOG_LEVEL")
+    # "json" everywhere; "console" only for local runs (0008.78). Validated in configure_logging.
+    log_format: str = Field(default="json", validation_alias="LOG_FORMAT")
 
     model_config = SettingsConfigDict(
         env_file_encoding="utf-8",
