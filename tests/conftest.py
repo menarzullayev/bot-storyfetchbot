@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import shutil
 from collections.abc import AsyncIterator, Iterator
 from pathlib import Path
 
@@ -51,11 +52,34 @@ def settings_env(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.M
     monkeypatch.setenv("STORYFETCH_ENV_FILE", str(env_path))
 
 
+@pytest.fixture(scope="session")
+def _migrated_template(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Alembic head applied once per run; each test copies this file (0008.111)."""
+    db_dir = tmp_path_factory.mktemp("template")
+    template = db_dir / "template.db"
+    database_url = f"sqlite+aiosqlite:///{template}"
+    env_path = db_dir / ".env"
+    env_path.write_text(f"{VALID_ENV.strip()}\nDATABASE_URL={database_url}\n", encoding="utf-8")
+    with pytest.MonkeyPatch.context() as mp:
+        mp.delenv("DATABASE_URL", raising=False)  # session setup runs before the per-test reset
+        mp.chdir(PROJECT_ROOT)
+        mp.setenv("STORYFETCH_ENV_FILE", str(env_path))
+        cfg = Config(str(PROJECT_ROOT / "alembic.ini"))
+        cfg.set_main_option("script_location", str(PROJECT_ROOT / "alembic"))
+        command.upgrade(cfg, "head")
+    return template
+
+
 @pytest.fixture
-def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.MonkeyPatch) -> str:
+def alembic_db(
+    tmp_path_factory: pytest.TempPathFactory,
+    monkeypatch: pytest.MonkeyPatch,
+    _migrated_template: Path,
+) -> str:
     # Not tmp_path: storage tests clean tmp_path; the DB must not look like an orphan file.
     db_dir = tmp_path_factory.mktemp("db")
     db_path = db_dir / "repo_test.db"
+    shutil.copyfile(_migrated_template, db_path)  # same state as a fresh `alembic upgrade head`
     database_url = f"sqlite+aiosqlite:///{db_path}"
 
     env_path = db_dir / ".env"
@@ -63,10 +87,6 @@ def alembic_db(tmp_path_factory: pytest.TempPathFactory, monkeypatch: pytest.Mon
 
     monkeypatch.chdir(PROJECT_ROOT)
     monkeypatch.setenv("STORYFETCH_ENV_FILE", str(env_path))
-
-    cfg = Config(str(PROJECT_ROOT / "alembic.ini"))
-    cfg.set_main_option("script_location", str(PROJECT_ROOT / "alembic"))
-    command.upgrade(cfg, "head")
     return database_url
 
 
