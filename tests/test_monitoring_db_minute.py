@@ -1,4 +1,4 @@
-"""The minute loop checks the database as well as Telegram: a database that fails later is not ready.
+"""The minute loop checks the database as well as Telegram: a database that later fails is down.
 
 Decision 0008.11c: the loop runs every minute with or without a ping key; /ready and the ping
 follow the live state, never a flag set once at start-up.
@@ -13,7 +13,7 @@ from storyfetch.runtime.health import READINESS
 from storyfetch.shared.monitoring.heartbeat import run_heartbeat
 
 
-def _db(states: list[bool]) -> "monitoring.DbCheck":
+def _db(states: list[bool]) -> monitoring.DbCheck:
     """A database check that answers the scripted states in order, then keeps the last one."""
 
     async def check() -> None:
