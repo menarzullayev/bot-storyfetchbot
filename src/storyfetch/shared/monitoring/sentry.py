@@ -7,6 +7,7 @@ import re
 from typing import TYPE_CHECKING, Any, cast
 
 import sentry_sdk
+from sentry_sdk import Transport
 from sentry_sdk.integrations.logging import LoggingIntegration
 
 if TYPE_CHECKING:
@@ -41,7 +42,9 @@ def scrub_event(event: Event, hint: Hint) -> Event:
     return cast("Event", _scrub(event))
 
 
-def init_sentry(dsn: str | None, *, environment: str, release: str) -> bool:
+def init_sentry(
+    dsn: str | None, *, environment: str, release: str, transport: Transport | None = None
+) -> bool:
     """Start Sentry when a DSN is set. Returns False (and does nothing) when it is empty."""
     if not dsn:
         return False
@@ -49,7 +52,19 @@ def init_sentry(dsn: str | None, *, environment: str, release: str) -> bool:
         dsn=dsn,
         environment=environment,
         release=release,
-        # sentry-sdk 3 has no send_default_pii option (PII is off); scrub_event drops `user`.
+        transport=transport,
+        # No frame variables, cookies, URL params, request bodies or queues (template guard).
+        data_collection={
+            "user_info": False,
+            "stack_frame_variables": False,
+            "http_bodies": [],
+            "cookies": {"mode": "off"},
+            "url_query_params": {"mode": "off"},
+            "database_query_data": False,
+            "queues": False,
+        },
+        max_breadcrumbs=0,
+        auto_enabling_integrations=False,
         traces_sample_rate=0.0,
         integrations=[LoggingIntegration(level=logging.INFO, event_level=logging.ERROR)],
         before_send=scrub_event,
