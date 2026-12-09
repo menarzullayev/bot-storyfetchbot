@@ -13,6 +13,7 @@ from storyfetch.shared.logging import EventNames, get_logger
 HC_BASE = "https://hc-ping.com"
 PingAction = Literal["", "start", "fail"]
 Sender = Callable[[str], Awaitable[None]]
+Pulse = Callable[[], Awaitable[None]]
 
 logger = get_logger("storyfetch.heartbeat")
 
@@ -44,10 +45,22 @@ async def run_heartbeat(
     *,
     interval: float = 60.0,
     send: Sender = send_ping,
+    pulse: Pulse | None = None,
 ) -> None:
-    """Ping `start` once, then every `interval` seconds: ok when ready, `/fail` when not."""
-    await _ping_safely(send, ping_url(key, slug, "start"))
+    """The minute loop, always running: `start` once, then per interval a pulse (getMe, which
+    refreshes the Telegram timestamp), the readiness check and one ping (ok when ready, `/fail`
+    when not). Without a key the loop still runs, but nothing is sent."""
+    if key:
+        await _ping_safely(send, ping_url(key, slug, "start"))
     while True:
+        if pulse is not None:
+            try:
+                await pulse()
+            except Exception as exc:  # a failed pulse leaves the Telegram timestamp stale
+                logger.warning(
+                    event=EventNames.HEARTBEAT_PING_FAILED, error_type=type(exc).__name__
+                )
+        if key:
+            action: PingAction = "" if is_ready() else "fail"
+            await _ping_safely(send, ping_url(key, slug, action))
         await asyncio.sleep(interval)
-        action: PingAction = "" if is_ready() else "fail"
-        await _ping_safely(send, ping_url(key, slug, action))
