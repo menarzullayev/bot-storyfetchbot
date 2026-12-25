@@ -2,7 +2,7 @@
 name = "storyfetch"
 version = "0.1.0"
 description = "Telegram Media Extraction Platform — stories download, watch, session login"
-requires-python = ">=3.14,<3.15"
+requires-python = ">=3.14"
 dependencies = [
     "aiogram>=3.34.0,<4",
     "Kurigram>=2.2.28,<3",
